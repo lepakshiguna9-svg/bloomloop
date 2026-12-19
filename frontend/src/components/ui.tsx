@@ -1,6 +1,8 @@
-import type { ReactNode } from "react";
+import Link from "next/link";
+import type { ComponentProps, ReactNode } from "react";
+import type { CollectionStatus } from "@/lib/domain";
 import type { Condition, SolverStatus } from "@/lib/types";
-import { conditionLabel } from "@/lib/format";
+import { conditionLabel, formatKg, statusLabel } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
 export function PageHeader({
@@ -13,91 +15,160 @@ export function PageHeader({
   children?: ReactNode;
 }) {
   return (
-    <header className="mb-6 flex flex-wrap items-start justify-between gap-3">
+    <header className="mb-8 flex flex-wrap items-end justify-between gap-4">
       <div>
-        <h1 className="text-2xl font-semibold text-balance">{title}</h1>
-        {description && (
-          <p className="mt-1 max-w-prose text-sm text-pretty text-stone-600">{description}</p>
-        )}
+        <h1 className="text-2xl font-semibold text-balance sm:text-3xl">{title}</h1>
+        {description && <p className="mt-2 max-w-prose text-sm text-pretty text-stone-600">{description}</p>}
       </div>
-      {children}
+      {children && <div className="flex flex-wrap gap-2">{children}</div>}
     </header>
   );
 }
 
-export function Card({
+export function Section({
   title,
+  description,
+  actions,
   children,
   className,
 }: {
-  title?: string;
+  title: string;
+  description?: string;
+  actions?: ReactNode;
   children: ReactNode;
   className?: string;
 }) {
   return (
-    <section className={cn("rounded-2xl border border-stone-200 bg-white p-5", className)}>
-      {title && <h2 className="mb-4 text-sm font-semibold text-balance text-stone-700">{title}</h2>}
+    <section className={cn("mt-10 first:mt-0", className)}>
+      <div className="mb-3 flex flex-wrap items-end justify-between gap-2">
+        <div>
+          <h2 className="text-base font-semibold text-balance">{title}</h2>
+          {description && <p className="mt-0.5 max-w-prose text-sm text-pretty text-stone-600">{description}</p>}
+        </div>
+        {actions}
+      </div>
       {children}
     </section>
   );
 }
 
-export type Tone = "default" | "good" | "warn" | "bad";
+export function Panel({ children, className }: { children: ReactNode; className?: string }) {
+  return <div className={cn("rounded-xl border border-stone-200 bg-white p-5", className)}>{children}</div>;
+}
 
-export const toneText: Record<Tone, string> = {
-  default: "text-charcoal",
-  good: "text-forest",
-  warn: "text-amber-700",
-  bad: "text-rose-700",
+// ---------------------------------------------------------------------------
+// Buttons and links
+// ---------------------------------------------------------------------------
+
+const buttonBase =
+  "inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium disabled:cursor-not-allowed disabled:opacity-50";
+export const buttonStyles = {
+  primary: cn(buttonBase, "bg-forest text-ivory hover:bg-forest/90"),
+  secondary: cn(buttonBase, "border border-stone-300 bg-white text-charcoal hover:bg-stone-50"),
+  danger: cn(buttonBase, "border border-rose-300 bg-white text-rose-800 hover:bg-rose-50"),
+  quiet: cn(buttonBase, "px-2 text-stone-700 hover:bg-stone-100"),
 };
 
-export function StatCard({
+export function Button({
+  variant = "primary",
+  className,
+  ...props
+}: ComponentProps<"button"> & { variant?: keyof typeof buttonStyles }) {
+  return <button type="button" className={cn(buttonStyles[variant], className)} {...props} />;
+}
+
+export function ButtonLink({
+  variant = "primary",
+  className,
+  ...props
+}: ComponentProps<typeof Link> & { variant?: keyof typeof buttonStyles }) {
+  return <Link className={cn(buttonStyles[variant], className)} {...props} />;
+}
+
+// ---------------------------------------------------------------------------
+// Forms
+// ---------------------------------------------------------------------------
+
+export const inputStyles =
+  "w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm text-charcoal placeholder:text-stone-500 aria-invalid:border-rose-500";
+
+export function Field({
   label,
-  value,
+  htmlFor,
   hint,
-  tone = "default",
+  children,
+  className,
 }: {
   label: string;
-  value: string;
+  htmlFor: string;
   hint?: string;
-  tone?: Tone;
+  children: ReactNode;
+  className?: string;
 }) {
   return (
-    <div className="rounded-2xl border border-stone-200 bg-white p-5">
-      <p className="text-sm text-stone-600">{label}</p>
-      <p className={cn("mt-2 text-3xl font-semibold tabular-nums", toneText[tone])}>{value}</p>
-      {hint && <p className="mt-1 text-xs text-pretty text-stone-600">{hint}</p>}
+    <div className={className}>
+      <label htmlFor={htmlFor} className="mb-1 block text-sm font-medium text-stone-800">
+        {label}
+      </label>
+      {children}
+      {hint && (
+        <p id={`${htmlFor}-hint`} className="mt-1 text-xs text-pretty text-stone-600">
+          {hint}
+        </p>
+      )}
     </div>
   );
 }
 
-const badge = "inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset";
+/** Error shown next to the action that caused it, announced to screen readers. */
+export function InlineError({ id, message }: { id?: string; message: string | null }) {
+  return (
+    <p id={id} role="alert" className={cn("text-sm text-rose-700", !message && "sr-only")}>
+      {message ?? ""}
+    </p>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Status and labels
+// ---------------------------------------------------------------------------
+
+const badge = "inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset whitespace-nowrap";
 
 const conditionStyle: Record<Condition, string> = {
   fresh: "bg-forest/10 text-forest ring-forest/20",
   wilting: "bg-amber-50 text-amber-800 ring-amber-200",
   dried: "bg-orange-50 text-orange-800 ring-orange-200",
-  damaged: "bg-rose-50 text-rose-800 ring-rose-200",
+  damaged: "bg-stone-100 text-stone-700 ring-stone-300",
 };
 
 export function ConditionBadge({ condition }: { condition: Condition }) {
   return <span className={cn(badge, conditionStyle[condition])}>{conditionLabel[condition]}</span>;
 }
 
-const statusStyle: Record<SolverStatus, { label: string; cls: string }> = {
-  optimal: { label: "Optimal", cls: "bg-forest/10 text-forest ring-forest/20" },
-  partial: { label: "Partial", cls: "bg-amber-50 text-amber-800 ring-amber-200" },
-  empty: { label: "Empty", cls: "bg-stone-100 text-stone-700 ring-stone-200" },
+const solverStyle: Record<SolverStatus, { label: string; cls: string }> = {
+  optimal: { label: "All waste placed", cls: "bg-forest/10 text-forest ring-forest/20" },
+  partial: { label: "Some waste unplaced", cls: "bg-amber-50 text-amber-800 ring-amber-200" },
+  empty: { label: "Nothing to plan", cls: "bg-stone-100 text-stone-700 ring-stone-200" },
 };
 
 export function SolverStatusBadge({ status }: { status: SolverStatus }) {
-  const s = statusStyle[status];
-  return (
-    <span className={cn(badge, s.cls)}>
-      <span className="sr-only">Solver status: </span>
-      {s.label}
-    </span>
-  );
+  const s = solverStyle[status];
+  return <span className={cn(badge, s.cls)}>{s.label}</span>;
+}
+
+const collectionStyle: Record<CollectionStatus, string> = {
+  awaiting_partner: "bg-amber-50 text-amber-800 ring-amber-200",
+  rejected: "bg-rose-50 text-rose-800 ring-rose-200",
+  accepted: "bg-sage/30 text-forest ring-sage",
+  scheduled: "bg-sage/30 text-forest ring-sage",
+  collected: "bg-sage/30 text-forest ring-sage",
+  received: "bg-sage/30 text-forest ring-sage",
+  processed: "bg-forest text-ivory ring-forest",
+};
+
+export function CollectionStatusBadge({ status }: { status: CollectionStatus }) {
+  return <span className={cn(badge, collectionStyle[status])}>{statusLabel[status]}</span>;
 }
 
 export function Pill({ children }: { children: ReactNode }) {
@@ -108,20 +179,41 @@ export function Pill({ children }: { children: ReactNode }) {
   );
 }
 
-export function SampleDataNotice() {
+export function SyntheticNotice({ children }: { children?: ReactNode }) {
   return (
-    <p className="mb-6 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-pretty text-amber-900">
-      Synthetic demo data from the BloomLoop optimization engine. Live data replaces this once the
-      backend API is connected.
+    <p className="mb-8 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-pretty text-amber-900">
+      {children ??
+        "Synthetic demo data. Events, partners and transport costs are made up for the demo; the optimizer logic is real."}
     </p>
   );
 }
 
-/** Wrapper that lets wide tables scroll sideways on phones. */
-export function TableWrap({ caption, children }: { caption: string; children: ReactNode }) {
+export function EmptyState({
+  title,
+  description,
+  action,
+}: {
+  title: string;
+  description?: string;
+  action?: ReactNode;
+}) {
   return (
-    <div className="overflow-x-auto rounded-2xl border border-stone-200 bg-white">
-      <table className="w-full min-w-[640px] text-left text-sm">
+    <div className="rounded-xl border border-dashed border-stone-300 bg-white px-6 py-10 text-center">
+      <p className="font-medium text-balance">{title}</p>
+      {description && <p className="mx-auto mt-1 max-w-prose text-sm text-pretty text-stone-600">{description}</p>}
+      {action && <div className="mt-4 flex justify-center">{action}</div>}
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Tables
+// ---------------------------------------------------------------------------
+
+export function TableWrap({ caption, children, minWidth = 640 }: { caption: string; children: ReactNode; minWidth?: number }) {
+  return (
+    <div className="overflow-x-auto rounded-xl border border-stone-200 bg-white">
+      <table className="w-full text-left text-sm" style={{ minWidth }}>
         <caption className="sr-only">{caption}</caption>
         {children}
       </table>
@@ -129,5 +221,68 @@ export function TableWrap({ caption, children }: { caption: string; children: Re
   );
 }
 
-export const th = "px-4 py-3 text-xs font-medium text-stone-600 border-b border-stone-200 bg-stone-50";
+export const th = "px-4 py-2.5 text-xs font-medium text-stone-600 border-b border-stone-200 bg-stone-50 whitespace-nowrap";
 export const td = "px-4 py-3 border-b border-stone-100 align-top";
+
+// ---------------------------------------------------------------------------
+// Quantities
+// ---------------------------------------------------------------------------
+
+/** Horizontal bar: used kg against capacity, with an over-capacity guard. */
+export function CapacityBar({ used, capacity, label }: { used: number; capacity: number; label: string }) {
+  const share = capacity > 0 ? Math.min(100, (used / capacity) * 100) : 0;
+  return (
+    <div>
+      <div className="mb-1 flex justify-between gap-2 text-xs text-stone-600">
+        <span>{label}</span>
+        <span className="tabular-nums">
+          {formatKg(used)} of {formatKg(capacity)}
+        </span>
+      </div>
+      <div
+        className="h-2 overflow-hidden rounded-full bg-stone-100"
+        role="meter"
+        aria-label={label}
+        aria-valuemin={0}
+        aria-valuemax={capacity}
+        aria-valuenow={used}
+        aria-valuetext={`${formatKg(used)} of ${formatKg(capacity)}`}
+      >
+        <div
+          className={cn("h-full rounded-full", share >= 100 ? "bg-amber-600" : "bg-forest")}
+          style={{ width: `${share}%` }}
+        />
+      </div>
+    </div>
+  );
+}
+
+/** Inline figure used in summary strips. */
+export function Figure({
+  label,
+  value,
+  note,
+  tone = "default",
+}: {
+  label: string;
+  value: string;
+  note?: string;
+  tone?: "default" | "good" | "warn" | "bad";
+}) {
+  return (
+    <div>
+      <dt className="text-xs text-stone-600">{label}</dt>
+      <dd
+        className={cn(
+          "mt-1 text-2xl font-semibold tabular-nums",
+          tone === "good" && "text-forest",
+          tone === "warn" && "text-amber-700",
+          tone === "bad" && "text-rose-700",
+        )}
+      >
+        {value}
+      </dd>
+      {note && <dd className="mt-0.5 text-xs text-pretty text-stone-600">{note}</dd>}
+    </div>
+  );
+}

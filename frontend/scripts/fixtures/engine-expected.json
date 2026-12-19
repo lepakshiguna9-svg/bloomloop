@@ -1,0 +1,6708 @@
+{
+ "demo-baseline": {
+  "inputs": {
+   "batches": [
+    {
+     "id": "a-fresh",
+     "event_id": "evt-wedding-a",
+     "flower_types": [
+      "rose"
+     ],
+     "condition": "fresh",
+     "quantity_kg": 60,
+     "available_from": "2026-12-19T00:30:00+05:30",
+     "available_until": "2026-12-20T18:00:00+05:30",
+     "source_location": "Sri Lakshmi Function Hall, Kukatpally",
+     "declared_at": "2026-12-19T00:30:00+05:30"
+    },
+    {
+     "id": "a-wilt",
+     "event_id": "evt-wedding-a",
+     "flower_types": [
+      "marigold"
+     ],
+     "condition": "wilting",
+     "quantity_kg": 100,
+     "available_from": "2026-12-19T00:30:00+05:30",
+     "available_until": "2026-12-21T12:00:00+05:30",
+     "source_location": "Sri Lakshmi Function Hall, Kukatpally",
+     "declared_at": "2026-12-19T00:30:00+05:30"
+    },
+    {
+     "id": "a-dmg",
+     "event_id": "evt-wedding-a",
+     "flower_types": [
+      "rose",
+      "jasmine"
+     ],
+     "condition": "damaged",
+     "quantity_kg": 50,
+     "available_from": "2026-12-19T00:30:00+05:30",
+     "available_until": "2026-12-21T12:00:00+05:30",
+     "source_location": "Sri Lakshmi Function Hall, Kukatpally",
+     "declared_at": "2026-12-19T00:30:00+05:30"
+    },
+    {
+     "id": "b-fresh",
+     "event_id": "evt-wedding-b",
+     "flower_types": [
+      "lily",
+      "rose"
+     ],
+     "condition": "fresh",
+     "quantity_kg": 40,
+     "available_from": "2026-12-19T16:00:00+05:30",
+     "available_until": "2026-12-20T20:00:00+05:30",
+     "source_location": "Royal Palace Convention, Secunderabad",
+     "declared_at": "2026-12-19T16:00:00+05:30"
+    },
+    {
+     "id": "b-wilt",
+     "event_id": "evt-wedding-b",
+     "flower_types": [
+      "marigold"
+     ],
+     "condition": "wilting",
+     "quantity_kg": 60,
+     "available_from": "2026-12-19T16:00:00+05:30",
+     "available_until": "2026-12-21T16:00:00+05:30",
+     "source_location": "Royal Palace Convention, Secunderabad",
+     "declared_at": "2026-12-19T16:00:00+05:30"
+    },
+    {
+     "id": "b-dried",
+     "event_id": "evt-wedding-b",
+     "flower_types": [
+      "rose"
+     ],
+     "condition": "dried",
+     "quantity_kg": 40,
+     "available_from": "2026-12-19T16:00:00+05:30",
+     "available_until": "2026-12-23T16:00:00+05:30",
+     "source_location": "Royal Palace Convention, Secunderabad",
+     "declared_at": "2026-12-19T16:00:00+05:30"
+    },
+    {
+     "id": "c-fresh",
+     "event_id": "evt-wedding-c",
+     "flower_types": [
+      "rose"
+     ],
+     "condition": "fresh",
+     "quantity_kg": 50,
+     "available_from": "2026-12-20T01:00:00+05:30",
+     "available_until": "2026-12-21T09:00:00+05:30",
+     "source_location": "Sapthapadi Gardens, LB Nagar",
+     "declared_at": "2026-12-20T01:00:00+05:30"
+    },
+    {
+     "id": "c-wilt",
+     "event_id": "evt-wedding-c",
+     "flower_types": [
+      "marigold",
+      "tuberose"
+     ],
+     "condition": "wilting",
+     "quantity_kg": 120,
+     "available_from": "2026-12-20T01:00:00+05:30",
+     "available_until": "2026-12-22T09:00:00+05:30",
+     "source_location": "Sapthapadi Gardens, LB Nagar",
+     "declared_at": "2026-12-20T01:00:00+05:30"
+    },
+    {
+     "id": "c-dmg",
+     "event_id": "evt-wedding-c",
+     "flower_types": [
+      "marigold"
+     ],
+     "condition": "damaged",
+     "quantity_kg": 80,
+     "available_from": "2026-12-20T01:00:00+05:30",
+     "available_until": "2026-12-22T09:00:00+05:30",
+     "source_location": "Sapthapadi Gardens, LB Nagar",
+     "declared_at": "2026-12-20T01:00:00+05:30"
+    }
+   ],
+   "facilities": [
+    {
+     "id": "partner-rebloom",
+     "name": "ReBloom Floral Reuse",
+     "kind": "reuse",
+     "accepted_flower_types": [
+      "rose",
+      "lily",
+      "jasmine",
+      "tuberose"
+     ],
+     "accepted_conditions": [
+      "fresh"
+     ],
+     "capacity_kg": 100,
+     "processing_cost_per_kg": 0.5,
+     "location": "Banjara Hills",
+     "service_area": "West and central Hyderabad",
+     "is_available": true,
+     "lat": 17.4156,
+     "lon": 78.4347
+    },
+    {
+     "id": "partner-sugandh",
+     "name": "Sugandh Incense and Dyes",
+     "kind": "upcycle",
+     "accepted_flower_types": [
+      "marigold",
+      "rose",
+      "jasmine",
+      "tuberose"
+     ],
+     "accepted_conditions": [
+      "fresh",
+      "wilting",
+      "dried"
+     ],
+     "capacity_kg": 250,
+     "processing_cost_per_kg": 1.2,
+     "location": "Uppal",
+     "service_area": "All of Hyderabad",
+     "is_available": true,
+     "lat": 17.4058,
+     "lon": 78.5591
+    },
+    {
+     "id": "partner-greenearth",
+     "name": "GreenEarth Compost Works",
+     "kind": "compost",
+     "accepted_flower_types": [],
+     "accepted_conditions": [
+      "wilting",
+      "dried",
+      "damaged"
+     ],
+     "capacity_kg": 200,
+     "processing_cost_per_kg": 0.6,
+     "location": "Medchal",
+     "service_area": "North Hyderabad and Secunderabad",
+     "is_available": true,
+     "lat": 17.629,
+     "lon": 78.4813
+    },
+    {
+     "id": "partner-deccan",
+     "name": "Deccan Vermicompost (standby)",
+     "kind": "compost",
+     "accepted_flower_types": [],
+     "accepted_conditions": [
+      "wilting",
+      "damaged"
+     ],
+     "capacity_kg": 80,
+     "processing_cost_per_kg": 0.7,
+     "location": "Shamshabad",
+     "service_area": "South Hyderabad",
+     "is_available": false,
+     "lat": 17.2403,
+     "lon": 78.4294
+    }
+   ],
+   "transport_costs": [
+    {
+     "batch_id": "a-fresh",
+     "facility_id": "partner-rebloom",
+     "cost_per_kg": 0.49
+    },
+    {
+     "batch_id": "a-fresh",
+     "facility_id": "partner-sugandh",
+     "cost_per_kg": 0.79
+    },
+    {
+     "batch_id": "a-fresh",
+     "facility_id": "partner-greenearth",
+     "cost_per_kg": 0.72
+    },
+    {
+     "batch_id": "a-fresh",
+     "facility_id": "partner-deccan",
+     "cost_per_kg": 1.05
+    },
+    {
+     "batch_id": "a-wilt",
+     "facility_id": "partner-rebloom",
+     "cost_per_kg": 0.49
+    },
+    {
+     "batch_id": "a-wilt",
+     "facility_id": "partner-sugandh",
+     "cost_per_kg": 0.79
+    },
+    {
+     "batch_id": "a-wilt",
+     "facility_id": "partner-greenearth",
+     "cost_per_kg": 0.72
+    },
+    {
+     "batch_id": "a-wilt",
+     "facility_id": "partner-deccan",
+     "cost_per_kg": 1.05
+    },
+    {
+     "batch_id": "a-dmg",
+     "facility_id": "partner-rebloom",
+     "cost_per_kg": 0.49
+    },
+    {
+     "batch_id": "a-dmg",
+     "facility_id": "partner-sugandh",
+     "cost_per_kg": 0.79
+    },
+    {
+     "batch_id": "a-dmg",
+     "facility_id": "partner-greenearth",
+     "cost_per_kg": 0.72
+    },
+    {
+     "batch_id": "a-dmg",
+     "facility_id": "partner-deccan",
+     "cost_per_kg": 1.05
+    },
+    {
+     "batch_id": "b-fresh",
+     "facility_id": "partner-rebloom",
+     "cost_per_kg": 0.42
+    },
+    {
+     "batch_id": "b-fresh",
+     "facility_id": "partner-sugandh",
+     "cost_per_kg": 0.42
+    },
+    {
+     "batch_id": "b-fresh",
+     "facility_id": "partner-greenearth",
+     "cost_per_kg": 0.83
+    },
+    {
+     "batch_id": "b-fresh",
+     "facility_id": "partner-deccan",
+     "cost_per_kg": 0.9
+    },
+    {
+     "batch_id": "b-wilt",
+     "facility_id": "partner-rebloom",
+     "cost_per_kg": 0.42
+    },
+    {
+     "batch_id": "b-wilt",
+     "facility_id": "partner-sugandh",
+     "cost_per_kg": 0.42
+    },
+    {
+     "batch_id": "b-wilt",
+     "facility_id": "partner-greenearth",
+     "cost_per_kg": 0.83
+    },
+    {
+     "batch_id": "b-wilt",
+     "facility_id": "partner-deccan",
+     "cost_per_kg": 0.9
+    },
+    {
+     "batch_id": "b-dried",
+     "facility_id": "partner-rebloom",
+     "cost_per_kg": 0.42
+    },
+    {
+     "batch_id": "b-dried",
+     "facility_id": "partner-sugandh",
+     "cost_per_kg": 0.42
+    },
+    {
+     "batch_id": "b-dried",
+     "facility_id": "partner-greenearth",
+     "cost_per_kg": 0.83
+    },
+    {
+     "batch_id": "b-dried",
+     "facility_id": "partner-deccan",
+     "cost_per_kg": 0.9
+    },
+    {
+     "batch_id": "c-fresh",
+     "facility_id": "partner-rebloom",
+     "cost_per_kg": 0.64
+    },
+    {
+     "batch_id": "c-fresh",
+     "facility_id": "partner-sugandh",
+     "cost_per_kg": 0.4
+    },
+    {
+     "batch_id": "c-fresh",
+     "facility_id": "partner-greenearth",
+     "cost_per_kg": 1.17
+    },
+    {
+     "batch_id": "c-fresh",
+     "facility_id": "partner-deccan",
+     "cost_per_kg": 0.73
+    },
+    {
+     "batch_id": "c-wilt",
+     "facility_id": "partner-rebloom",
+     "cost_per_kg": 0.64
+    },
+    {
+     "batch_id": "c-wilt",
+     "facility_id": "partner-sugandh",
+     "cost_per_kg": 0.4
+    },
+    {
+     "batch_id": "c-wilt",
+     "facility_id": "partner-greenearth",
+     "cost_per_kg": 1.17
+    },
+    {
+     "batch_id": "c-wilt",
+     "facility_id": "partner-deccan",
+     "cost_per_kg": 0.73
+    },
+    {
+     "batch_id": "c-dmg",
+     "facility_id": "partner-rebloom",
+     "cost_per_kg": 0.64
+    },
+    {
+     "batch_id": "c-dmg",
+     "facility_id": "partner-sugandh",
+     "cost_per_kg": 0.4
+    },
+    {
+     "batch_id": "c-dmg",
+     "facility_id": "partner-greenearth",
+     "cost_per_kg": 1.17
+    },
+    {
+     "batch_id": "c-dmg",
+     "facility_id": "partner-deccan",
+     "cost_per_kg": 0.73
+    }
+   ],
+   "horizon": "2026-12-20T09:00:00+05:30"
+  },
+  "result": {
+   "allocations": [
+    {
+     "batch_id": "a-fresh",
+     "facility_id": "partner-rebloom",
+     "quantity_kg": 60.0,
+     "transport_cost": 29.4,
+     "processing_cost": 30.0
+    },
+    {
+     "batch_id": "a-wilt",
+     "facility_id": "partner-greenearth",
+     "quantity_kg": 100.0,
+     "transport_cost": 72.0,
+     "processing_cost": 60.0
+    },
+    {
+     "batch_id": "a-dmg",
+     "facility_id": "partner-greenearth",
+     "quantity_kg": 50.0,
+     "transport_cost": 36.0,
+     "processing_cost": 30.0
+    },
+    {
+     "batch_id": "b-fresh",
+     "facility_id": "partner-rebloom",
+     "quantity_kg": 40.0,
+     "transport_cost": 16.8,
+     "processing_cost": 20.0
+    },
+    {
+     "batch_id": "b-wilt",
+     "facility_id": "partner-sugandh",
+     "quantity_kg": 60.0,
+     "transport_cost": 25.2,
+     "processing_cost": 72.0
+    },
+    {
+     "batch_id": "b-dried",
+     "facility_id": "partner-sugandh",
+     "quantity_kg": 20.0,
+     "transport_cost": 8.4,
+     "processing_cost": 24.0
+    },
+    {
+     "batch_id": "b-dried",
+     "facility_id": "partner-greenearth",
+     "quantity_kg": 20.0,
+     "transport_cost": 16.6,
+     "processing_cost": 12.0
+    },
+    {
+     "batch_id": "c-fresh",
+     "facility_id": "partner-sugandh",
+     "quantity_kg": 50.0,
+     "transport_cost": 20.0,
+     "processing_cost": 60.0
+    },
+    {
+     "batch_id": "c-wilt",
+     "facility_id": "partner-sugandh",
+     "quantity_kg": 120.0,
+     "transport_cost": 48.0,
+     "processing_cost": 144.0
+    },
+    {
+     "batch_id": "c-dmg",
+     "facility_id": "partner-greenearth",
+     "quantity_kg": 30.0,
+     "transport_cost": 35.1,
+     "processing_cost": 18.0
+    }
+   ],
+   "unallocated_batches": [
+    {
+     "batch_id": "c-dmg",
+     "quantity_kg": 50.0,
+     "reason": "capacity_exceeded"
+    }
+   ],
+   "total_cost": 777.5,
+   "solver_status": "partial"
+  }
+ },
+ "demo-no-rebloom": {
+  "inputs": {
+   "batches": [
+    {
+     "id": "a-fresh",
+     "event_id": "evt-wedding-a",
+     "flower_types": [
+      "rose"
+     ],
+     "condition": "fresh",
+     "quantity_kg": 60,
+     "available_from": "2026-12-19T00:30:00+05:30",
+     "available_until": "2026-12-20T18:00:00+05:30",
+     "source_location": "Sri Lakshmi Function Hall, Kukatpally",
+     "declared_at": "2026-12-19T00:30:00+05:30"
+    },
+    {
+     "id": "a-wilt",
+     "event_id": "evt-wedding-a",
+     "flower_types": [
+      "marigold"
+     ],
+     "condition": "wilting",
+     "quantity_kg": 100,
+     "available_from": "2026-12-19T00:30:00+05:30",
+     "available_until": "2026-12-21T12:00:00+05:30",
+     "source_location": "Sri Lakshmi Function Hall, Kukatpally",
+     "declared_at": "2026-12-19T00:30:00+05:30"
+    },
+    {
+     "id": "a-dmg",
+     "event_id": "evt-wedding-a",
+     "flower_types": [
+      "rose",
+      "jasmine"
+     ],
+     "condition": "damaged",
+     "quantity_kg": 50,
+     "available_from": "2026-12-19T00:30:00+05:30",
+     "available_until": "2026-12-21T12:00:00+05:30",
+     "source_location": "Sri Lakshmi Function Hall, Kukatpally",
+     "declared_at": "2026-12-19T00:30:00+05:30"
+    },
+    {
+     "id": "b-fresh",
+     "event_id": "evt-wedding-b",
+     "flower_types": [
+      "lily",
+      "rose"
+     ],
+     "condition": "fresh",
+     "quantity_kg": 40,
+     "available_from": "2026-12-19T16:00:00+05:30",
+     "available_until": "2026-12-20T20:00:00+05:30",
+     "source_location": "Royal Palace Convention, Secunderabad",
+     "declared_at": "2026-12-19T16:00:00+05:30"
+    },
+    {
+     "id": "b-wilt",
+     "event_id": "evt-wedding-b",
+     "flower_types": [
+      "marigold"
+     ],
+     "condition": "wilting",
+     "quantity_kg": 60,
+     "available_from": "2026-12-19T16:00:00+05:30",
+     "available_until": "2026-12-21T16:00:00+05:30",
+     "source_location": "Royal Palace Convention, Secunderabad",
+     "declared_at": "2026-12-19T16:00:00+05:30"
+    },
+    {
+     "id": "b-dried",
+     "event_id": "evt-wedding-b",
+     "flower_types": [
+      "rose"
+     ],
+     "condition": "dried",
+     "quantity_kg": 40,
+     "available_from": "2026-12-19T16:00:00+05:30",
+     "available_until": "2026-12-23T16:00:00+05:30",
+     "source_location": "Royal Palace Convention, Secunderabad",
+     "declared_at": "2026-12-19T16:00:00+05:30"
+    },
+    {
+     "id": "c-fresh",
+     "event_id": "evt-wedding-c",
+     "flower_types": [
+      "rose"
+     ],
+     "condition": "fresh",
+     "quantity_kg": 50,
+     "available_from": "2026-12-20T01:00:00+05:30",
+     "available_until": "2026-12-21T09:00:00+05:30",
+     "source_location": "Sapthapadi Gardens, LB Nagar",
+     "declared_at": "2026-12-20T01:00:00+05:30"
+    },
+    {
+     "id": "c-wilt",
+     "event_id": "evt-wedding-c",
+     "flower_types": [
+      "marigold",
+      "tuberose"
+     ],
+     "condition": "wilting",
+     "quantity_kg": 120,
+     "available_from": "2026-12-20T01:00:00+05:30",
+     "available_until": "2026-12-22T09:00:00+05:30",
+     "source_location": "Sapthapadi Gardens, LB Nagar",
+     "declared_at": "2026-12-20T01:00:00+05:30"
+    },
+    {
+     "id": "c-dmg",
+     "event_id": "evt-wedding-c",
+     "flower_types": [
+      "marigold"
+     ],
+     "condition": "damaged",
+     "quantity_kg": 80,
+     "available_from": "2026-12-20T01:00:00+05:30",
+     "available_until": "2026-12-22T09:00:00+05:30",
+     "source_location": "Sapthapadi Gardens, LB Nagar",
+     "declared_at": "2026-12-20T01:00:00+05:30"
+    }
+   ],
+   "facilities": [
+    {
+     "id": "partner-rebloom",
+     "name": "ReBloom Floral Reuse",
+     "kind": "reuse",
+     "accepted_flower_types": [
+      "rose",
+      "lily",
+      "jasmine",
+      "tuberose"
+     ],
+     "accepted_conditions": [
+      "fresh"
+     ],
+     "capacity_kg": 100,
+     "processing_cost_per_kg": 0.5,
+     "location": "Banjara Hills",
+     "service_area": "West and central Hyderabad",
+     "is_available": false,
+     "lat": 17.4156,
+     "lon": 78.4347
+    },
+    {
+     "id": "partner-sugandh",
+     "name": "Sugandh Incense and Dyes",
+     "kind": "upcycle",
+     "accepted_flower_types": [
+      "marigold",
+      "rose",
+      "jasmine",
+      "tuberose"
+     ],
+     "accepted_conditions": [
+      "fresh",
+      "wilting",
+      "dried"
+     ],
+     "capacity_kg": 250,
+     "processing_cost_per_kg": 1.2,
+     "location": "Uppal",
+     "service_area": "All of Hyderabad",
+     "is_available": true,
+     "lat": 17.4058,
+     "lon": 78.5591
+    },
+    {
+     "id": "partner-greenearth",
+     "name": "GreenEarth Compost Works",
+     "kind": "compost",
+     "accepted_flower_types": [],
+     "accepted_conditions": [
+      "wilting",
+      "dried",
+      "damaged"
+     ],
+     "capacity_kg": 200,
+     "processing_cost_per_kg": 0.6,
+     "location": "Medchal",
+     "service_area": "North Hyderabad and Secunderabad",
+     "is_available": true,
+     "lat": 17.629,
+     "lon": 78.4813
+    },
+    {
+     "id": "partner-deccan",
+     "name": "Deccan Vermicompost (standby)",
+     "kind": "compost",
+     "accepted_flower_types": [],
+     "accepted_conditions": [
+      "wilting",
+      "damaged"
+     ],
+     "capacity_kg": 80,
+     "processing_cost_per_kg": 0.7,
+     "location": "Shamshabad",
+     "service_area": "South Hyderabad",
+     "is_available": false,
+     "lat": 17.2403,
+     "lon": 78.4294
+    }
+   ],
+   "transport_costs": [
+    {
+     "batch_id": "a-fresh",
+     "facility_id": "partner-rebloom",
+     "cost_per_kg": 0.49
+    },
+    {
+     "batch_id": "a-fresh",
+     "facility_id": "partner-sugandh",
+     "cost_per_kg": 0.79
+    },
+    {
+     "batch_id": "a-fresh",
+     "facility_id": "partner-greenearth",
+     "cost_per_kg": 0.72
+    },
+    {
+     "batch_id": "a-fresh",
+     "facility_id": "partner-deccan",
+     "cost_per_kg": 1.05
+    },
+    {
+     "batch_id": "a-wilt",
+     "facility_id": "partner-rebloom",
+     "cost_per_kg": 0.49
+    },
+    {
+     "batch_id": "a-wilt",
+     "facility_id": "partner-sugandh",
+     "cost_per_kg": 0.79
+    },
+    {
+     "batch_id": "a-wilt",
+     "facility_id": "partner-greenearth",
+     "cost_per_kg": 0.72
+    },
+    {
+     "batch_id": "a-wilt",
+     "facility_id": "partner-deccan",
+     "cost_per_kg": 1.05
+    },
+    {
+     "batch_id": "a-dmg",
+     "facility_id": "partner-rebloom",
+     "cost_per_kg": 0.49
+    },
+    {
+     "batch_id": "a-dmg",
+     "facility_id": "partner-sugandh",
+     "cost_per_kg": 0.79
+    },
+    {
+     "batch_id": "a-dmg",
+     "facility_id": "partner-greenearth",
+     "cost_per_kg": 0.72
+    },
+    {
+     "batch_id": "a-dmg",
+     "facility_id": "partner-deccan",
+     "cost_per_kg": 1.05
+    },
+    {
+     "batch_id": "b-fresh",
+     "facility_id": "partner-rebloom",
+     "cost_per_kg": 0.42
+    },
+    {
+     "batch_id": "b-fresh",
+     "facility_id": "partner-sugandh",
+     "cost_per_kg": 0.42
+    },
+    {
+     "batch_id": "b-fresh",
+     "facility_id": "partner-greenearth",
+     "cost_per_kg": 0.83
+    },
+    {
+     "batch_id": "b-fresh",
+     "facility_id": "partner-deccan",
+     "cost_per_kg": 0.9
+    },
+    {
+     "batch_id": "b-wilt",
+     "facility_id": "partner-rebloom",
+     "cost_per_kg": 0.42
+    },
+    {
+     "batch_id": "b-wilt",
+     "facility_id": "partner-sugandh",
+     "cost_per_kg": 0.42
+    },
+    {
+     "batch_id": "b-wilt",
+     "facility_id": "partner-greenearth",
+     "cost_per_kg": 0.83
+    },
+    {
+     "batch_id": "b-wilt",
+     "facility_id": "partner-deccan",
+     "cost_per_kg": 0.9
+    },
+    {
+     "batch_id": "b-dried",
+     "facility_id": "partner-rebloom",
+     "cost_per_kg": 0.42
+    },
+    {
+     "batch_id": "b-dried",
+     "facility_id": "partner-sugandh",
+     "cost_per_kg": 0.42
+    },
+    {
+     "batch_id": "b-dried",
+     "facility_id": "partner-greenearth",
+     "cost_per_kg": 0.83
+    },
+    {
+     "batch_id": "b-dried",
+     "facility_id": "partner-deccan",
+     "cost_per_kg": 0.9
+    },
+    {
+     "batch_id": "c-fresh",
+     "facility_id": "partner-rebloom",
+     "cost_per_kg": 0.64
+    },
+    {
+     "batch_id": "c-fresh",
+     "facility_id": "partner-sugandh",
+     "cost_per_kg": 0.4
+    },
+    {
+     "batch_id": "c-fresh",
+     "facility_id": "partner-greenearth",
+     "cost_per_kg": 1.17
+    },
+    {
+     "batch_id": "c-fresh",
+     "facility_id": "partner-deccan",
+     "cost_per_kg": 0.73
+    },
+    {
+     "batch_id": "c-wilt",
+     "facility_id": "partner-rebloom",
+     "cost_per_kg": 0.64
+    },
+    {
+     "batch_id": "c-wilt",
+     "facility_id": "partner-sugandh",
+     "cost_per_kg": 0.4
+    },
+    {
+     "batch_id": "c-wilt",
+     "facility_id": "partner-greenearth",
+     "cost_per_kg": 1.17
+    },
+    {
+     "batch_id": "c-wilt",
+     "facility_id": "partner-deccan",
+     "cost_per_kg": 0.73
+    },
+    {
+     "batch_id": "c-dmg",
+     "facility_id": "partner-rebloom",
+     "cost_per_kg": 0.64
+    },
+    {
+     "batch_id": "c-dmg",
+     "facility_id": "partner-sugandh",
+     "cost_per_kg": 0.4
+    },
+    {
+     "batch_id": "c-dmg",
+     "facility_id": "partner-greenearth",
+     "cost_per_kg": 1.17
+    },
+    {
+     "batch_id": "c-dmg",
+     "facility_id": "partner-deccan",
+     "cost_per_kg": 0.73
+    }
+   ],
+   "horizon": "2026-12-20T09:00:00+05:30"
+  },
+  "result": {
+   "allocations": [
+    {
+     "batch_id": "a-wilt",
+     "facility_id": "partner-greenearth",
+     "quantity_kg": 100.0,
+     "transport_cost": 72.0,
+     "processing_cost": 60.0
+    },
+    {
+     "batch_id": "a-dmg",
+     "facility_id": "partner-greenearth",
+     "quantity_kg": 50.0,
+     "transport_cost": 36.0,
+     "processing_cost": 30.0
+    },
+    {
+     "batch_id": "b-fresh",
+     "facility_id": "partner-sugandh",
+     "quantity_kg": 30.0,
+     "transport_cost": 12.6,
+     "processing_cost": 36.0
+    },
+    {
+     "batch_id": "b-wilt",
+     "facility_id": "partner-sugandh",
+     "quantity_kg": 50.0,
+     "transport_cost": 21.0,
+     "processing_cost": 60.0
+    },
+    {
+     "batch_id": "b-wilt",
+     "facility_id": "partner-greenearth",
+     "quantity_kg": 10.0,
+     "transport_cost": 8.3,
+     "processing_cost": 6.0
+    },
+    {
+     "batch_id": "b-dried",
+     "facility_id": "partner-greenearth",
+     "quantity_kg": 40.0,
+     "transport_cost": 33.2,
+     "processing_cost": 24.0
+    },
+    {
+     "batch_id": "c-fresh",
+     "facility_id": "partner-sugandh",
+     "quantity_kg": 50.0,
+     "transport_cost": 20.0,
+     "processing_cost": 60.0
+    },
+    {
+     "batch_id": "c-wilt",
+     "facility_id": "partner-sugandh",
+     "quantity_kg": 120.0,
+     "transport_cost": 48.0,
+     "processing_cost": 144.0
+    }
+   ],
+   "unallocated_batches": [
+    {
+     "batch_id": "a-fresh",
+     "quantity_kg": 60.0,
+     "reason": "capacity_exceeded"
+    },
+    {
+     "batch_id": "b-fresh",
+     "quantity_kg": 10.0,
+     "reason": "capacity_exceeded"
+    },
+    {
+     "batch_id": "c-dmg",
+     "quantity_kg": 80.0,
+     "reason": "capacity_exceeded"
+    }
+   ],
+   "total_cost": 671.1,
+   "solver_status": "partial"
+  }
+ },
+ "demo-no-sugandh": {
+  "inputs": {
+   "batches": [
+    {
+     "id": "a-fresh",
+     "event_id": "evt-wedding-a",
+     "flower_types": [
+      "rose"
+     ],
+     "condition": "fresh",
+     "quantity_kg": 60,
+     "available_from": "2026-12-19T00:30:00+05:30",
+     "available_until": "2026-12-20T18:00:00+05:30",
+     "source_location": "Sri Lakshmi Function Hall, Kukatpally",
+     "declared_at": "2026-12-19T00:30:00+05:30"
+    },
+    {
+     "id": "a-wilt",
+     "event_id": "evt-wedding-a",
+     "flower_types": [
+      "marigold"
+     ],
+     "condition": "wilting",
+     "quantity_kg": 100,
+     "available_from": "2026-12-19T00:30:00+05:30",
+     "available_until": "2026-12-21T12:00:00+05:30",
+     "source_location": "Sri Lakshmi Function Hall, Kukatpally",
+     "declared_at": "2026-12-19T00:30:00+05:30"
+    },
+    {
+     "id": "a-dmg",
+     "event_id": "evt-wedding-a",
+     "flower_types": [
+      "rose",
+      "jasmine"
+     ],
+     "condition": "damaged",
+     "quantity_kg": 50,
+     "available_from": "2026-12-19T00:30:00+05:30",
+     "available_until": "2026-12-21T12:00:00+05:30",
+     "source_location": "Sri Lakshmi Function Hall, Kukatpally",
+     "declared_at": "2026-12-19T00:30:00+05:30"
+    },
+    {
+     "id": "b-fresh",
+     "event_id": "evt-wedding-b",
+     "flower_types": [
+      "lily",
+      "rose"
+     ],
+     "condition": "fresh",
+     "quantity_kg": 40,
+     "available_from": "2026-12-19T16:00:00+05:30",
+     "available_until": "2026-12-20T20:00:00+05:30",
+     "source_location": "Royal Palace Convention, Secunderabad",
+     "declared_at": "2026-12-19T16:00:00+05:30"
+    },
+    {
+     "id": "b-wilt",
+     "event_id": "evt-wedding-b",
+     "flower_types": [
+      "marigold"
+     ],
+     "condition": "wilting",
+     "quantity_kg": 60,
+     "available_from": "2026-12-19T16:00:00+05:30",
+     "available_until": "2026-12-21T16:00:00+05:30",
+     "source_location": "Royal Palace Convention, Secunderabad",
+     "declared_at": "2026-12-19T16:00:00+05:30"
+    },
+    {
+     "id": "b-dried",
+     "event_id": "evt-wedding-b",
+     "flower_types": [
+      "rose"
+     ],
+     "condition": "dried",
+     "quantity_kg": 40,
+     "available_from": "2026-12-19T16:00:00+05:30",
+     "available_until": "2026-12-23T16:00:00+05:30",
+     "source_location": "Royal Palace Convention, Secunderabad",
+     "declared_at": "2026-12-19T16:00:00+05:30"
+    },
+    {
+     "id": "c-fresh",
+     "event_id": "evt-wedding-c",
+     "flower_types": [
+      "rose"
+     ],
+     "condition": "fresh",
+     "quantity_kg": 50,
+     "available_from": "2026-12-20T01:00:00+05:30",
+     "available_until": "2026-12-21T09:00:00+05:30",
+     "source_location": "Sapthapadi Gardens, LB Nagar",
+     "declared_at": "2026-12-20T01:00:00+05:30"
+    },
+    {
+     "id": "c-wilt",
+     "event_id": "evt-wedding-c",
+     "flower_types": [
+      "marigold",
+      "tuberose"
+     ],
+     "condition": "wilting",
+     "quantity_kg": 120,
+     "available_from": "2026-12-20T01:00:00+05:30",
+     "available_until": "2026-12-22T09:00:00+05:30",
+     "source_location": "Sapthapadi Gardens, LB Nagar",
+     "declared_at": "2026-12-20T01:00:00+05:30"
+    },
+    {
+     "id": "c-dmg",
+     "event_id": "evt-wedding-c",
+     "flower_types": [
+      "marigold"
+     ],
+     "condition": "damaged",
+     "quantity_kg": 80,
+     "available_from": "2026-12-20T01:00:00+05:30",
+     "available_until": "2026-12-22T09:00:00+05:30",
+     "source_location": "Sapthapadi Gardens, LB Nagar",
+     "declared_at": "2026-12-20T01:00:00+05:30"
+    }
+   ],
+   "facilities": [
+    {
+     "id": "partner-rebloom",
+     "name": "ReBloom Floral Reuse",
+     "kind": "reuse",
+     "accepted_flower_types": [
+      "rose",
+      "lily",
+      "jasmine",
+      "tuberose"
+     ],
+     "accepted_conditions": [
+      "fresh"
+     ],
+     "capacity_kg": 100,
+     "processing_cost_per_kg": 0.5,
+     "location": "Banjara Hills",
+     "service_area": "West and central Hyderabad",
+     "is_available": true,
+     "lat": 17.4156,
+     "lon": 78.4347
+    },
+    {
+     "id": "partner-sugandh",
+     "name": "Sugandh Incense and Dyes",
+     "kind": "upcycle",
+     "accepted_flower_types": [
+      "marigold",
+      "rose",
+      "jasmine",
+      "tuberose"
+     ],
+     "accepted_conditions": [
+      "fresh",
+      "wilting",
+      "dried"
+     ],
+     "capacity_kg": 250,
+     "processing_cost_per_kg": 1.2,
+     "location": "Uppal",
+     "service_area": "All of Hyderabad",
+     "is_available": false,
+     "lat": 17.4058,
+     "lon": 78.5591
+    },
+    {
+     "id": "partner-greenearth",
+     "name": "GreenEarth Compost Works",
+     "kind": "compost",
+     "accepted_flower_types": [],
+     "accepted_conditions": [
+      "wilting",
+      "dried",
+      "damaged"
+     ],
+     "capacity_kg": 200,
+     "processing_cost_per_kg": 0.6,
+     "location": "Medchal",
+     "service_area": "North Hyderabad and Secunderabad",
+     "is_available": true,
+     "lat": 17.629,
+     "lon": 78.4813
+    },
+    {
+     "id": "partner-deccan",
+     "name": "Deccan Vermicompost (standby)",
+     "kind": "compost",
+     "accepted_flower_types": [],
+     "accepted_conditions": [
+      "wilting",
+      "damaged"
+     ],
+     "capacity_kg": 80,
+     "processing_cost_per_kg": 0.7,
+     "location": "Shamshabad",
+     "service_area": "South Hyderabad",
+     "is_available": false,
+     "lat": 17.2403,
+     "lon": 78.4294
+    }
+   ],
+   "transport_costs": [
+    {
+     "batch_id": "a-fresh",
+     "facility_id": "partner-rebloom",
+     "cost_per_kg": 0.49
+    },
+    {
+     "batch_id": "a-fresh",
+     "facility_id": "partner-sugandh",
+     "cost_per_kg": 0.79
+    },
+    {
+     "batch_id": "a-fresh",
+     "facility_id": "partner-greenearth",
+     "cost_per_kg": 0.72
+    },
+    {
+     "batch_id": "a-fresh",
+     "facility_id": "partner-deccan",
+     "cost_per_kg": 1.05
+    },
+    {
+     "batch_id": "a-wilt",
+     "facility_id": "partner-rebloom",
+     "cost_per_kg": 0.49
+    },
+    {
+     "batch_id": "a-wilt",
+     "facility_id": "partner-sugandh",
+     "cost_per_kg": 0.79
+    },
+    {
+     "batch_id": "a-wilt",
+     "facility_id": "partner-greenearth",
+     "cost_per_kg": 0.72
+    },
+    {
+     "batch_id": "a-wilt",
+     "facility_id": "partner-deccan",
+     "cost_per_kg": 1.05
+    },
+    {
+     "batch_id": "a-dmg",
+     "facility_id": "partner-rebloom",
+     "cost_per_kg": 0.49
+    },
+    {
+     "batch_id": "a-dmg",
+     "facility_id": "partner-sugandh",
+     "cost_per_kg": 0.79
+    },
+    {
+     "batch_id": "a-dmg",
+     "facility_id": "partner-greenearth",
+     "cost_per_kg": 0.72
+    },
+    {
+     "batch_id": "a-dmg",
+     "facility_id": "partner-deccan",
+     "cost_per_kg": 1.05
+    },
+    {
+     "batch_id": "b-fresh",
+     "facility_id": "partner-rebloom",
+     "cost_per_kg": 0.42
+    },
+    {
+     "batch_id": "b-fresh",
+     "facility_id": "partner-sugandh",
+     "cost_per_kg": 0.42
+    },
+    {
+     "batch_id": "b-fresh",
+     "facility_id": "partner-greenearth",
+     "cost_per_kg": 0.83
+    },
+    {
+     "batch_id": "b-fresh",
+     "facility_id": "partner-deccan",
+     "cost_per_kg": 0.9
+    },
+    {
+     "batch_id": "b-wilt",
+     "facility_id": "partner-rebloom",
+     "cost_per_kg": 0.42
+    },
+    {
+     "batch_id": "b-wilt",
+     "facility_id": "partner-sugandh",
+     "cost_per_kg": 0.42
+    },
+    {
+     "batch_id": "b-wilt",
+     "facility_id": "partner-greenearth",
+     "cost_per_kg": 0.83
+    },
+    {
+     "batch_id": "b-wilt",
+     "facility_id": "partner-deccan",
+     "cost_per_kg": 0.9
+    },
+    {
+     "batch_id": "b-dried",
+     "facility_id": "partner-rebloom",
+     "cost_per_kg": 0.42
+    },
+    {
+     "batch_id": "b-dried",
+     "facility_id": "partner-sugandh",
+     "cost_per_kg": 0.42
+    },
+    {
+     "batch_id": "b-dried",
+     "facility_id": "partner-greenearth",
+     "cost_per_kg": 0.83
+    },
+    {
+     "batch_id": "b-dried",
+     "facility_id": "partner-deccan",
+     "cost_per_kg": 0.9
+    },
+    {
+     "batch_id": "c-fresh",
+     "facility_id": "partner-rebloom",
+     "cost_per_kg": 0.64
+    },
+    {
+     "batch_id": "c-fresh",
+     "facility_id": "partner-sugandh",
+     "cost_per_kg": 0.4
+    },
+    {
+     "batch_id": "c-fresh",
+     "facility_id": "partner-greenearth",
+     "cost_per_kg": 1.17
+    },
+    {
+     "batch_id": "c-fresh",
+     "facility_id": "partner-deccan",
+     "cost_per_kg": 0.73
+    },
+    {
+     "batch_id": "c-wilt",
+     "facility_id": "partner-rebloom",
+     "cost_per_kg": 0.64
+    },
+    {
+     "batch_id": "c-wilt",
+     "facility_id": "partner-sugandh",
+     "cost_per_kg": 0.4
+    },
+    {
+     "batch_id": "c-wilt",
+     "facility_id": "partner-greenearth",
+     "cost_per_kg": 1.17
+    },
+    {
+     "batch_id": "c-wilt",
+     "facility_id": "partner-deccan",
+     "cost_per_kg": 0.73
+    },
+    {
+     "batch_id": "c-dmg",
+     "facility_id": "partner-rebloom",
+     "cost_per_kg": 0.64
+    },
+    {
+     "batch_id": "c-dmg",
+     "facility_id": "partner-sugandh",
+     "cost_per_kg": 0.4
+    },
+    {
+     "batch_id": "c-dmg",
+     "facility_id": "partner-greenearth",
+     "cost_per_kg": 1.17
+    },
+    {
+     "batch_id": "c-dmg",
+     "facility_id": "partner-deccan",
+     "cost_per_kg": 0.73
+    }
+   ],
+   "horizon": "2026-12-20T09:00:00+05:30"
+  },
+  "result": {
+   "allocations": [
+    {
+     "batch_id": "a-fresh",
+     "facility_id": "partner-rebloom",
+     "quantity_kg": 60.0,
+     "transport_cost": 29.4,
+     "processing_cost": 30.0
+    },
+    {
+     "batch_id": "a-wilt",
+     "facility_id": "partner-greenearth",
+     "quantity_kg": 100.0,
+     "transport_cost": 72.0,
+     "processing_cost": 60.0
+    },
+    {
+     "batch_id": "a-dmg",
+     "facility_id": "partner-greenearth",
+     "quantity_kg": 50.0,
+     "transport_cost": 36.0,
+     "processing_cost": 30.0
+    },
+    {
+     "batch_id": "b-fresh",
+     "facility_id": "partner-rebloom",
+     "quantity_kg": 40.0,
+     "transport_cost": 16.8,
+     "processing_cost": 20.0
+    },
+    {
+     "batch_id": "b-wilt",
+     "facility_id": "partner-greenearth",
+     "quantity_kg": 50.0,
+     "transport_cost": 41.5,
+     "processing_cost": 30.0
+    }
+   ],
+   "unallocated_batches": [
+    {
+     "batch_id": "b-wilt",
+     "quantity_kg": 10.0,
+     "reason": "capacity_exceeded"
+    },
+    {
+     "batch_id": "b-dried",
+     "quantity_kg": 40.0,
+     "reason": "capacity_exceeded"
+    },
+    {
+     "batch_id": "c-fresh",
+     "quantity_kg": 50.0,
+     "reason": "capacity_exceeded"
+    },
+    {
+     "batch_id": "c-wilt",
+     "quantity_kg": 120.0,
+     "reason": "capacity_exceeded"
+    },
+    {
+     "batch_id": "c-dmg",
+     "quantity_kg": 80.0,
+     "reason": "capacity_exceeded"
+    }
+   ],
+   "total_cost": 365.7,
+   "solver_status": "partial"
+  }
+ },
+ "demo-no-greenearth": {
+  "inputs": {
+   "batches": [
+    {
+     "id": "a-fresh",
+     "event_id": "evt-wedding-a",
+     "flower_types": [
+      "rose"
+     ],
+     "condition": "fresh",
+     "quantity_kg": 60,
+     "available_from": "2026-12-19T00:30:00+05:30",
+     "available_until": "2026-12-20T18:00:00+05:30",
+     "source_location": "Sri Lakshmi Function Hall, Kukatpally",
+     "declared_at": "2026-12-19T00:30:00+05:30"
+    },
+    {
+     "id": "a-wilt",
+     "event_id": "evt-wedding-a",
+     "flower_types": [
+      "marigold"
+     ],
+     "condition": "wilting",
+     "quantity_kg": 100,
+     "available_from": "2026-12-19T00:30:00+05:30",
+     "available_until": "2026-12-21T12:00:00+05:30",
+     "source_location": "Sri Lakshmi Function Hall, Kukatpally",
+     "declared_at": "2026-12-19T00:30:00+05:30"
+    },
+    {
+     "id": "a-dmg",
+     "event_id": "evt-wedding-a",
+     "flower_types": [
+      "rose",
+      "jasmine"
+     ],
+     "condition": "damaged",
+     "quantity_kg": 50,
+     "available_from": "2026-12-19T00:30:00+05:30",
+     "available_until": "2026-12-21T12:00:00+05:30",
+     "source_location": "Sri Lakshmi Function Hall, Kukatpally",
+     "declared_at": "2026-12-19T00:30:00+05:30"
+    },
+    {
+     "id": "b-fresh",
+     "event_id": "evt-wedding-b",
+     "flower_types": [
+      "lily",
+      "rose"
+     ],
+     "condition": "fresh",
+     "quantity_kg": 40,
+     "available_from": "2026-12-19T16:00:00+05:30",
+     "available_until": "2026-12-20T20:00:00+05:30",
+     "source_location": "Royal Palace Convention, Secunderabad",
+     "declared_at": "2026-12-19T16:00:00+05:30"
+    },
+    {
+     "id": "b-wilt",
+     "event_id": "evt-wedding-b",
+     "flower_types": [
+      "marigold"
+     ],
+     "condition": "wilting",
+     "quantity_kg": 60,
+     "available_from": "2026-12-19T16:00:00+05:30",
+     "available_until": "2026-12-21T16:00:00+05:30",
+     "source_location": "Royal Palace Convention, Secunderabad",
+     "declared_at": "2026-12-19T16:00:00+05:30"
+    },
+    {
+     "id": "b-dried",
+     "event_id": "evt-wedding-b",
+     "flower_types": [
+      "rose"
+     ],
+     "condition": "dried",
+     "quantity_kg": 40,
+     "available_from": "2026-12-19T16:00:00+05:30",
+     "available_until": "2026-12-23T16:00:00+05:30",
+     "source_location": "Royal Palace Convention, Secunderabad",
+     "declared_at": "2026-12-19T16:00:00+05:30"
+    },
+    {
+     "id": "c-fresh",
+     "event_id": "evt-wedding-c",
+     "flower_types": [
+      "rose"
+     ],
+     "condition": "fresh",
+     "quantity_kg": 50,
+     "available_from": "2026-12-20T01:00:00+05:30",
+     "available_until": "2026-12-21T09:00:00+05:30",
+     "source_location": "Sapthapadi Gardens, LB Nagar",
+     "declared_at": "2026-12-20T01:00:00+05:30"
+    },
+    {
+     "id": "c-wilt",
+     "event_id": "evt-wedding-c",
+     "flower_types": [
+      "marigold",
+      "tuberose"
+     ],
+     "condition": "wilting",
+     "quantity_kg": 120,
+     "available_from": "2026-12-20T01:00:00+05:30",
+     "available_until": "2026-12-22T09:00:00+05:30",
+     "source_location": "Sapthapadi Gardens, LB Nagar",
+     "declared_at": "2026-12-20T01:00:00+05:30"
+    },
+    {
+     "id": "c-dmg",
+     "event_id": "evt-wedding-c",
+     "flower_types": [
+      "marigold"
+     ],
+     "condition": "damaged",
+     "quantity_kg": 80,
+     "available_from": "2026-12-20T01:00:00+05:30",
+     "available_until": "2026-12-22T09:00:00+05:30",
+     "source_location": "Sapthapadi Gardens, LB Nagar",
+     "declared_at": "2026-12-20T01:00:00+05:30"
+    }
+   ],
+   "facilities": [
+    {
+     "id": "partner-rebloom",
+     "name": "ReBloom Floral Reuse",
+     "kind": "reuse",
+     "accepted_flower_types": [
+      "rose",
+      "lily",
+      "jasmine",
+      "tuberose"
+     ],
+     "accepted_conditions": [
+      "fresh"
+     ],
+     "capacity_kg": 100,
+     "processing_cost_per_kg": 0.5,
+     "location": "Banjara Hills",
+     "service_area": "West and central Hyderabad",
+     "is_available": true,
+     "lat": 17.4156,
+     "lon": 78.4347
+    },
+    {
+     "id": "partner-sugandh",
+     "name": "Sugandh Incense and Dyes",
+     "kind": "upcycle",
+     "accepted_flower_types": [
+      "marigold",
+      "rose",
+      "jasmine",
+      "tuberose"
+     ],
+     "accepted_conditions": [
+      "fresh",
+      "wilting",
+      "dried"
+     ],
+     "capacity_kg": 250,
+     "processing_cost_per_kg": 1.2,
+     "location": "Uppal",
+     "service_area": "All of Hyderabad",
+     "is_available": true,
+     "lat": 17.4058,
+     "lon": 78.5591
+    },
+    {
+     "id": "partner-greenearth",
+     "name": "GreenEarth Compost Works",
+     "kind": "compost",
+     "accepted_flower_types": [],
+     "accepted_conditions": [
+      "wilting",
+      "dried",
+      "damaged"
+     ],
+     "capacity_kg": 200,
+     "processing_cost_per_kg": 0.6,
+     "location": "Medchal",
+     "service_area": "North Hyderabad and Secunderabad",
+     "is_available": false,
+     "lat": 17.629,
+     "lon": 78.4813
+    },
+    {
+     "id": "partner-deccan",
+     "name": "Deccan Vermicompost (standby)",
+     "kind": "compost",
+     "accepted_flower_types": [],
+     "accepted_conditions": [
+      "wilting",
+      "damaged"
+     ],
+     "capacity_kg": 80,
+     "processing_cost_per_kg": 0.7,
+     "location": "Shamshabad",
+     "service_area": "South Hyderabad",
+     "is_available": false,
+     "lat": 17.2403,
+     "lon": 78.4294
+    }
+   ],
+   "transport_costs": [
+    {
+     "batch_id": "a-fresh",
+     "facility_id": "partner-rebloom",
+     "cost_per_kg": 0.49
+    },
+    {
+     "batch_id": "a-fresh",
+     "facility_id": "partner-sugandh",
+     "cost_per_kg": 0.79
+    },
+    {
+     "batch_id": "a-fresh",
+     "facility_id": "partner-greenearth",
+     "cost_per_kg": 0.72
+    },
+    {
+     "batch_id": "a-fresh",
+     "facility_id": "partner-deccan",
+     "cost_per_kg": 1.05
+    },
+    {
+     "batch_id": "a-wilt",
+     "facility_id": "partner-rebloom",
+     "cost_per_kg": 0.49
+    },
+    {
+     "batch_id": "a-wilt",
+     "facility_id": "partner-sugandh",
+     "cost_per_kg": 0.79
+    },
+    {
+     "batch_id": "a-wilt",
+     "facility_id": "partner-greenearth",
+     "cost_per_kg": 0.72
+    },
+    {
+     "batch_id": "a-wilt",
+     "facility_id": "partner-deccan",
+     "cost_per_kg": 1.05
+    },
+    {
+     "batch_id": "a-dmg",
+     "facility_id": "partner-rebloom",
+     "cost_per_kg": 0.49
+    },
+    {
+     "batch_id": "a-dmg",
+     "facility_id": "partner-sugandh",
+     "cost_per_kg": 0.79
+    },
+    {
+     "batch_id": "a-dmg",
+     "facility_id": "partner-greenearth",
+     "cost_per_kg": 0.72
+    },
+    {
+     "batch_id": "a-dmg",
+     "facility_id": "partner-deccan",
+     "cost_per_kg": 1.05
+    },
+    {
+     "batch_id": "b-fresh",
+     "facility_id": "partner-rebloom",
+     "cost_per_kg": 0.42
+    },
+    {
+     "batch_id": "b-fresh",
+     "facility_id": "partner-sugandh",
+     "cost_per_kg": 0.42
+    },
+    {
+     "batch_id": "b-fresh",
+     "facility_id": "partner-greenearth",
+     "cost_per_kg": 0.83
+    },
+    {
+     "batch_id": "b-fresh",
+     "facility_id": "partner-deccan",
+     "cost_per_kg": 0.9
+    },
+    {
+     "batch_id": "b-wilt",
+     "facility_id": "partner-rebloom",
+     "cost_per_kg": 0.42
+    },
+    {
+     "batch_id": "b-wilt",
+     "facility_id": "partner-sugandh",
+     "cost_per_kg": 0.42
+    },
+    {
+     "batch_id": "b-wilt",
+     "facility_id": "partner-greenearth",
+     "cost_per_kg": 0.83
+    },
+    {
+     "batch_id": "b-wilt",
+     "facility_id": "partner-deccan",
+     "cost_per_kg": 0.9
+    },
+    {
+     "batch_id": "b-dried",
+     "facility_id": "partner-rebloom",
+     "cost_per_kg": 0.42
+    },
+    {
+     "batch_id": "b-dried",
+     "facility_id": "partner-sugandh",
+     "cost_per_kg": 0.42
+    },
+    {
+     "batch_id": "b-dried",
+     "facility_id": "partner-greenearth",
+     "cost_per_kg": 0.83
+    },
+    {
+     "batch_id": "b-dried",
+     "facility_id": "partner-deccan",
+     "cost_per_kg": 0.9
+    },
+    {
+     "batch_id": "c-fresh",
+     "facility_id": "partner-rebloom",
+     "cost_per_kg": 0.64
+    },
+    {
+     "batch_id": "c-fresh",
+     "facility_id": "partner-sugandh",
+     "cost_per_kg": 0.4
+    },
+    {
+     "batch_id": "c-fresh",
+     "facility_id": "partner-greenearth",
+     "cost_per_kg": 1.17
+    },
+    {
+     "batch_id": "c-fresh",
+     "facility_id": "partner-deccan",
+     "cost_per_kg": 0.73
+    },
+    {
+     "batch_id": "c-wilt",
+     "facility_id": "partner-rebloom",
+     "cost_per_kg": 0.64
+    },
+    {
+     "batch_id": "c-wilt",
+     "facility_id": "partner-sugandh",
+     "cost_per_kg": 0.4
+    },
+    {
+     "batch_id": "c-wilt",
+     "facility_id": "partner-greenearth",
+     "cost_per_kg": 1.17
+    },
+    {
+     "batch_id": "c-wilt",
+     "facility_id": "partner-deccan",
+     "cost_per_kg": 0.73
+    },
+    {
+     "batch_id": "c-dmg",
+     "facility_id": "partner-rebloom",
+     "cost_per_kg": 0.64
+    },
+    {
+     "batch_id": "c-dmg",
+     "facility_id": "partner-sugandh",
+     "cost_per_kg": 0.4
+    },
+    {
+     "batch_id": "c-dmg",
+     "facility_id": "partner-greenearth",
+     "cost_per_kg": 1.17
+    },
+    {
+     "batch_id": "c-dmg",
+     "facility_id": "partner-deccan",
+     "cost_per_kg": 0.73
+    }
+   ],
+   "horizon": "2026-12-20T09:00:00+05:30"
+  },
+  "result": {
+   "allocations": [
+    {
+     "batch_id": "a-fresh",
+     "facility_id": "partner-rebloom",
+     "quantity_kg": 60.0,
+     "transport_cost": 29.4,
+     "processing_cost": 30.0
+    },
+    {
+     "batch_id": "b-fresh",
+     "facility_id": "partner-rebloom",
+     "quantity_kg": 40.0,
+     "transport_cost": 16.8,
+     "processing_cost": 20.0
+    },
+    {
+     "batch_id": "b-wilt",
+     "facility_id": "partner-sugandh",
+     "quantity_kg": 40.0,
+     "transport_cost": 16.8,
+     "processing_cost": 48.0
+    },
+    {
+     "batch_id": "b-dried",
+     "facility_id": "partner-sugandh",
+     "quantity_kg": 40.0,
+     "transport_cost": 16.8,
+     "processing_cost": 48.0
+    },
+    {
+     "batch_id": "c-fresh",
+     "facility_id": "partner-sugandh",
+     "quantity_kg": 50.0,
+     "transport_cost": 20.0,
+     "processing_cost": 60.0
+    },
+    {
+     "batch_id": "c-wilt",
+     "facility_id": "partner-sugandh",
+     "quantity_kg": 120.0,
+     "transport_cost": 48.0,
+     "processing_cost": 144.0
+    }
+   ],
+   "unallocated_batches": [
+    {
+     "batch_id": "a-wilt",
+     "quantity_kg": 100.0,
+     "reason": "capacity_exceeded"
+    },
+    {
+     "batch_id": "a-dmg",
+     "quantity_kg": 50.0,
+     "reason": "no_compatible_facility"
+    },
+    {
+     "batch_id": "b-wilt",
+     "quantity_kg": 20.0,
+     "reason": "capacity_exceeded"
+    },
+    {
+     "batch_id": "c-dmg",
+     "quantity_kg": 80.0,
+     "reason": "no_compatible_facility"
+    }
+   ],
+   "total_cost": 497.8,
+   "solver_status": "partial"
+  }
+ },
+ "demo-standby-on": {
+  "inputs": {
+   "batches": [
+    {
+     "id": "a-fresh",
+     "event_id": "evt-wedding-a",
+     "flower_types": [
+      "rose"
+     ],
+     "condition": "fresh",
+     "quantity_kg": 60,
+     "available_from": "2026-12-19T00:30:00+05:30",
+     "available_until": "2026-12-20T18:00:00+05:30",
+     "source_location": "Sri Lakshmi Function Hall, Kukatpally",
+     "declared_at": "2026-12-19T00:30:00+05:30"
+    },
+    {
+     "id": "a-wilt",
+     "event_id": "evt-wedding-a",
+     "flower_types": [
+      "marigold"
+     ],
+     "condition": "wilting",
+     "quantity_kg": 100,
+     "available_from": "2026-12-19T00:30:00+05:30",
+     "available_until": "2026-12-21T12:00:00+05:30",
+     "source_location": "Sri Lakshmi Function Hall, Kukatpally",
+     "declared_at": "2026-12-19T00:30:00+05:30"
+    },
+    {
+     "id": "a-dmg",
+     "event_id": "evt-wedding-a",
+     "flower_types": [
+      "rose",
+      "jasmine"
+     ],
+     "condition": "damaged",
+     "quantity_kg": 50,
+     "available_from": "2026-12-19T00:30:00+05:30",
+     "available_until": "2026-12-21T12:00:00+05:30",
+     "source_location": "Sri Lakshmi Function Hall, Kukatpally",
+     "declared_at": "2026-12-19T00:30:00+05:30"
+    },
+    {
+     "id": "b-fresh",
+     "event_id": "evt-wedding-b",
+     "flower_types": [
+      "lily",
+      "rose"
+     ],
+     "condition": "fresh",
+     "quantity_kg": 40,
+     "available_from": "2026-12-19T16:00:00+05:30",
+     "available_until": "2026-12-20T20:00:00+05:30",
+     "source_location": "Royal Palace Convention, Secunderabad",
+     "declared_at": "2026-12-19T16:00:00+05:30"
+    },
+    {
+     "id": "b-wilt",
+     "event_id": "evt-wedding-b",
+     "flower_types": [
+      "marigold"
+     ],
+     "condition": "wilting",
+     "quantity_kg": 60,
+     "available_from": "2026-12-19T16:00:00+05:30",
+     "available_until": "2026-12-21T16:00:00+05:30",
+     "source_location": "Royal Palace Convention, Secunderabad",
+     "declared_at": "2026-12-19T16:00:00+05:30"
+    },
+    {
+     "id": "b-dried",
+     "event_id": "evt-wedding-b",
+     "flower_types": [
+      "rose"
+     ],
+     "condition": "dried",
+     "quantity_kg": 40,
+     "available_from": "2026-12-19T16:00:00+05:30",
+     "available_until": "2026-12-23T16:00:00+05:30",
+     "source_location": "Royal Palace Convention, Secunderabad",
+     "declared_at": "2026-12-19T16:00:00+05:30"
+    },
+    {
+     "id": "c-fresh",
+     "event_id": "evt-wedding-c",
+     "flower_types": [
+      "rose"
+     ],
+     "condition": "fresh",
+     "quantity_kg": 50,
+     "available_from": "2026-12-20T01:00:00+05:30",
+     "available_until": "2026-12-21T09:00:00+05:30",
+     "source_location": "Sapthapadi Gardens, LB Nagar",
+     "declared_at": "2026-12-20T01:00:00+05:30"
+    },
+    {
+     "id": "c-wilt",
+     "event_id": "evt-wedding-c",
+     "flower_types": [
+      "marigold",
+      "tuberose"
+     ],
+     "condition": "wilting",
+     "quantity_kg": 120,
+     "available_from": "2026-12-20T01:00:00+05:30",
+     "available_until": "2026-12-22T09:00:00+05:30",
+     "source_location": "Sapthapadi Gardens, LB Nagar",
+     "declared_at": "2026-12-20T01:00:00+05:30"
+    },
+    {
+     "id": "c-dmg",
+     "event_id": "evt-wedding-c",
+     "flower_types": [
+      "marigold"
+     ],
+     "condition": "damaged",
+     "quantity_kg": 80,
+     "available_from": "2026-12-20T01:00:00+05:30",
+     "available_until": "2026-12-22T09:00:00+05:30",
+     "source_location": "Sapthapadi Gardens, LB Nagar",
+     "declared_at": "2026-12-20T01:00:00+05:30"
+    }
+   ],
+   "facilities": [
+    {
+     "id": "partner-rebloom",
+     "name": "ReBloom Floral Reuse",
+     "kind": "reuse",
+     "accepted_flower_types": [
+      "rose",
+      "lily",
+      "jasmine",
+      "tuberose"
+     ],
+     "accepted_conditions": [
+      "fresh"
+     ],
+     "capacity_kg": 100,
+     "processing_cost_per_kg": 0.5,
+     "location": "Banjara Hills",
+     "service_area": "West and central Hyderabad",
+     "is_available": true,
+     "lat": 17.4156,
+     "lon": 78.4347
+    },
+    {
+     "id": "partner-sugandh",
+     "name": "Sugandh Incense and Dyes",
+     "kind": "upcycle",
+     "accepted_flower_types": [
+      "marigold",
+      "rose",
+      "jasmine",
+      "tuberose"
+     ],
+     "accepted_conditions": [
+      "fresh",
+      "wilting",
+      "dried"
+     ],
+     "capacity_kg": 250,
+     "processing_cost_per_kg": 1.2,
+     "location": "Uppal",
+     "service_area": "All of Hyderabad",
+     "is_available": true,
+     "lat": 17.4058,
+     "lon": 78.5591
+    },
+    {
+     "id": "partner-greenearth",
+     "name": "GreenEarth Compost Works",
+     "kind": "compost",
+     "accepted_flower_types": [],
+     "accepted_conditions": [
+      "wilting",
+      "dried",
+      "damaged"
+     ],
+     "capacity_kg": 200,
+     "processing_cost_per_kg": 0.6,
+     "location": "Medchal",
+     "service_area": "North Hyderabad and Secunderabad",
+     "is_available": true,
+     "lat": 17.629,
+     "lon": 78.4813
+    },
+    {
+     "id": "partner-deccan",
+     "name": "Deccan Vermicompost (standby)",
+     "kind": "compost",
+     "accepted_flower_types": [],
+     "accepted_conditions": [
+      "wilting",
+      "damaged"
+     ],
+     "capacity_kg": 80,
+     "processing_cost_per_kg": 0.7,
+     "location": "Shamshabad",
+     "service_area": "South Hyderabad",
+     "is_available": true,
+     "lat": 17.2403,
+     "lon": 78.4294
+    }
+   ],
+   "transport_costs": [
+    {
+     "batch_id": "a-fresh",
+     "facility_id": "partner-rebloom",
+     "cost_per_kg": 0.49
+    },
+    {
+     "batch_id": "a-fresh",
+     "facility_id": "partner-sugandh",
+     "cost_per_kg": 0.79
+    },
+    {
+     "batch_id": "a-fresh",
+     "facility_id": "partner-greenearth",
+     "cost_per_kg": 0.72
+    },
+    {
+     "batch_id": "a-fresh",
+     "facility_id": "partner-deccan",
+     "cost_per_kg": 1.05
+    },
+    {
+     "batch_id": "a-wilt",
+     "facility_id": "partner-rebloom",
+     "cost_per_kg": 0.49
+    },
+    {
+     "batch_id": "a-wilt",
+     "facility_id": "partner-sugandh",
+     "cost_per_kg": 0.79
+    },
+    {
+     "batch_id": "a-wilt",
+     "facility_id": "partner-greenearth",
+     "cost_per_kg": 0.72
+    },
+    {
+     "batch_id": "a-wilt",
+     "facility_id": "partner-deccan",
+     "cost_per_kg": 1.05
+    },
+    {
+     "batch_id": "a-dmg",
+     "facility_id": "partner-rebloom",
+     "cost_per_kg": 0.49
+    },
+    {
+     "batch_id": "a-dmg",
+     "facility_id": "partner-sugandh",
+     "cost_per_kg": 0.79
+    },
+    {
+     "batch_id": "a-dmg",
+     "facility_id": "partner-greenearth",
+     "cost_per_kg": 0.72
+    },
+    {
+     "batch_id": "a-dmg",
+     "facility_id": "partner-deccan",
+     "cost_per_kg": 1.05
+    },
+    {
+     "batch_id": "b-fresh",
+     "facility_id": "partner-rebloom",
+     "cost_per_kg": 0.42
+    },
+    {
+     "batch_id": "b-fresh",
+     "facility_id": "partner-sugandh",
+     "cost_per_kg": 0.42
+    },
+    {
+     "batch_id": "b-fresh",
+     "facility_id": "partner-greenearth",
+     "cost_per_kg": 0.83
+    },
+    {
+     "batch_id": "b-fresh",
+     "facility_id": "partner-deccan",
+     "cost_per_kg": 0.9
+    },
+    {
+     "batch_id": "b-wilt",
+     "facility_id": "partner-rebloom",
+     "cost_per_kg": 0.42
+    },
+    {
+     "batch_id": "b-wilt",
+     "facility_id": "partner-sugandh",
+     "cost_per_kg": 0.42
+    },
+    {
+     "batch_id": "b-wilt",
+     "facility_id": "partner-greenearth",
+     "cost_per_kg": 0.83
+    },
+    {
+     "batch_id": "b-wilt",
+     "facility_id": "partner-deccan",
+     "cost_per_kg": 0.9
+    },
+    {
+     "batch_id": "b-dried",
+     "facility_id": "partner-rebloom",
+     "cost_per_kg": 0.42
+    },
+    {
+     "batch_id": "b-dried",
+     "facility_id": "partner-sugandh",
+     "cost_per_kg": 0.42
+    },
+    {
+     "batch_id": "b-dried",
+     "facility_id": "partner-greenearth",
+     "cost_per_kg": 0.83
+    },
+    {
+     "batch_id": "b-dried",
+     "facility_id": "partner-deccan",
+     "cost_per_kg": 0.9
+    },
+    {
+     "batch_id": "c-fresh",
+     "facility_id": "partner-rebloom",
+     "cost_per_kg": 0.64
+    },
+    {
+     "batch_id": "c-fresh",
+     "facility_id": "partner-sugandh",
+     "cost_per_kg": 0.4
+    },
+    {
+     "batch_id": "c-fresh",
+     "facility_id": "partner-greenearth",
+     "cost_per_kg": 1.17
+    },
+    {
+     "batch_id": "c-fresh",
+     "facility_id": "partner-deccan",
+     "cost_per_kg": 0.73
+    },
+    {
+     "batch_id": "c-wilt",
+     "facility_id": "partner-rebloom",
+     "cost_per_kg": 0.64
+    },
+    {
+     "batch_id": "c-wilt",
+     "facility_id": "partner-sugandh",
+     "cost_per_kg": 0.4
+    },
+    {
+     "batch_id": "c-wilt",
+     "facility_id": "partner-greenearth",
+     "cost_per_kg": 1.17
+    },
+    {
+     "batch_id": "c-wilt",
+     "facility_id": "partner-deccan",
+     "cost_per_kg": 0.73
+    },
+    {
+     "batch_id": "c-dmg",
+     "facility_id": "partner-rebloom",
+     "cost_per_kg": 0.64
+    },
+    {
+     "batch_id": "c-dmg",
+     "facility_id": "partner-sugandh",
+     "cost_per_kg": 0.4
+    },
+    {
+     "batch_id": "c-dmg",
+     "facility_id": "partner-greenearth",
+     "cost_per_kg": 1.17
+    },
+    {
+     "batch_id": "c-dmg",
+     "facility_id": "partner-deccan",
+     "cost_per_kg": 0.73
+    }
+   ],
+   "horizon": "2026-12-20T09:00:00+05:30"
+  },
+  "result": {
+   "allocations": [
+    {
+     "batch_id": "a-fresh",
+     "facility_id": "partner-rebloom",
+     "quantity_kg": 60.0,
+     "transport_cost": 29.4,
+     "processing_cost": 30.0
+    },
+    {
+     "batch_id": "a-wilt",
+     "facility_id": "partner-greenearth",
+     "quantity_kg": 100.0,
+     "transport_cost": 72.0,
+     "processing_cost": 60.0
+    },
+    {
+     "batch_id": "a-dmg",
+     "facility_id": "partner-greenearth",
+     "quantity_kg": 50.0,
+     "transport_cost": 36.0,
+     "processing_cost": 30.0
+    },
+    {
+     "batch_id": "b-fresh",
+     "facility_id": "partner-rebloom",
+     "quantity_kg": 40.0,
+     "transport_cost": 16.8,
+     "processing_cost": 20.0
+    },
+    {
+     "batch_id": "b-wilt",
+     "facility_id": "partner-sugandh",
+     "quantity_kg": 10.0,
+     "transport_cost": 4.2,
+     "processing_cost": 12.0
+    },
+    {
+     "batch_id": "b-wilt",
+     "facility_id": "partner-greenearth",
+     "quantity_kg": 50.0,
+     "transport_cost": 41.5,
+     "processing_cost": 30.0
+    },
+    {
+     "batch_id": "b-dried",
+     "facility_id": "partner-sugandh",
+     "quantity_kg": 40.0,
+     "transport_cost": 16.8,
+     "processing_cost": 48.0
+    },
+    {
+     "batch_id": "c-fresh",
+     "facility_id": "partner-sugandh",
+     "quantity_kg": 50.0,
+     "transport_cost": 20.0,
+     "processing_cost": 60.0
+    },
+    {
+     "batch_id": "c-wilt",
+     "facility_id": "partner-sugandh",
+     "quantity_kg": 120.0,
+     "transport_cost": 48.0,
+     "processing_cost": 144.0
+    },
+    {
+     "batch_id": "c-dmg",
+     "facility_id": "partner-deccan",
+     "quantity_kg": 80.0,
+     "transport_cost": 58.4,
+     "processing_cost": 56.0
+    }
+   ],
+   "unallocated_batches": [],
+   "total_cost": 833.1,
+   "solver_status": "optimal"
+  }
+ },
+ "demo-compost-120": {
+  "inputs": {
+   "batches": [
+    {
+     "id": "a-fresh",
+     "event_id": "evt-wedding-a",
+     "flower_types": [
+      "rose"
+     ],
+     "condition": "fresh",
+     "quantity_kg": 60,
+     "available_from": "2026-12-19T00:30:00+05:30",
+     "available_until": "2026-12-20T18:00:00+05:30",
+     "source_location": "Sri Lakshmi Function Hall, Kukatpally",
+     "declared_at": "2026-12-19T00:30:00+05:30"
+    },
+    {
+     "id": "a-wilt",
+     "event_id": "evt-wedding-a",
+     "flower_types": [
+      "marigold"
+     ],
+     "condition": "wilting",
+     "quantity_kg": 100,
+     "available_from": "2026-12-19T00:30:00+05:30",
+     "available_until": "2026-12-21T12:00:00+05:30",
+     "source_location": "Sri Lakshmi Function Hall, Kukatpally",
+     "declared_at": "2026-12-19T00:30:00+05:30"
+    },
+    {
+     "id": "a-dmg",
+     "event_id": "evt-wedding-a",
+     "flower_types": [
+      "rose",
+      "jasmine"
+     ],
+     "condition": "damaged",
+     "quantity_kg": 50,
+     "available_from": "2026-12-19T00:30:00+05:30",
+     "available_until": "2026-12-21T12:00:00+05:30",
+     "source_location": "Sri Lakshmi Function Hall, Kukatpally",
+     "declared_at": "2026-12-19T00:30:00+05:30"
+    },
+    {
+     "id": "b-fresh",
+     "event_id": "evt-wedding-b",
+     "flower_types": [
+      "lily",
+      "rose"
+     ],
+     "condition": "fresh",
+     "quantity_kg": 40,
+     "available_from": "2026-12-19T16:00:00+05:30",
+     "available_until": "2026-12-20T20:00:00+05:30",
+     "source_location": "Royal Palace Convention, Secunderabad",
+     "declared_at": "2026-12-19T16:00:00+05:30"
+    },
+    {
+     "id": "b-wilt",
+     "event_id": "evt-wedding-b",
+     "flower_types": [
+      "marigold"
+     ],
+     "condition": "wilting",
+     "quantity_kg": 60,
+     "available_from": "2026-12-19T16:00:00+05:30",
+     "available_until": "2026-12-21T16:00:00+05:30",
+     "source_location": "Royal Palace Convention, Secunderabad",
+     "declared_at": "2026-12-19T16:00:00+05:30"
+    },
+    {
+     "id": "b-dried",
+     "event_id": "evt-wedding-b",
+     "flower_types": [
+      "rose"
+     ],
+     "condition": "dried",
+     "quantity_kg": 40,
+     "available_from": "2026-12-19T16:00:00+05:30",
+     "available_until": "2026-12-23T16:00:00+05:30",
+     "source_location": "Royal Palace Convention, Secunderabad",
+     "declared_at": "2026-12-19T16:00:00+05:30"
+    },
+    {
+     "id": "c-fresh",
+     "event_id": "evt-wedding-c",
+     "flower_types": [
+      "rose"
+     ],
+     "condition": "fresh",
+     "quantity_kg": 50,
+     "available_from": "2026-12-20T01:00:00+05:30",
+     "available_until": "2026-12-21T09:00:00+05:30",
+     "source_location": "Sapthapadi Gardens, LB Nagar",
+     "declared_at": "2026-12-20T01:00:00+05:30"
+    },
+    {
+     "id": "c-wilt",
+     "event_id": "evt-wedding-c",
+     "flower_types": [
+      "marigold",
+      "tuberose"
+     ],
+     "condition": "wilting",
+     "quantity_kg": 120,
+     "available_from": "2026-12-20T01:00:00+05:30",
+     "available_until": "2026-12-22T09:00:00+05:30",
+     "source_location": "Sapthapadi Gardens, LB Nagar",
+     "declared_at": "2026-12-20T01:00:00+05:30"
+    },
+    {
+     "id": "c-dmg",
+     "event_id": "evt-wedding-c",
+     "flower_types": [
+      "marigold"
+     ],
+     "condition": "damaged",
+     "quantity_kg": 80,
+     "available_from": "2026-12-20T01:00:00+05:30",
+     "available_until": "2026-12-22T09:00:00+05:30",
+     "source_location": "Sapthapadi Gardens, LB Nagar",
+     "declared_at": "2026-12-20T01:00:00+05:30"
+    }
+   ],
+   "facilities": [
+    {
+     "id": "partner-rebloom",
+     "name": "ReBloom Floral Reuse",
+     "kind": "reuse",
+     "accepted_flower_types": [
+      "rose",
+      "lily",
+      "jasmine",
+      "tuberose"
+     ],
+     "accepted_conditions": [
+      "fresh"
+     ],
+     "capacity_kg": 100,
+     "processing_cost_per_kg": 0.5,
+     "location": "Banjara Hills",
+     "service_area": "West and central Hyderabad",
+     "is_available": true,
+     "lat": 17.4156,
+     "lon": 78.4347
+    },
+    {
+     "id": "partner-sugandh",
+     "name": "Sugandh Incense and Dyes",
+     "kind": "upcycle",
+     "accepted_flower_types": [
+      "marigold",
+      "rose",
+      "jasmine",
+      "tuberose"
+     ],
+     "accepted_conditions": [
+      "fresh",
+      "wilting",
+      "dried"
+     ],
+     "capacity_kg": 250,
+     "processing_cost_per_kg": 1.2,
+     "location": "Uppal",
+     "service_area": "All of Hyderabad",
+     "is_available": true,
+     "lat": 17.4058,
+     "lon": 78.5591
+    },
+    {
+     "id": "partner-greenearth",
+     "name": "GreenEarth Compost Works",
+     "kind": "compost",
+     "accepted_flower_types": [],
+     "accepted_conditions": [
+      "wilting",
+      "dried",
+      "damaged"
+     ],
+     "capacity_kg": 120,
+     "processing_cost_per_kg": 0.6,
+     "location": "Medchal",
+     "service_area": "North Hyderabad and Secunderabad",
+     "is_available": true,
+     "lat": 17.629,
+     "lon": 78.4813
+    },
+    {
+     "id": "partner-deccan",
+     "name": "Deccan Vermicompost (standby)",
+     "kind": "compost",
+     "accepted_flower_types": [],
+     "accepted_conditions": [
+      "wilting",
+      "damaged"
+     ],
+     "capacity_kg": 80,
+     "processing_cost_per_kg": 0.7,
+     "location": "Shamshabad",
+     "service_area": "South Hyderabad",
+     "is_available": false,
+     "lat": 17.2403,
+     "lon": 78.4294
+    }
+   ],
+   "transport_costs": [
+    {
+     "batch_id": "a-fresh",
+     "facility_id": "partner-rebloom",
+     "cost_per_kg": 0.49
+    },
+    {
+     "batch_id": "a-fresh",
+     "facility_id": "partner-sugandh",
+     "cost_per_kg": 0.79
+    },
+    {
+     "batch_id": "a-fresh",
+     "facility_id": "partner-greenearth",
+     "cost_per_kg": 0.72
+    },
+    {
+     "batch_id": "a-fresh",
+     "facility_id": "partner-deccan",
+     "cost_per_kg": 1.05
+    },
+    {
+     "batch_id": "a-wilt",
+     "facility_id": "partner-rebloom",
+     "cost_per_kg": 0.49
+    },
+    {
+     "batch_id": "a-wilt",
+     "facility_id": "partner-sugandh",
+     "cost_per_kg": 0.79
+    },
+    {
+     "batch_id": "a-wilt",
+     "facility_id": "partner-greenearth",
+     "cost_per_kg": 0.72
+    },
+    {
+     "batch_id": "a-wilt",
+     "facility_id": "partner-deccan",
+     "cost_per_kg": 1.05
+    },
+    {
+     "batch_id": "a-dmg",
+     "facility_id": "partner-rebloom",
+     "cost_per_kg": 0.49
+    },
+    {
+     "batch_id": "a-dmg",
+     "facility_id": "partner-sugandh",
+     "cost_per_kg": 0.79
+    },
+    {
+     "batch_id": "a-dmg",
+     "facility_id": "partner-greenearth",
+     "cost_per_kg": 0.72
+    },
+    {
+     "batch_id": "a-dmg",
+     "facility_id": "partner-deccan",
+     "cost_per_kg": 1.05
+    },
+    {
+     "batch_id": "b-fresh",
+     "facility_id": "partner-rebloom",
+     "cost_per_kg": 0.42
+    },
+    {
+     "batch_id": "b-fresh",
+     "facility_id": "partner-sugandh",
+     "cost_per_kg": 0.42
+    },
+    {
+     "batch_id": "b-fresh",
+     "facility_id": "partner-greenearth",
+     "cost_per_kg": 0.83
+    },
+    {
+     "batch_id": "b-fresh",
+     "facility_id": "partner-deccan",
+     "cost_per_kg": 0.9
+    },
+    {
+     "batch_id": "b-wilt",
+     "facility_id": "partner-rebloom",
+     "cost_per_kg": 0.42
+    },
+    {
+     "batch_id": "b-wilt",
+     "facility_id": "partner-sugandh",
+     "cost_per_kg": 0.42
+    },
+    {
+     "batch_id": "b-wilt",
+     "facility_id": "partner-greenearth",
+     "cost_per_kg": 0.83
+    },
+    {
+     "batch_id": "b-wilt",
+     "facility_id": "partner-deccan",
+     "cost_per_kg": 0.9
+    },
+    {
+     "batch_id": "b-dried",
+     "facility_id": "partner-rebloom",
+     "cost_per_kg": 0.42
+    },
+    {
+     "batch_id": "b-dried",
+     "facility_id": "partner-sugandh",
+     "cost_per_kg": 0.42
+    },
+    {
+     "batch_id": "b-dried",
+     "facility_id": "partner-greenearth",
+     "cost_per_kg": 0.83
+    },
+    {
+     "batch_id": "b-dried",
+     "facility_id": "partner-deccan",
+     "cost_per_kg": 0.9
+    },
+    {
+     "batch_id": "c-fresh",
+     "facility_id": "partner-rebloom",
+     "cost_per_kg": 0.64
+    },
+    {
+     "batch_id": "c-fresh",
+     "facility_id": "partner-sugandh",
+     "cost_per_kg": 0.4
+    },
+    {
+     "batch_id": "c-fresh",
+     "facility_id": "partner-greenearth",
+     "cost_per_kg": 1.17
+    },
+    {
+     "batch_id": "c-fresh",
+     "facility_id": "partner-deccan",
+     "cost_per_kg": 0.73
+    },
+    {
+     "batch_id": "c-wilt",
+     "facility_id": "partner-rebloom",
+     "cost_per_kg": 0.64
+    },
+    {
+     "batch_id": "c-wilt",
+     "facility_id": "partner-sugandh",
+     "cost_per_kg": 0.4
+    },
+    {
+     "batch_id": "c-wilt",
+     "facility_id": "partner-greenearth",
+     "cost_per_kg": 1.17
+    },
+    {
+     "batch_id": "c-wilt",
+     "facility_id": "partner-deccan",
+     "cost_per_kg": 0.73
+    },
+    {
+     "batch_id": "c-dmg",
+     "facility_id": "partner-rebloom",
+     "cost_per_kg": 0.64
+    },
+    {
+     "batch_id": "c-dmg",
+     "facility_id": "partner-sugandh",
+     "cost_per_kg": 0.4
+    },
+    {
+     "batch_id": "c-dmg",
+     "facility_id": "partner-greenearth",
+     "cost_per_kg": 1.17
+    },
+    {
+     "batch_id": "c-dmg",
+     "facility_id": "partner-deccan",
+     "cost_per_kg": 0.73
+    }
+   ],
+   "horizon": "2026-12-20T09:00:00+05:30"
+  },
+  "result": {
+   "allocations": [
+    {
+     "batch_id": "a-fresh",
+     "facility_id": "partner-rebloom",
+     "quantity_kg": 60.0,
+     "transport_cost": 29.4,
+     "processing_cost": 30.0
+    },
+    {
+     "batch_id": "a-wilt",
+     "facility_id": "partner-greenearth",
+     "quantity_kg": 100.0,
+     "transport_cost": 72.0,
+     "processing_cost": 60.0
+    },
+    {
+     "batch_id": "a-dmg",
+     "facility_id": "partner-greenearth",
+     "quantity_kg": 20.0,
+     "transport_cost": 14.4,
+     "processing_cost": 12.0
+    },
+    {
+     "batch_id": "b-fresh",
+     "facility_id": "partner-rebloom",
+     "quantity_kg": 40.0,
+     "transport_cost": 16.8,
+     "processing_cost": 20.0
+    },
+    {
+     "batch_id": "b-wilt",
+     "facility_id": "partner-sugandh",
+     "quantity_kg": 40.0,
+     "transport_cost": 16.8,
+     "processing_cost": 48.0
+    },
+    {
+     "batch_id": "b-dried",
+     "facility_id": "partner-sugandh",
+     "quantity_kg": 40.0,
+     "transport_cost": 16.8,
+     "processing_cost": 48.0
+    },
+    {
+     "batch_id": "c-fresh",
+     "facility_id": "partner-sugandh",
+     "quantity_kg": 50.0,
+     "transport_cost": 20.0,
+     "processing_cost": 60.0
+    },
+    {
+     "batch_id": "c-wilt",
+     "facility_id": "partner-sugandh",
+     "quantity_kg": 120.0,
+     "transport_cost": 48.0,
+     "processing_cost": 144.0
+    }
+   ],
+   "unallocated_batches": [
+    {
+     "batch_id": "a-dmg",
+     "quantity_kg": 30.0,
+     "reason": "capacity_exceeded"
+    },
+    {
+     "batch_id": "b-wilt",
+     "quantity_kg": 20.0,
+     "reason": "capacity_exceeded"
+    },
+    {
+     "batch_id": "c-dmg",
+     "quantity_kg": 80.0,
+     "reason": "capacity_exceeded"
+    }
+   ],
+   "total_cost": 656.2,
+   "solver_status": "partial"
+  }
+ },
+ "demo-delay-36h": {
+  "inputs": {
+   "batches": [
+    {
+     "id": "a-fresh",
+     "event_id": "evt-wedding-a",
+     "flower_types": [
+      "rose"
+     ],
+     "condition": "fresh",
+     "quantity_kg": 60,
+     "available_from": "2026-12-19T00:30:00+05:30",
+     "available_until": "2026-12-20T18:00:00+05:30",
+     "source_location": "Sri Lakshmi Function Hall, Kukatpally",
+     "declared_at": "2026-12-19T00:30:00+05:30"
+    },
+    {
+     "id": "a-wilt",
+     "event_id": "evt-wedding-a",
+     "flower_types": [
+      "marigold"
+     ],
+     "condition": "wilting",
+     "quantity_kg": 100,
+     "available_from": "2026-12-19T00:30:00+05:30",
+     "available_until": "2026-12-21T12:00:00+05:30",
+     "source_location": "Sri Lakshmi Function Hall, Kukatpally",
+     "declared_at": "2026-12-19T00:30:00+05:30"
+    },
+    {
+     "id": "a-dmg",
+     "event_id": "evt-wedding-a",
+     "flower_types": [
+      "rose",
+      "jasmine"
+     ],
+     "condition": "damaged",
+     "quantity_kg": 50,
+     "available_from": "2026-12-19T00:30:00+05:30",
+     "available_until": "2026-12-21T12:00:00+05:30",
+     "source_location": "Sri Lakshmi Function Hall, Kukatpally",
+     "declared_at": "2026-12-19T00:30:00+05:30"
+    },
+    {
+     "id": "b-fresh",
+     "event_id": "evt-wedding-b",
+     "flower_types": [
+      "lily",
+      "rose"
+     ],
+     "condition": "fresh",
+     "quantity_kg": 40,
+     "available_from": "2026-12-19T16:00:00+05:30",
+     "available_until": "2026-12-20T20:00:00+05:30",
+     "source_location": "Royal Palace Convention, Secunderabad",
+     "declared_at": "2026-12-19T16:00:00+05:30"
+    },
+    {
+     "id": "b-wilt",
+     "event_id": "evt-wedding-b",
+     "flower_types": [
+      "marigold"
+     ],
+     "condition": "wilting",
+     "quantity_kg": 60,
+     "available_from": "2026-12-19T16:00:00+05:30",
+     "available_until": "2026-12-21T16:00:00+05:30",
+     "source_location": "Royal Palace Convention, Secunderabad",
+     "declared_at": "2026-12-19T16:00:00+05:30"
+    },
+    {
+     "id": "b-dried",
+     "event_id": "evt-wedding-b",
+     "flower_types": [
+      "rose"
+     ],
+     "condition": "dried",
+     "quantity_kg": 40,
+     "available_from": "2026-12-19T16:00:00+05:30",
+     "available_until": "2026-12-23T16:00:00+05:30",
+     "source_location": "Royal Palace Convention, Secunderabad",
+     "declared_at": "2026-12-19T16:00:00+05:30"
+    },
+    {
+     "id": "c-fresh",
+     "event_id": "evt-wedding-c",
+     "flower_types": [
+      "rose"
+     ],
+     "condition": "fresh",
+     "quantity_kg": 50,
+     "available_from": "2026-12-20T01:00:00+05:30",
+     "available_until": "2026-12-21T09:00:00+05:30",
+     "source_location": "Sapthapadi Gardens, LB Nagar",
+     "declared_at": "2026-12-20T01:00:00+05:30"
+    },
+    {
+     "id": "c-wilt",
+     "event_id": "evt-wedding-c",
+     "flower_types": [
+      "marigold",
+      "tuberose"
+     ],
+     "condition": "wilting",
+     "quantity_kg": 120,
+     "available_from": "2026-12-20T01:00:00+05:30",
+     "available_until": "2026-12-22T09:00:00+05:30",
+     "source_location": "Sapthapadi Gardens, LB Nagar",
+     "declared_at": "2026-12-20T01:00:00+05:30"
+    },
+    {
+     "id": "c-dmg",
+     "event_id": "evt-wedding-c",
+     "flower_types": [
+      "marigold"
+     ],
+     "condition": "damaged",
+     "quantity_kg": 80,
+     "available_from": "2026-12-20T01:00:00+05:30",
+     "available_until": "2026-12-22T09:00:00+05:30",
+     "source_location": "Sapthapadi Gardens, LB Nagar",
+     "declared_at": "2026-12-20T01:00:00+05:30"
+    }
+   ],
+   "facilities": [
+    {
+     "id": "partner-rebloom",
+     "name": "ReBloom Floral Reuse",
+     "kind": "reuse",
+     "accepted_flower_types": [
+      "rose",
+      "lily",
+      "jasmine",
+      "tuberose"
+     ],
+     "accepted_conditions": [
+      "fresh"
+     ],
+     "capacity_kg": 100,
+     "processing_cost_per_kg": 0.5,
+     "location": "Banjara Hills",
+     "service_area": "West and central Hyderabad",
+     "is_available": true,
+     "lat": 17.4156,
+     "lon": 78.4347
+    },
+    {
+     "id": "partner-sugandh",
+     "name": "Sugandh Incense and Dyes",
+     "kind": "upcycle",
+     "accepted_flower_types": [
+      "marigold",
+      "rose",
+      "jasmine",
+      "tuberose"
+     ],
+     "accepted_conditions": [
+      "fresh",
+      "wilting",
+      "dried"
+     ],
+     "capacity_kg": 250,
+     "processing_cost_per_kg": 1.2,
+     "location": "Uppal",
+     "service_area": "All of Hyderabad",
+     "is_available": true,
+     "lat": 17.4058,
+     "lon": 78.5591
+    },
+    {
+     "id": "partner-greenearth",
+     "name": "GreenEarth Compost Works",
+     "kind": "compost",
+     "accepted_flower_types": [],
+     "accepted_conditions": [
+      "wilting",
+      "dried",
+      "damaged"
+     ],
+     "capacity_kg": 200,
+     "processing_cost_per_kg": 0.6,
+     "location": "Medchal",
+     "service_area": "North Hyderabad and Secunderabad",
+     "is_available": true,
+     "lat": 17.629,
+     "lon": 78.4813
+    },
+    {
+     "id": "partner-deccan",
+     "name": "Deccan Vermicompost (standby)",
+     "kind": "compost",
+     "accepted_flower_types": [],
+     "accepted_conditions": [
+      "wilting",
+      "damaged"
+     ],
+     "capacity_kg": 80,
+     "processing_cost_per_kg": 0.7,
+     "location": "Shamshabad",
+     "service_area": "South Hyderabad",
+     "is_available": false,
+     "lat": 17.2403,
+     "lon": 78.4294
+    }
+   ],
+   "transport_costs": [
+    {
+     "batch_id": "a-fresh",
+     "facility_id": "partner-rebloom",
+     "cost_per_kg": 0.49
+    },
+    {
+     "batch_id": "a-fresh",
+     "facility_id": "partner-sugandh",
+     "cost_per_kg": 0.79
+    },
+    {
+     "batch_id": "a-fresh",
+     "facility_id": "partner-greenearth",
+     "cost_per_kg": 0.72
+    },
+    {
+     "batch_id": "a-fresh",
+     "facility_id": "partner-deccan",
+     "cost_per_kg": 1.05
+    },
+    {
+     "batch_id": "a-wilt",
+     "facility_id": "partner-rebloom",
+     "cost_per_kg": 0.49
+    },
+    {
+     "batch_id": "a-wilt",
+     "facility_id": "partner-sugandh",
+     "cost_per_kg": 0.79
+    },
+    {
+     "batch_id": "a-wilt",
+     "facility_id": "partner-greenearth",
+     "cost_per_kg": 0.72
+    },
+    {
+     "batch_id": "a-wilt",
+     "facility_id": "partner-deccan",
+     "cost_per_kg": 1.05
+    },
+    {
+     "batch_id": "a-dmg",
+     "facility_id": "partner-rebloom",
+     "cost_per_kg": 0.49
+    },
+    {
+     "batch_id": "a-dmg",
+     "facility_id": "partner-sugandh",
+     "cost_per_kg": 0.79
+    },
+    {
+     "batch_id": "a-dmg",
+     "facility_id": "partner-greenearth",
+     "cost_per_kg": 0.72
+    },
+    {
+     "batch_id": "a-dmg",
+     "facility_id": "partner-deccan",
+     "cost_per_kg": 1.05
+    },
+    {
+     "batch_id": "b-fresh",
+     "facility_id": "partner-rebloom",
+     "cost_per_kg": 0.42
+    },
+    {
+     "batch_id": "b-fresh",
+     "facility_id": "partner-sugandh",
+     "cost_per_kg": 0.42
+    },
+    {
+     "batch_id": "b-fresh",
+     "facility_id": "partner-greenearth",
+     "cost_per_kg": 0.83
+    },
+    {
+     "batch_id": "b-fresh",
+     "facility_id": "partner-deccan",
+     "cost_per_kg": 0.9
+    },
+    {
+     "batch_id": "b-wilt",
+     "facility_id": "partner-rebloom",
+     "cost_per_kg": 0.42
+    },
+    {
+     "batch_id": "b-wilt",
+     "facility_id": "partner-sugandh",
+     "cost_per_kg": 0.42
+    },
+    {
+     "batch_id": "b-wilt",
+     "facility_id": "partner-greenearth",
+     "cost_per_kg": 0.83
+    },
+    {
+     "batch_id": "b-wilt",
+     "facility_id": "partner-deccan",
+     "cost_per_kg": 0.9
+    },
+    {
+     "batch_id": "b-dried",
+     "facility_id": "partner-rebloom",
+     "cost_per_kg": 0.42
+    },
+    {
+     "batch_id": "b-dried",
+     "facility_id": "partner-sugandh",
+     "cost_per_kg": 0.42
+    },
+    {
+     "batch_id": "b-dried",
+     "facility_id": "partner-greenearth",
+     "cost_per_kg": 0.83
+    },
+    {
+     "batch_id": "b-dried",
+     "facility_id": "partner-deccan",
+     "cost_per_kg": 0.9
+    },
+    {
+     "batch_id": "c-fresh",
+     "facility_id": "partner-rebloom",
+     "cost_per_kg": 0.64
+    },
+    {
+     "batch_id": "c-fresh",
+     "facility_id": "partner-sugandh",
+     "cost_per_kg": 0.4
+    },
+    {
+     "batch_id": "c-fresh",
+     "facility_id": "partner-greenearth",
+     "cost_per_kg": 1.17
+    },
+    {
+     "batch_id": "c-fresh",
+     "facility_id": "partner-deccan",
+     "cost_per_kg": 0.73
+    },
+    {
+     "batch_id": "c-wilt",
+     "facility_id": "partner-rebloom",
+     "cost_per_kg": 0.64
+    },
+    {
+     "batch_id": "c-wilt",
+     "facility_id": "partner-sugandh",
+     "cost_per_kg": 0.4
+    },
+    {
+     "batch_id": "c-wilt",
+     "facility_id": "partner-greenearth",
+     "cost_per_kg": 1.17
+    },
+    {
+     "batch_id": "c-wilt",
+     "facility_id": "partner-deccan",
+     "cost_per_kg": 0.73
+    },
+    {
+     "batch_id": "c-dmg",
+     "facility_id": "partner-rebloom",
+     "cost_per_kg": 0.64
+    },
+    {
+     "batch_id": "c-dmg",
+     "facility_id": "partner-sugandh",
+     "cost_per_kg": 0.4
+    },
+    {
+     "batch_id": "c-dmg",
+     "facility_id": "partner-greenearth",
+     "cost_per_kg": 1.17
+    },
+    {
+     "batch_id": "c-dmg",
+     "facility_id": "partner-deccan",
+     "cost_per_kg": 0.73
+    }
+   ],
+   "horizon": "2026-12-21T15:30:00.000Z"
+  },
+  "result": {
+   "allocations": [
+    {
+     "batch_id": "b-dried",
+     "facility_id": "partner-greenearth",
+     "quantity_kg": 40.0,
+     "transport_cost": 33.2,
+     "processing_cost": 24.0
+    },
+    {
+     "batch_id": "c-wilt",
+     "facility_id": "partner-sugandh",
+     "quantity_kg": 120.0,
+     "transport_cost": 48.0,
+     "processing_cost": 144.0
+    },
+    {
+     "batch_id": "c-dmg",
+     "facility_id": "partner-greenearth",
+     "quantity_kg": 80.0,
+     "transport_cost": 93.6,
+     "processing_cost": 48.0
+    }
+   ],
+   "unallocated_batches": [
+    {
+     "batch_id": "a-fresh",
+     "quantity_kg": 60.0,
+     "reason": "past_deadline"
+    },
+    {
+     "batch_id": "a-wilt",
+     "quantity_kg": 100.0,
+     "reason": "past_deadline"
+    },
+    {
+     "batch_id": "a-dmg",
+     "quantity_kg": 50.0,
+     "reason": "past_deadline"
+    },
+    {
+     "batch_id": "b-fresh",
+     "quantity_kg": 40.0,
+     "reason": "past_deadline"
+    },
+    {
+     "batch_id": "b-wilt",
+     "quantity_kg": 60.0,
+     "reason": "past_deadline"
+    },
+    {
+     "batch_id": "c-fresh",
+     "quantity_kg": 50.0,
+     "reason": "past_deadline"
+    }
+   ],
+   "total_cost": 390.8,
+   "solver_status": "partial"
+  }
+ },
+ "sample-off:none": {
+  "inputs": {
+   "batches": [
+    {
+     "id": "batch-rose-fresh-01",
+     "flower_types": [
+      "rose"
+     ],
+     "quantity_kg": 50.0,
+     "condition": "fresh",
+     "available_from": "2026-06-15T08:00:00Z",
+     "available_until": "2026-06-15T20:00:00Z",
+     "source_location": "Bangalore Central Market"
+    },
+    {
+     "id": "batch-lily-wilting-01",
+     "flower_types": [
+      "lily",
+      "carnation"
+     ],
+     "quantity_kg": 30.0,
+     "condition": "wilting",
+     "available_from": "2026-06-15T08:00:00Z",
+     "available_until": "2026-06-16T02:00:00Z",
+     "source_location": "Mysore Flower Exchange"
+    },
+    {
+     "id": "batch-mixed-dried-01",
+     "flower_types": [
+      "rose",
+      "marigold",
+      "jasmine"
+     ],
+     "quantity_kg": 20.0,
+     "condition": "dried",
+     "available_from": "2026-06-15T08:00:00Z",
+     "available_until": "2026-06-16T08:00:00Z",
+     "source_location": "Hosur Road Florist Hub"
+    },
+    {
+     "id": "batch-damaged-01",
+     "flower_types": [
+      "rose"
+     ],
+     "quantity_kg": 15.0,
+     "condition": "damaged",
+     "available_from": "2026-06-15T08:00:00Z",
+     "available_until": "2026-06-15T14:00:00Z",
+     "source_location": "Koramangala Boutique"
+    }
+   ],
+   "facilities": [
+    {
+     "id": "facility-compost-01",
+     "name": "GreenCycle Composting Unit",
+     "accepted_flower_types": [],
+     "accepted_conditions": [
+      "fresh",
+      "wilting",
+      "dried",
+      "damaged"
+     ],
+     "capacity_kg": 60.0,
+     "processing_cost_per_kg": 0.8,
+     "location": "Electronic City, Bangalore",
+     "is_available": true
+    },
+    {
+     "id": "facility-biogas-01",
+     "name": "FloraGas Biodigester",
+     "accepted_flower_types": [
+      "rose",
+      "lily",
+      "carnation"
+     ],
+     "accepted_conditions": [
+      "fresh",
+      "wilting"
+     ],
+     "capacity_kg": 40.0,
+     "processing_cost_per_kg": 1.2,
+     "location": "Peenya Industrial Area",
+     "is_available": true
+    },
+    {
+     "id": "facility-potpourri-01",
+     "name": "Artisan Dried Blends Co.",
+     "accepted_flower_types": [
+      "rose",
+      "marigold",
+      "jasmine",
+      "lavender"
+     ],
+     "accepted_conditions": [
+      "dried"
+     ],
+     "capacity_kg": 25.0,
+     "processing_cost_per_kg": 2.5,
+     "location": "Indiranagar Craft Zone",
+     "is_available": true
+    },
+    {
+     "id": "facility-vermicompost-01",
+     "name": "EarthWorm Vermicompost Farm",
+     "accepted_flower_types": [],
+     "accepted_conditions": [
+      "wilting",
+      "dried",
+      "damaged"
+     ],
+     "capacity_kg": 30.0,
+     "processing_cost_per_kg": 0.6,
+     "location": "Whitefield Agri-Park",
+     "is_available": true
+    }
+   ],
+   "transport_costs": [
+    {
+     "batch_id": "batch-rose-fresh-01",
+     "facility_id": "facility-compost-01",
+     "cost_per_kg": 0.5
+    },
+    {
+     "batch_id": "batch-rose-fresh-01",
+     "facility_id": "facility-biogas-01",
+     "cost_per_kg": 0.8
+    },
+    {
+     "batch_id": "batch-rose-fresh-01",
+     "facility_id": "facility-vermicompost-01",
+     "cost_per_kg": 1.2
+    },
+    {
+     "batch_id": "batch-lily-wilting-01",
+     "facility_id": "facility-compost-01",
+     "cost_per_kg": 0.6
+    },
+    {
+     "batch_id": "batch-lily-wilting-01",
+     "facility_id": "facility-biogas-01",
+     "cost_per_kg": 0.7
+    },
+    {
+     "batch_id": "batch-lily-wilting-01",
+     "facility_id": "facility-vermicompost-01",
+     "cost_per_kg": 0.9
+    },
+    {
+     "batch_id": "batch-mixed-dried-01",
+     "facility_id": "facility-compost-01",
+     "cost_per_kg": 0.55
+    },
+    {
+     "batch_id": "batch-mixed-dried-01",
+     "facility_id": "facility-potpourri-01",
+     "cost_per_kg": 1.0
+    },
+    {
+     "batch_id": "batch-mixed-dried-01",
+     "facility_id": "facility-vermicompost-01",
+     "cost_per_kg": 0.75
+    },
+    {
+     "batch_id": "batch-damaged-01",
+     "facility_id": "facility-compost-01",
+     "cost_per_kg": 0.4
+    },
+    {
+     "batch_id": "batch-damaged-01",
+     "facility_id": "facility-vermicompost-01",
+     "cost_per_kg": 1.1
+    }
+   ],
+   "horizon": "2026-06-15T08:00:00+00:00"
+  },
+  "result": {
+   "allocations": [
+    {
+     "batch_id": "batch-rose-fresh-01",
+     "facility_id": "facility-compost-01",
+     "quantity_kg": 45.0,
+     "transport_cost": 22.5,
+     "processing_cost": 36.0
+    },
+    {
+     "batch_id": "batch-rose-fresh-01",
+     "facility_id": "facility-biogas-01",
+     "quantity_kg": 5.0,
+     "transport_cost": 4.0,
+     "processing_cost": 6.0
+    },
+    {
+     "batch_id": "batch-lily-wilting-01",
+     "facility_id": "facility-biogas-01",
+     "quantity_kg": 20.0,
+     "transport_cost": 14.0,
+     "processing_cost": 24.0
+    },
+    {
+     "batch_id": "batch-lily-wilting-01",
+     "facility_id": "facility-vermicompost-01",
+     "quantity_kg": 10.0,
+     "transport_cost": 9.0,
+     "processing_cost": 6.0
+    },
+    {
+     "batch_id": "batch-mixed-dried-01",
+     "facility_id": "facility-vermicompost-01",
+     "quantity_kg": 20.0,
+     "transport_cost": 15.0,
+     "processing_cost": 12.0
+    },
+    {
+     "batch_id": "batch-damaged-01",
+     "facility_id": "facility-compost-01",
+     "quantity_kg": 15.0,
+     "transport_cost": 6.0,
+     "processing_cost": 12.0
+    }
+   ],
+   "unallocated_batches": [],
+   "total_cost": 166.5,
+   "solver_status": "optimal"
+  }
+ },
+ "sample-off:facility-compost-01": {
+  "inputs": {
+   "batches": [
+    {
+     "id": "batch-rose-fresh-01",
+     "flower_types": [
+      "rose"
+     ],
+     "quantity_kg": 50.0,
+     "condition": "fresh",
+     "available_from": "2026-06-15T08:00:00Z",
+     "available_until": "2026-06-15T20:00:00Z",
+     "source_location": "Bangalore Central Market"
+    },
+    {
+     "id": "batch-lily-wilting-01",
+     "flower_types": [
+      "lily",
+      "carnation"
+     ],
+     "quantity_kg": 30.0,
+     "condition": "wilting",
+     "available_from": "2026-06-15T08:00:00Z",
+     "available_until": "2026-06-16T02:00:00Z",
+     "source_location": "Mysore Flower Exchange"
+    },
+    {
+     "id": "batch-mixed-dried-01",
+     "flower_types": [
+      "rose",
+      "marigold",
+      "jasmine"
+     ],
+     "quantity_kg": 20.0,
+     "condition": "dried",
+     "available_from": "2026-06-15T08:00:00Z",
+     "available_until": "2026-06-16T08:00:00Z",
+     "source_location": "Hosur Road Florist Hub"
+    },
+    {
+     "id": "batch-damaged-01",
+     "flower_types": [
+      "rose"
+     ],
+     "quantity_kg": 15.0,
+     "condition": "damaged",
+     "available_from": "2026-06-15T08:00:00Z",
+     "available_until": "2026-06-15T14:00:00Z",
+     "source_location": "Koramangala Boutique"
+    }
+   ],
+   "facilities": [
+    {
+     "id": "facility-compost-01",
+     "name": "GreenCycle Composting Unit",
+     "accepted_flower_types": [],
+     "accepted_conditions": [
+      "fresh",
+      "wilting",
+      "dried",
+      "damaged"
+     ],
+     "capacity_kg": 60.0,
+     "processing_cost_per_kg": 0.8,
+     "location": "Electronic City, Bangalore",
+     "is_available": false
+    },
+    {
+     "id": "facility-biogas-01",
+     "name": "FloraGas Biodigester",
+     "accepted_flower_types": [
+      "rose",
+      "lily",
+      "carnation"
+     ],
+     "accepted_conditions": [
+      "fresh",
+      "wilting"
+     ],
+     "capacity_kg": 40.0,
+     "processing_cost_per_kg": 1.2,
+     "location": "Peenya Industrial Area",
+     "is_available": true
+    },
+    {
+     "id": "facility-potpourri-01",
+     "name": "Artisan Dried Blends Co.",
+     "accepted_flower_types": [
+      "rose",
+      "marigold",
+      "jasmine",
+      "lavender"
+     ],
+     "accepted_conditions": [
+      "dried"
+     ],
+     "capacity_kg": 25.0,
+     "processing_cost_per_kg": 2.5,
+     "location": "Indiranagar Craft Zone",
+     "is_available": true
+    },
+    {
+     "id": "facility-vermicompost-01",
+     "name": "EarthWorm Vermicompost Farm",
+     "accepted_flower_types": [],
+     "accepted_conditions": [
+      "wilting",
+      "dried",
+      "damaged"
+     ],
+     "capacity_kg": 30.0,
+     "processing_cost_per_kg": 0.6,
+     "location": "Whitefield Agri-Park",
+     "is_available": true
+    }
+   ],
+   "transport_costs": [
+    {
+     "batch_id": "batch-rose-fresh-01",
+     "facility_id": "facility-compost-01",
+     "cost_per_kg": 0.5
+    },
+    {
+     "batch_id": "batch-rose-fresh-01",
+     "facility_id": "facility-biogas-01",
+     "cost_per_kg": 0.8
+    },
+    {
+     "batch_id": "batch-rose-fresh-01",
+     "facility_id": "facility-vermicompost-01",
+     "cost_per_kg": 1.2
+    },
+    {
+     "batch_id": "batch-lily-wilting-01",
+     "facility_id": "facility-compost-01",
+     "cost_per_kg": 0.6
+    },
+    {
+     "batch_id": "batch-lily-wilting-01",
+     "facility_id": "facility-biogas-01",
+     "cost_per_kg": 0.7
+    },
+    {
+     "batch_id": "batch-lily-wilting-01",
+     "facility_id": "facility-vermicompost-01",
+     "cost_per_kg": 0.9
+    },
+    {
+     "batch_id": "batch-mixed-dried-01",
+     "facility_id": "facility-compost-01",
+     "cost_per_kg": 0.55
+    },
+    {
+     "batch_id": "batch-mixed-dried-01",
+     "facility_id": "facility-potpourri-01",
+     "cost_per_kg": 1.0
+    },
+    {
+     "batch_id": "batch-mixed-dried-01",
+     "facility_id": "facility-vermicompost-01",
+     "cost_per_kg": 0.75
+    },
+    {
+     "batch_id": "batch-damaged-01",
+     "facility_id": "facility-compost-01",
+     "cost_per_kg": 0.4
+    },
+    {
+     "batch_id": "batch-damaged-01",
+     "facility_id": "facility-vermicompost-01",
+     "cost_per_kg": 1.1
+    }
+   ],
+   "horizon": "2026-06-15T08:00:00+00:00"
+  },
+  "result": {
+   "allocations": [
+    {
+     "batch_id": "batch-rose-fresh-01",
+     "facility_id": "facility-biogas-01",
+     "quantity_kg": 40.0,
+     "transport_cost": 32.0,
+     "processing_cost": 48.0
+    },
+    {
+     "batch_id": "batch-lily-wilting-01",
+     "facility_id": "facility-vermicompost-01",
+     "quantity_kg": 30.0,
+     "transport_cost": 27.0,
+     "processing_cost": 18.0
+    },
+    {
+     "batch_id": "batch-mixed-dried-01",
+     "facility_id": "facility-potpourri-01",
+     "quantity_kg": 20.0,
+     "transport_cost": 20.0,
+     "processing_cost": 50.0
+    }
+   ],
+   "unallocated_batches": [
+    {
+     "batch_id": "batch-rose-fresh-01",
+     "quantity_kg": 10.0,
+     "reason": "capacity_exceeded"
+    },
+    {
+     "batch_id": "batch-damaged-01",
+     "quantity_kg": 15.0,
+     "reason": "capacity_exceeded"
+    }
+   ],
+   "total_cost": 195.0,
+   "solver_status": "partial"
+  }
+ },
+ "sample-off:facility-biogas-01": {
+  "inputs": {
+   "batches": [
+    {
+     "id": "batch-rose-fresh-01",
+     "flower_types": [
+      "rose"
+     ],
+     "quantity_kg": 50.0,
+     "condition": "fresh",
+     "available_from": "2026-06-15T08:00:00Z",
+     "available_until": "2026-06-15T20:00:00Z",
+     "source_location": "Bangalore Central Market"
+    },
+    {
+     "id": "batch-lily-wilting-01",
+     "flower_types": [
+      "lily",
+      "carnation"
+     ],
+     "quantity_kg": 30.0,
+     "condition": "wilting",
+     "available_from": "2026-06-15T08:00:00Z",
+     "available_until": "2026-06-16T02:00:00Z",
+     "source_location": "Mysore Flower Exchange"
+    },
+    {
+     "id": "batch-mixed-dried-01",
+     "flower_types": [
+      "rose",
+      "marigold",
+      "jasmine"
+     ],
+     "quantity_kg": 20.0,
+     "condition": "dried",
+     "available_from": "2026-06-15T08:00:00Z",
+     "available_until": "2026-06-16T08:00:00Z",
+     "source_location": "Hosur Road Florist Hub"
+    },
+    {
+     "id": "batch-damaged-01",
+     "flower_types": [
+      "rose"
+     ],
+     "quantity_kg": 15.0,
+     "condition": "damaged",
+     "available_from": "2026-06-15T08:00:00Z",
+     "available_until": "2026-06-15T14:00:00Z",
+     "source_location": "Koramangala Boutique"
+    }
+   ],
+   "facilities": [
+    {
+     "id": "facility-compost-01",
+     "name": "GreenCycle Composting Unit",
+     "accepted_flower_types": [],
+     "accepted_conditions": [
+      "fresh",
+      "wilting",
+      "dried",
+      "damaged"
+     ],
+     "capacity_kg": 60.0,
+     "processing_cost_per_kg": 0.8,
+     "location": "Electronic City, Bangalore",
+     "is_available": true
+    },
+    {
+     "id": "facility-biogas-01",
+     "name": "FloraGas Biodigester",
+     "accepted_flower_types": [
+      "rose",
+      "lily",
+      "carnation"
+     ],
+     "accepted_conditions": [
+      "fresh",
+      "wilting"
+     ],
+     "capacity_kg": 40.0,
+     "processing_cost_per_kg": 1.2,
+     "location": "Peenya Industrial Area",
+     "is_available": false
+    },
+    {
+     "id": "facility-potpourri-01",
+     "name": "Artisan Dried Blends Co.",
+     "accepted_flower_types": [
+      "rose",
+      "marigold",
+      "jasmine",
+      "lavender"
+     ],
+     "accepted_conditions": [
+      "dried"
+     ],
+     "capacity_kg": 25.0,
+     "processing_cost_per_kg": 2.5,
+     "location": "Indiranagar Craft Zone",
+     "is_available": true
+    },
+    {
+     "id": "facility-vermicompost-01",
+     "name": "EarthWorm Vermicompost Farm",
+     "accepted_flower_types": [],
+     "accepted_conditions": [
+      "wilting",
+      "dried",
+      "damaged"
+     ],
+     "capacity_kg": 30.0,
+     "processing_cost_per_kg": 0.6,
+     "location": "Whitefield Agri-Park",
+     "is_available": true
+    }
+   ],
+   "transport_costs": [
+    {
+     "batch_id": "batch-rose-fresh-01",
+     "facility_id": "facility-compost-01",
+     "cost_per_kg": 0.5
+    },
+    {
+     "batch_id": "batch-rose-fresh-01",
+     "facility_id": "facility-biogas-01",
+     "cost_per_kg": 0.8
+    },
+    {
+     "batch_id": "batch-rose-fresh-01",
+     "facility_id": "facility-vermicompost-01",
+     "cost_per_kg": 1.2
+    },
+    {
+     "batch_id": "batch-lily-wilting-01",
+     "facility_id": "facility-compost-01",
+     "cost_per_kg": 0.6
+    },
+    {
+     "batch_id": "batch-lily-wilting-01",
+     "facility_id": "facility-biogas-01",
+     "cost_per_kg": 0.7
+    },
+    {
+     "batch_id": "batch-lily-wilting-01",
+     "facility_id": "facility-vermicompost-01",
+     "cost_per_kg": 0.9
+    },
+    {
+     "batch_id": "batch-mixed-dried-01",
+     "facility_id": "facility-compost-01",
+     "cost_per_kg": 0.55
+    },
+    {
+     "batch_id": "batch-mixed-dried-01",
+     "facility_id": "facility-potpourri-01",
+     "cost_per_kg": 1.0
+    },
+    {
+     "batch_id": "batch-mixed-dried-01",
+     "facility_id": "facility-vermicompost-01",
+     "cost_per_kg": 0.75
+    },
+    {
+     "batch_id": "batch-damaged-01",
+     "facility_id": "facility-compost-01",
+     "cost_per_kg": 0.4
+    },
+    {
+     "batch_id": "batch-damaged-01",
+     "facility_id": "facility-vermicompost-01",
+     "cost_per_kg": 1.1
+    }
+   ],
+   "horizon": "2026-06-15T08:00:00+00:00"
+  },
+  "result": {
+   "allocations": [
+    {
+     "batch_id": "batch-rose-fresh-01",
+     "facility_id": "facility-compost-01",
+     "quantity_kg": 45.0,
+     "transport_cost": 22.5,
+     "processing_cost": 36.0
+    },
+    {
+     "batch_id": "batch-lily-wilting-01",
+     "facility_id": "facility-vermicompost-01",
+     "quantity_kg": 30.0,
+     "transport_cost": 27.0,
+     "processing_cost": 18.0
+    },
+    {
+     "batch_id": "batch-mixed-dried-01",
+     "facility_id": "facility-potpourri-01",
+     "quantity_kg": 20.0,
+     "transport_cost": 20.0,
+     "processing_cost": 50.0
+    },
+    {
+     "batch_id": "batch-damaged-01",
+     "facility_id": "facility-compost-01",
+     "quantity_kg": 15.0,
+     "transport_cost": 6.0,
+     "processing_cost": 12.0
+    }
+   ],
+   "unallocated_batches": [
+    {
+     "batch_id": "batch-rose-fresh-01",
+     "quantity_kg": 5.0,
+     "reason": "capacity_exceeded"
+    }
+   ],
+   "total_cost": 191.5,
+   "solver_status": "partial"
+  }
+ },
+ "sample-off:facility-potpourri-01": {
+  "inputs": {
+   "batches": [
+    {
+     "id": "batch-rose-fresh-01",
+     "flower_types": [
+      "rose"
+     ],
+     "quantity_kg": 50.0,
+     "condition": "fresh",
+     "available_from": "2026-06-15T08:00:00Z",
+     "available_until": "2026-06-15T20:00:00Z",
+     "source_location": "Bangalore Central Market"
+    },
+    {
+     "id": "batch-lily-wilting-01",
+     "flower_types": [
+      "lily",
+      "carnation"
+     ],
+     "quantity_kg": 30.0,
+     "condition": "wilting",
+     "available_from": "2026-06-15T08:00:00Z",
+     "available_until": "2026-06-16T02:00:00Z",
+     "source_location": "Mysore Flower Exchange"
+    },
+    {
+     "id": "batch-mixed-dried-01",
+     "flower_types": [
+      "rose",
+      "marigold",
+      "jasmine"
+     ],
+     "quantity_kg": 20.0,
+     "condition": "dried",
+     "available_from": "2026-06-15T08:00:00Z",
+     "available_until": "2026-06-16T08:00:00Z",
+     "source_location": "Hosur Road Florist Hub"
+    },
+    {
+     "id": "batch-damaged-01",
+     "flower_types": [
+      "rose"
+     ],
+     "quantity_kg": 15.0,
+     "condition": "damaged",
+     "available_from": "2026-06-15T08:00:00Z",
+     "available_until": "2026-06-15T14:00:00Z",
+     "source_location": "Koramangala Boutique"
+    }
+   ],
+   "facilities": [
+    {
+     "id": "facility-compost-01",
+     "name": "GreenCycle Composting Unit",
+     "accepted_flower_types": [],
+     "accepted_conditions": [
+      "fresh",
+      "wilting",
+      "dried",
+      "damaged"
+     ],
+     "capacity_kg": 60.0,
+     "processing_cost_per_kg": 0.8,
+     "location": "Electronic City, Bangalore",
+     "is_available": true
+    },
+    {
+     "id": "facility-biogas-01",
+     "name": "FloraGas Biodigester",
+     "accepted_flower_types": [
+      "rose",
+      "lily",
+      "carnation"
+     ],
+     "accepted_conditions": [
+      "fresh",
+      "wilting"
+     ],
+     "capacity_kg": 40.0,
+     "processing_cost_per_kg": 1.2,
+     "location": "Peenya Industrial Area",
+     "is_available": true
+    },
+    {
+     "id": "facility-potpourri-01",
+     "name": "Artisan Dried Blends Co.",
+     "accepted_flower_types": [
+      "rose",
+      "marigold",
+      "jasmine",
+      "lavender"
+     ],
+     "accepted_conditions": [
+      "dried"
+     ],
+     "capacity_kg": 25.0,
+     "processing_cost_per_kg": 2.5,
+     "location": "Indiranagar Craft Zone",
+     "is_available": false
+    },
+    {
+     "id": "facility-vermicompost-01",
+     "name": "EarthWorm Vermicompost Farm",
+     "accepted_flower_types": [],
+     "accepted_conditions": [
+      "wilting",
+      "dried",
+      "damaged"
+     ],
+     "capacity_kg": 30.0,
+     "processing_cost_per_kg": 0.6,
+     "location": "Whitefield Agri-Park",
+     "is_available": true
+    }
+   ],
+   "transport_costs": [
+    {
+     "batch_id": "batch-rose-fresh-01",
+     "facility_id": "facility-compost-01",
+     "cost_per_kg": 0.5
+    },
+    {
+     "batch_id": "batch-rose-fresh-01",
+     "facility_id": "facility-biogas-01",
+     "cost_per_kg": 0.8
+    },
+    {
+     "batch_id": "batch-rose-fresh-01",
+     "facility_id": "facility-vermicompost-01",
+     "cost_per_kg": 1.2
+    },
+    {
+     "batch_id": "batch-lily-wilting-01",
+     "facility_id": "facility-compost-01",
+     "cost_per_kg": 0.6
+    },
+    {
+     "batch_id": "batch-lily-wilting-01",
+     "facility_id": "facility-biogas-01",
+     "cost_per_kg": 0.7
+    },
+    {
+     "batch_id": "batch-lily-wilting-01",
+     "facility_id": "facility-vermicompost-01",
+     "cost_per_kg": 0.9
+    },
+    {
+     "batch_id": "batch-mixed-dried-01",
+     "facility_id": "facility-compost-01",
+     "cost_per_kg": 0.55
+    },
+    {
+     "batch_id": "batch-mixed-dried-01",
+     "facility_id": "facility-potpourri-01",
+     "cost_per_kg": 1.0
+    },
+    {
+     "batch_id": "batch-mixed-dried-01",
+     "facility_id": "facility-vermicompost-01",
+     "cost_per_kg": 0.75
+    },
+    {
+     "batch_id": "batch-damaged-01",
+     "facility_id": "facility-compost-01",
+     "cost_per_kg": 0.4
+    },
+    {
+     "batch_id": "batch-damaged-01",
+     "facility_id": "facility-vermicompost-01",
+     "cost_per_kg": 1.1
+    }
+   ],
+   "horizon": "2026-06-15T08:00:00+00:00"
+  },
+  "result": {
+   "allocations": [
+    {
+     "batch_id": "batch-rose-fresh-01",
+     "facility_id": "facility-compost-01",
+     "quantity_kg": 45.0,
+     "transport_cost": 22.5,
+     "processing_cost": 36.0
+    },
+    {
+     "batch_id": "batch-rose-fresh-01",
+     "facility_id": "facility-biogas-01",
+     "quantity_kg": 5.0,
+     "transport_cost": 4.0,
+     "processing_cost": 6.0
+    },
+    {
+     "batch_id": "batch-lily-wilting-01",
+     "facility_id": "facility-biogas-01",
+     "quantity_kg": 20.0,
+     "transport_cost": 14.0,
+     "processing_cost": 24.0
+    },
+    {
+     "batch_id": "batch-lily-wilting-01",
+     "facility_id": "facility-vermicompost-01",
+     "quantity_kg": 10.0,
+     "transport_cost": 9.0,
+     "processing_cost": 6.0
+    },
+    {
+     "batch_id": "batch-mixed-dried-01",
+     "facility_id": "facility-vermicompost-01",
+     "quantity_kg": 20.0,
+     "transport_cost": 15.0,
+     "processing_cost": 12.0
+    },
+    {
+     "batch_id": "batch-damaged-01",
+     "facility_id": "facility-compost-01",
+     "quantity_kg": 15.0,
+     "transport_cost": 6.0,
+     "processing_cost": 12.0
+    }
+   ],
+   "unallocated_batches": [],
+   "total_cost": 166.5,
+   "solver_status": "optimal"
+  }
+ },
+ "sample-off:facility-vermicompost-01": {
+  "inputs": {
+   "batches": [
+    {
+     "id": "batch-rose-fresh-01",
+     "flower_types": [
+      "rose"
+     ],
+     "quantity_kg": 50.0,
+     "condition": "fresh",
+     "available_from": "2026-06-15T08:00:00Z",
+     "available_until": "2026-06-15T20:00:00Z",
+     "source_location": "Bangalore Central Market"
+    },
+    {
+     "id": "batch-lily-wilting-01",
+     "flower_types": [
+      "lily",
+      "carnation"
+     ],
+     "quantity_kg": 30.0,
+     "condition": "wilting",
+     "available_from": "2026-06-15T08:00:00Z",
+     "available_until": "2026-06-16T02:00:00Z",
+     "source_location": "Mysore Flower Exchange"
+    },
+    {
+     "id": "batch-mixed-dried-01",
+     "flower_types": [
+      "rose",
+      "marigold",
+      "jasmine"
+     ],
+     "quantity_kg": 20.0,
+     "condition": "dried",
+     "available_from": "2026-06-15T08:00:00Z",
+     "available_until": "2026-06-16T08:00:00Z",
+     "source_location": "Hosur Road Florist Hub"
+    },
+    {
+     "id": "batch-damaged-01",
+     "flower_types": [
+      "rose"
+     ],
+     "quantity_kg": 15.0,
+     "condition": "damaged",
+     "available_from": "2026-06-15T08:00:00Z",
+     "available_until": "2026-06-15T14:00:00Z",
+     "source_location": "Koramangala Boutique"
+    }
+   ],
+   "facilities": [
+    {
+     "id": "facility-compost-01",
+     "name": "GreenCycle Composting Unit",
+     "accepted_flower_types": [],
+     "accepted_conditions": [
+      "fresh",
+      "wilting",
+      "dried",
+      "damaged"
+     ],
+     "capacity_kg": 60.0,
+     "processing_cost_per_kg": 0.8,
+     "location": "Electronic City, Bangalore",
+     "is_available": true
+    },
+    {
+     "id": "facility-biogas-01",
+     "name": "FloraGas Biodigester",
+     "accepted_flower_types": [
+      "rose",
+      "lily",
+      "carnation"
+     ],
+     "accepted_conditions": [
+      "fresh",
+      "wilting"
+     ],
+     "capacity_kg": 40.0,
+     "processing_cost_per_kg": 1.2,
+     "location": "Peenya Industrial Area",
+     "is_available": true
+    },
+    {
+     "id": "facility-potpourri-01",
+     "name": "Artisan Dried Blends Co.",
+     "accepted_flower_types": [
+      "rose",
+      "marigold",
+      "jasmine",
+      "lavender"
+     ],
+     "accepted_conditions": [
+      "dried"
+     ],
+     "capacity_kg": 25.0,
+     "processing_cost_per_kg": 2.5,
+     "location": "Indiranagar Craft Zone",
+     "is_available": true
+    },
+    {
+     "id": "facility-vermicompost-01",
+     "name": "EarthWorm Vermicompost Farm",
+     "accepted_flower_types": [],
+     "accepted_conditions": [
+      "wilting",
+      "dried",
+      "damaged"
+     ],
+     "capacity_kg": 30.0,
+     "processing_cost_per_kg": 0.6,
+     "location": "Whitefield Agri-Park",
+     "is_available": false
+    }
+   ],
+   "transport_costs": [
+    {
+     "batch_id": "batch-rose-fresh-01",
+     "facility_id": "facility-compost-01",
+     "cost_per_kg": 0.5
+    },
+    {
+     "batch_id": "batch-rose-fresh-01",
+     "facility_id": "facility-biogas-01",
+     "cost_per_kg": 0.8
+    },
+    {
+     "batch_id": "batch-rose-fresh-01",
+     "facility_id": "facility-vermicompost-01",
+     "cost_per_kg": 1.2
+    },
+    {
+     "batch_id": "batch-lily-wilting-01",
+     "facility_id": "facility-compost-01",
+     "cost_per_kg": 0.6
+    },
+    {
+     "batch_id": "batch-lily-wilting-01",
+     "facility_id": "facility-biogas-01",
+     "cost_per_kg": 0.7
+    },
+    {
+     "batch_id": "batch-lily-wilting-01",
+     "facility_id": "facility-vermicompost-01",
+     "cost_per_kg": 0.9
+    },
+    {
+     "batch_id": "batch-mixed-dried-01",
+     "facility_id": "facility-compost-01",
+     "cost_per_kg": 0.55
+    },
+    {
+     "batch_id": "batch-mixed-dried-01",
+     "facility_id": "facility-potpourri-01",
+     "cost_per_kg": 1.0
+    },
+    {
+     "batch_id": "batch-mixed-dried-01",
+     "facility_id": "facility-vermicompost-01",
+     "cost_per_kg": 0.75
+    },
+    {
+     "batch_id": "batch-damaged-01",
+     "facility_id": "facility-compost-01",
+     "cost_per_kg": 0.4
+    },
+    {
+     "batch_id": "batch-damaged-01",
+     "facility_id": "facility-vermicompost-01",
+     "cost_per_kg": 1.1
+    }
+   ],
+   "horizon": "2026-06-15T08:00:00+00:00"
+  },
+  "result": {
+   "allocations": [
+    {
+     "batch_id": "batch-rose-fresh-01",
+     "facility_id": "facility-compost-01",
+     "quantity_kg": 40.0,
+     "transport_cost": 20.0,
+     "processing_cost": 32.0
+    },
+    {
+     "batch_id": "batch-rose-fresh-01",
+     "facility_id": "facility-biogas-01",
+     "quantity_kg": 10.0,
+     "transport_cost": 8.0,
+     "processing_cost": 12.0
+    },
+    {
+     "batch_id": "batch-lily-wilting-01",
+     "facility_id": "facility-biogas-01",
+     "quantity_kg": 30.0,
+     "transport_cost": 21.0,
+     "processing_cost": 36.0
+    },
+    {
+     "batch_id": "batch-mixed-dried-01",
+     "facility_id": "facility-compost-01",
+     "quantity_kg": 5.0,
+     "transport_cost": 2.75,
+     "processing_cost": 4.0
+    },
+    {
+     "batch_id": "batch-mixed-dried-01",
+     "facility_id": "facility-potpourri-01",
+     "quantity_kg": 15.0,
+     "transport_cost": 15.0,
+     "processing_cost": 37.5
+    },
+    {
+     "batch_id": "batch-damaged-01",
+     "facility_id": "facility-compost-01",
+     "quantity_kg": 15.0,
+     "transport_cost": 6.0,
+     "processing_cost": 12.0
+    }
+   ],
+   "unallocated_batches": [],
+   "total_cost": 206.25,
+   "solver_status": "optimal"
+  }
+ },
+ "sample-off:facility-compost-01|facility-biogas-01": {
+  "inputs": {
+   "batches": [
+    {
+     "id": "batch-rose-fresh-01",
+     "flower_types": [
+      "rose"
+     ],
+     "quantity_kg": 50.0,
+     "condition": "fresh",
+     "available_from": "2026-06-15T08:00:00Z",
+     "available_until": "2026-06-15T20:00:00Z",
+     "source_location": "Bangalore Central Market"
+    },
+    {
+     "id": "batch-lily-wilting-01",
+     "flower_types": [
+      "lily",
+      "carnation"
+     ],
+     "quantity_kg": 30.0,
+     "condition": "wilting",
+     "available_from": "2026-06-15T08:00:00Z",
+     "available_until": "2026-06-16T02:00:00Z",
+     "source_location": "Mysore Flower Exchange"
+    },
+    {
+     "id": "batch-mixed-dried-01",
+     "flower_types": [
+      "rose",
+      "marigold",
+      "jasmine"
+     ],
+     "quantity_kg": 20.0,
+     "condition": "dried",
+     "available_from": "2026-06-15T08:00:00Z",
+     "available_until": "2026-06-16T08:00:00Z",
+     "source_location": "Hosur Road Florist Hub"
+    },
+    {
+     "id": "batch-damaged-01",
+     "flower_types": [
+      "rose"
+     ],
+     "quantity_kg": 15.0,
+     "condition": "damaged",
+     "available_from": "2026-06-15T08:00:00Z",
+     "available_until": "2026-06-15T14:00:00Z",
+     "source_location": "Koramangala Boutique"
+    }
+   ],
+   "facilities": [
+    {
+     "id": "facility-compost-01",
+     "name": "GreenCycle Composting Unit",
+     "accepted_flower_types": [],
+     "accepted_conditions": [
+      "fresh",
+      "wilting",
+      "dried",
+      "damaged"
+     ],
+     "capacity_kg": 60.0,
+     "processing_cost_per_kg": 0.8,
+     "location": "Electronic City, Bangalore",
+     "is_available": false
+    },
+    {
+     "id": "facility-biogas-01",
+     "name": "FloraGas Biodigester",
+     "accepted_flower_types": [
+      "rose",
+      "lily",
+      "carnation"
+     ],
+     "accepted_conditions": [
+      "fresh",
+      "wilting"
+     ],
+     "capacity_kg": 40.0,
+     "processing_cost_per_kg": 1.2,
+     "location": "Peenya Industrial Area",
+     "is_available": false
+    },
+    {
+     "id": "facility-potpourri-01",
+     "name": "Artisan Dried Blends Co.",
+     "accepted_flower_types": [
+      "rose",
+      "marigold",
+      "jasmine",
+      "lavender"
+     ],
+     "accepted_conditions": [
+      "dried"
+     ],
+     "capacity_kg": 25.0,
+     "processing_cost_per_kg": 2.5,
+     "location": "Indiranagar Craft Zone",
+     "is_available": true
+    },
+    {
+     "id": "facility-vermicompost-01",
+     "name": "EarthWorm Vermicompost Farm",
+     "accepted_flower_types": [],
+     "accepted_conditions": [
+      "wilting",
+      "dried",
+      "damaged"
+     ],
+     "capacity_kg": 30.0,
+     "processing_cost_per_kg": 0.6,
+     "location": "Whitefield Agri-Park",
+     "is_available": true
+    }
+   ],
+   "transport_costs": [
+    {
+     "batch_id": "batch-rose-fresh-01",
+     "facility_id": "facility-compost-01",
+     "cost_per_kg": 0.5
+    },
+    {
+     "batch_id": "batch-rose-fresh-01",
+     "facility_id": "facility-biogas-01",
+     "cost_per_kg": 0.8
+    },
+    {
+     "batch_id": "batch-rose-fresh-01",
+     "facility_id": "facility-vermicompost-01",
+     "cost_per_kg": 1.2
+    },
+    {
+     "batch_id": "batch-lily-wilting-01",
+     "facility_id": "facility-compost-01",
+     "cost_per_kg": 0.6
+    },
+    {
+     "batch_id": "batch-lily-wilting-01",
+     "facility_id": "facility-biogas-01",
+     "cost_per_kg": 0.7
+    },
+    {
+     "batch_id": "batch-lily-wilting-01",
+     "facility_id": "facility-vermicompost-01",
+     "cost_per_kg": 0.9
+    },
+    {
+     "batch_id": "batch-mixed-dried-01",
+     "facility_id": "facility-compost-01",
+     "cost_per_kg": 0.55
+    },
+    {
+     "batch_id": "batch-mixed-dried-01",
+     "facility_id": "facility-potpourri-01",
+     "cost_per_kg": 1.0
+    },
+    {
+     "batch_id": "batch-mixed-dried-01",
+     "facility_id": "facility-vermicompost-01",
+     "cost_per_kg": 0.75
+    },
+    {
+     "batch_id": "batch-damaged-01",
+     "facility_id": "facility-compost-01",
+     "cost_per_kg": 0.4
+    },
+    {
+     "batch_id": "batch-damaged-01",
+     "facility_id": "facility-vermicompost-01",
+     "cost_per_kg": 1.1
+    }
+   ],
+   "horizon": "2026-06-15T08:00:00+00:00"
+  },
+  "result": {
+   "allocations": [
+    {
+     "batch_id": "batch-lily-wilting-01",
+     "facility_id": "facility-vermicompost-01",
+     "quantity_kg": 30.0,
+     "transport_cost": 27.0,
+     "processing_cost": 18.0
+    },
+    {
+     "batch_id": "batch-mixed-dried-01",
+     "facility_id": "facility-potpourri-01",
+     "quantity_kg": 20.0,
+     "transport_cost": 20.0,
+     "processing_cost": 50.0
+    }
+   ],
+   "unallocated_batches": [
+    {
+     "batch_id": "batch-rose-fresh-01",
+     "quantity_kg": 50.0,
+     "reason": "no_compatible_facility"
+    },
+    {
+     "batch_id": "batch-damaged-01",
+     "quantity_kg": 15.0,
+     "reason": "capacity_exceeded"
+    }
+   ],
+   "total_cost": 115.0,
+   "solver_status": "partial"
+  }
+ },
+ "sample-off:facility-compost-01|facility-potpourri-01": {
+  "inputs": {
+   "batches": [
+    {
+     "id": "batch-rose-fresh-01",
+     "flower_types": [
+      "rose"
+     ],
+     "quantity_kg": 50.0,
+     "condition": "fresh",
+     "available_from": "2026-06-15T08:00:00Z",
+     "available_until": "2026-06-15T20:00:00Z",
+     "source_location": "Bangalore Central Market"
+    },
+    {
+     "id": "batch-lily-wilting-01",
+     "flower_types": [
+      "lily",
+      "carnation"
+     ],
+     "quantity_kg": 30.0,
+     "condition": "wilting",
+     "available_from": "2026-06-15T08:00:00Z",
+     "available_until": "2026-06-16T02:00:00Z",
+     "source_location": "Mysore Flower Exchange"
+    },
+    {
+     "id": "batch-mixed-dried-01",
+     "flower_types": [
+      "rose",
+      "marigold",
+      "jasmine"
+     ],
+     "quantity_kg": 20.0,
+     "condition": "dried",
+     "available_from": "2026-06-15T08:00:00Z",
+     "available_until": "2026-06-16T08:00:00Z",
+     "source_location": "Hosur Road Florist Hub"
+    },
+    {
+     "id": "batch-damaged-01",
+     "flower_types": [
+      "rose"
+     ],
+     "quantity_kg": 15.0,
+     "condition": "damaged",
+     "available_from": "2026-06-15T08:00:00Z",
+     "available_until": "2026-06-15T14:00:00Z",
+     "source_location": "Koramangala Boutique"
+    }
+   ],
+   "facilities": [
+    {
+     "id": "facility-compost-01",
+     "name": "GreenCycle Composting Unit",
+     "accepted_flower_types": [],
+     "accepted_conditions": [
+      "fresh",
+      "wilting",
+      "dried",
+      "damaged"
+     ],
+     "capacity_kg": 60.0,
+     "processing_cost_per_kg": 0.8,
+     "location": "Electronic City, Bangalore",
+     "is_available": false
+    },
+    {
+     "id": "facility-biogas-01",
+     "name": "FloraGas Biodigester",
+     "accepted_flower_types": [
+      "rose",
+      "lily",
+      "carnation"
+     ],
+     "accepted_conditions": [
+      "fresh",
+      "wilting"
+     ],
+     "capacity_kg": 40.0,
+     "processing_cost_per_kg": 1.2,
+     "location": "Peenya Industrial Area",
+     "is_available": true
+    },
+    {
+     "id": "facility-potpourri-01",
+     "name": "Artisan Dried Blends Co.",
+     "accepted_flower_types": [
+      "rose",
+      "marigold",
+      "jasmine",
+      "lavender"
+     ],
+     "accepted_conditions": [
+      "dried"
+     ],
+     "capacity_kg": 25.0,
+     "processing_cost_per_kg": 2.5,
+     "location": "Indiranagar Craft Zone",
+     "is_available": false
+    },
+    {
+     "id": "facility-vermicompost-01",
+     "name": "EarthWorm Vermicompost Farm",
+     "accepted_flower_types": [],
+     "accepted_conditions": [
+      "wilting",
+      "dried",
+      "damaged"
+     ],
+     "capacity_kg": 30.0,
+     "processing_cost_per_kg": 0.6,
+     "location": "Whitefield Agri-Park",
+     "is_available": true
+    }
+   ],
+   "transport_costs": [
+    {
+     "batch_id": "batch-rose-fresh-01",
+     "facility_id": "facility-compost-01",
+     "cost_per_kg": 0.5
+    },
+    {
+     "batch_id": "batch-rose-fresh-01",
+     "facility_id": "facility-biogas-01",
+     "cost_per_kg": 0.8
+    },
+    {
+     "batch_id": "batch-rose-fresh-01",
+     "facility_id": "facility-vermicompost-01",
+     "cost_per_kg": 1.2
+    },
+    {
+     "batch_id": "batch-lily-wilting-01",
+     "facility_id": "facility-compost-01",
+     "cost_per_kg": 0.6
+    },
+    {
+     "batch_id": "batch-lily-wilting-01",
+     "facility_id": "facility-biogas-01",
+     "cost_per_kg": 0.7
+    },
+    {
+     "batch_id": "batch-lily-wilting-01",
+     "facility_id": "facility-vermicompost-01",
+     "cost_per_kg": 0.9
+    },
+    {
+     "batch_id": "batch-mixed-dried-01",
+     "facility_id": "facility-compost-01",
+     "cost_per_kg": 0.55
+    },
+    {
+     "batch_id": "batch-mixed-dried-01",
+     "facility_id": "facility-potpourri-01",
+     "cost_per_kg": 1.0
+    },
+    {
+     "batch_id": "batch-mixed-dried-01",
+     "facility_id": "facility-vermicompost-01",
+     "cost_per_kg": 0.75
+    },
+    {
+     "batch_id": "batch-damaged-01",
+     "facility_id": "facility-compost-01",
+     "cost_per_kg": 0.4
+    },
+    {
+     "batch_id": "batch-damaged-01",
+     "facility_id": "facility-vermicompost-01",
+     "cost_per_kg": 1.1
+    }
+   ],
+   "horizon": "2026-06-15T08:00:00+00:00"
+  },
+  "result": {
+   "allocations": [
+    {
+     "batch_id": "batch-rose-fresh-01",
+     "facility_id": "facility-biogas-01",
+     "quantity_kg": 20.0,
+     "transport_cost": 16.0,
+     "processing_cost": 24.0
+    },
+    {
+     "batch_id": "batch-lily-wilting-01",
+     "facility_id": "facility-biogas-01",
+     "quantity_kg": 20.0,
+     "transport_cost": 14.0,
+     "processing_cost": 24.0
+    },
+    {
+     "batch_id": "batch-lily-wilting-01",
+     "facility_id": "facility-vermicompost-01",
+     "quantity_kg": 10.0,
+     "transport_cost": 9.0,
+     "processing_cost": 6.0
+    },
+    {
+     "batch_id": "batch-mixed-dried-01",
+     "facility_id": "facility-vermicompost-01",
+     "quantity_kg": 20.0,
+     "transport_cost": 15.0,
+     "processing_cost": 12.0
+    }
+   ],
+   "unallocated_batches": [
+    {
+     "batch_id": "batch-rose-fresh-01",
+     "quantity_kg": 30.0,
+     "reason": "capacity_exceeded"
+    },
+    {
+     "batch_id": "batch-damaged-01",
+     "quantity_kg": 15.0,
+     "reason": "capacity_exceeded"
+    }
+   ],
+   "total_cost": 120.0,
+   "solver_status": "partial"
+  }
+ },
+ "sample-off:facility-compost-01|facility-vermicompost-01": {
+  "inputs": {
+   "batches": [
+    {
+     "id": "batch-rose-fresh-01",
+     "flower_types": [
+      "rose"
+     ],
+     "quantity_kg": 50.0,
+     "condition": "fresh",
+     "available_from": "2026-06-15T08:00:00Z",
+     "available_until": "2026-06-15T20:00:00Z",
+     "source_location": "Bangalore Central Market"
+    },
+    {
+     "id": "batch-lily-wilting-01",
+     "flower_types": [
+      "lily",
+      "carnation"
+     ],
+     "quantity_kg": 30.0,
+     "condition": "wilting",
+     "available_from": "2026-06-15T08:00:00Z",
+     "available_until": "2026-06-16T02:00:00Z",
+     "source_location": "Mysore Flower Exchange"
+    },
+    {
+     "id": "batch-mixed-dried-01",
+     "flower_types": [
+      "rose",
+      "marigold",
+      "jasmine"
+     ],
+     "quantity_kg": 20.0,
+     "condition": "dried",
+     "available_from": "2026-06-15T08:00:00Z",
+     "available_until": "2026-06-16T08:00:00Z",
+     "source_location": "Hosur Road Florist Hub"
+    },
+    {
+     "id": "batch-damaged-01",
+     "flower_types": [
+      "rose"
+     ],
+     "quantity_kg": 15.0,
+     "condition": "damaged",
+     "available_from": "2026-06-15T08:00:00Z",
+     "available_until": "2026-06-15T14:00:00Z",
+     "source_location": "Koramangala Boutique"
+    }
+   ],
+   "facilities": [
+    {
+     "id": "facility-compost-01",
+     "name": "GreenCycle Composting Unit",
+     "accepted_flower_types": [],
+     "accepted_conditions": [
+      "fresh",
+      "wilting",
+      "dried",
+      "damaged"
+     ],
+     "capacity_kg": 60.0,
+     "processing_cost_per_kg": 0.8,
+     "location": "Electronic City, Bangalore",
+     "is_available": false
+    },
+    {
+     "id": "facility-biogas-01",
+     "name": "FloraGas Biodigester",
+     "accepted_flower_types": [
+      "rose",
+      "lily",
+      "carnation"
+     ],
+     "accepted_conditions": [
+      "fresh",
+      "wilting"
+     ],
+     "capacity_kg": 40.0,
+     "processing_cost_per_kg": 1.2,
+     "location": "Peenya Industrial Area",
+     "is_available": true
+    },
+    {
+     "id": "facility-potpourri-01",
+     "name": "Artisan Dried Blends Co.",
+     "accepted_flower_types": [
+      "rose",
+      "marigold",
+      "jasmine",
+      "lavender"
+     ],
+     "accepted_conditions": [
+      "dried"
+     ],
+     "capacity_kg": 25.0,
+     "processing_cost_per_kg": 2.5,
+     "location": "Indiranagar Craft Zone",
+     "is_available": true
+    },
+    {
+     "id": "facility-vermicompost-01",
+     "name": "EarthWorm Vermicompost Farm",
+     "accepted_flower_types": [],
+     "accepted_conditions": [
+      "wilting",
+      "dried",
+      "damaged"
+     ],
+     "capacity_kg": 30.0,
+     "processing_cost_per_kg": 0.6,
+     "location": "Whitefield Agri-Park",
+     "is_available": false
+    }
+   ],
+   "transport_costs": [
+    {
+     "batch_id": "batch-rose-fresh-01",
+     "facility_id": "facility-compost-01",
+     "cost_per_kg": 0.5
+    },
+    {
+     "batch_id": "batch-rose-fresh-01",
+     "facility_id": "facility-biogas-01",
+     "cost_per_kg": 0.8
+    },
+    {
+     "batch_id": "batch-rose-fresh-01",
+     "facility_id": "facility-vermicompost-01",
+     "cost_per_kg": 1.2
+    },
+    {
+     "batch_id": "batch-lily-wilting-01",
+     "facility_id": "facility-compost-01",
+     "cost_per_kg": 0.6
+    },
+    {
+     "batch_id": "batch-lily-wilting-01",
+     "facility_id": "facility-biogas-01",
+     "cost_per_kg": 0.7
+    },
+    {
+     "batch_id": "batch-lily-wilting-01",
+     "facility_id": "facility-vermicompost-01",
+     "cost_per_kg": 0.9
+    },
+    {
+     "batch_id": "batch-mixed-dried-01",
+     "facility_id": "facility-compost-01",
+     "cost_per_kg": 0.55
+    },
+    {
+     "batch_id": "batch-mixed-dried-01",
+     "facility_id": "facility-potpourri-01",
+     "cost_per_kg": 1.0
+    },
+    {
+     "batch_id": "batch-mixed-dried-01",
+     "facility_id": "facility-vermicompost-01",
+     "cost_per_kg": 0.75
+    },
+    {
+     "batch_id": "batch-damaged-01",
+     "facility_id": "facility-compost-01",
+     "cost_per_kg": 0.4
+    },
+    {
+     "batch_id": "batch-damaged-01",
+     "facility_id": "facility-vermicompost-01",
+     "cost_per_kg": 1.1
+    }
+   ],
+   "horizon": "2026-06-15T08:00:00+00:00"
+  },
+  "result": {
+   "allocations": [
+    {
+     "batch_id": "batch-rose-fresh-01",
+     "facility_id": "facility-biogas-01",
+     "quantity_kg": 10.0,
+     "transport_cost": 8.0,
+     "processing_cost": 12.0
+    },
+    {
+     "batch_id": "batch-lily-wilting-01",
+     "facility_id": "facility-biogas-01",
+     "quantity_kg": 30.0,
+     "transport_cost": 21.0,
+     "processing_cost": 36.0
+    },
+    {
+     "batch_id": "batch-mixed-dried-01",
+     "facility_id": "facility-potpourri-01",
+     "quantity_kg": 20.0,
+     "transport_cost": 20.0,
+     "processing_cost": 50.0
+    }
+   ],
+   "unallocated_batches": [
+    {
+     "batch_id": "batch-rose-fresh-01",
+     "quantity_kg": 40.0,
+     "reason": "capacity_exceeded"
+    },
+    {
+     "batch_id": "batch-damaged-01",
+     "quantity_kg": 15.0,
+     "reason": "no_compatible_facility"
+    }
+   ],
+   "total_cost": 147.0,
+   "solver_status": "partial"
+  }
+ },
+ "sample-off:facility-biogas-01|facility-potpourri-01": {
+  "inputs": {
+   "batches": [
+    {
+     "id": "batch-rose-fresh-01",
+     "flower_types": [
+      "rose"
+     ],
+     "quantity_kg": 50.0,
+     "condition": "fresh",
+     "available_from": "2026-06-15T08:00:00Z",
+     "available_until": "2026-06-15T20:00:00Z",
+     "source_location": "Bangalore Central Market"
+    },
+    {
+     "id": "batch-lily-wilting-01",
+     "flower_types": [
+      "lily",
+      "carnation"
+     ],
+     "quantity_kg": 30.0,
+     "condition": "wilting",
+     "available_from": "2026-06-15T08:00:00Z",
+     "available_until": "2026-06-16T02:00:00Z",
+     "source_location": "Mysore Flower Exchange"
+    },
+    {
+     "id": "batch-mixed-dried-01",
+     "flower_types": [
+      "rose",
+      "marigold",
+      "jasmine"
+     ],
+     "quantity_kg": 20.0,
+     "condition": "dried",
+     "available_from": "2026-06-15T08:00:00Z",
+     "available_until": "2026-06-16T08:00:00Z",
+     "source_location": "Hosur Road Florist Hub"
+    },
+    {
+     "id": "batch-damaged-01",
+     "flower_types": [
+      "rose"
+     ],
+     "quantity_kg": 15.0,
+     "condition": "damaged",
+     "available_from": "2026-06-15T08:00:00Z",
+     "available_until": "2026-06-15T14:00:00Z",
+     "source_location": "Koramangala Boutique"
+    }
+   ],
+   "facilities": [
+    {
+     "id": "facility-compost-01",
+     "name": "GreenCycle Composting Unit",
+     "accepted_flower_types": [],
+     "accepted_conditions": [
+      "fresh",
+      "wilting",
+      "dried",
+      "damaged"
+     ],
+     "capacity_kg": 60.0,
+     "processing_cost_per_kg": 0.8,
+     "location": "Electronic City, Bangalore",
+     "is_available": true
+    },
+    {
+     "id": "facility-biogas-01",
+     "name": "FloraGas Biodigester",
+     "accepted_flower_types": [
+      "rose",
+      "lily",
+      "carnation"
+     ],
+     "accepted_conditions": [
+      "fresh",
+      "wilting"
+     ],
+     "capacity_kg": 40.0,
+     "processing_cost_per_kg": 1.2,
+     "location": "Peenya Industrial Area",
+     "is_available": false
+    },
+    {
+     "id": "facility-potpourri-01",
+     "name": "Artisan Dried Blends Co.",
+     "accepted_flower_types": [
+      "rose",
+      "marigold",
+      "jasmine",
+      "lavender"
+     ],
+     "accepted_conditions": [
+      "dried"
+     ],
+     "capacity_kg": 25.0,
+     "processing_cost_per_kg": 2.5,
+     "location": "Indiranagar Craft Zone",
+     "is_available": false
+    },
+    {
+     "id": "facility-vermicompost-01",
+     "name": "EarthWorm Vermicompost Farm",
+     "accepted_flower_types": [],
+     "accepted_conditions": [
+      "wilting",
+      "dried",
+      "damaged"
+     ],
+     "capacity_kg": 30.0,
+     "processing_cost_per_kg": 0.6,
+     "location": "Whitefield Agri-Park",
+     "is_available": true
+    }
+   ],
+   "transport_costs": [
+    {
+     "batch_id": "batch-rose-fresh-01",
+     "facility_id": "facility-compost-01",
+     "cost_per_kg": 0.5
+    },
+    {
+     "batch_id": "batch-rose-fresh-01",
+     "facility_id": "facility-biogas-01",
+     "cost_per_kg": 0.8
+    },
+    {
+     "batch_id": "batch-rose-fresh-01",
+     "facility_id": "facility-vermicompost-01",
+     "cost_per_kg": 1.2
+    },
+    {
+     "batch_id": "batch-lily-wilting-01",
+     "facility_id": "facility-compost-01",
+     "cost_per_kg": 0.6
+    },
+    {
+     "batch_id": "batch-lily-wilting-01",
+     "facility_id": "facility-biogas-01",
+     "cost_per_kg": 0.7
+    },
+    {
+     "batch_id": "batch-lily-wilting-01",
+     "facility_id": "facility-vermicompost-01",
+     "cost_per_kg": 0.9
+    },
+    {
+     "batch_id": "batch-mixed-dried-01",
+     "facility_id": "facility-compost-01",
+     "cost_per_kg": 0.55
+    },
+    {
+     "batch_id": "batch-mixed-dried-01",
+     "facility_id": "facility-potpourri-01",
+     "cost_per_kg": 1.0
+    },
+    {
+     "batch_id": "batch-mixed-dried-01",
+     "facility_id": "facility-vermicompost-01",
+     "cost_per_kg": 0.75
+    },
+    {
+     "batch_id": "batch-damaged-01",
+     "facility_id": "facility-compost-01",
+     "cost_per_kg": 0.4
+    },
+    {
+     "batch_id": "batch-damaged-01",
+     "facility_id": "facility-vermicompost-01",
+     "cost_per_kg": 1.1
+    }
+   ],
+   "horizon": "2026-06-15T08:00:00+00:00"
+  },
+  "result": {
+   "allocations": [
+    {
+     "batch_id": "batch-rose-fresh-01",
+     "facility_id": "facility-compost-01",
+     "quantity_kg": 45.0,
+     "transport_cost": 22.5,
+     "processing_cost": 36.0
+    },
+    {
+     "batch_id": "batch-lily-wilting-01",
+     "facility_id": "facility-vermicompost-01",
+     "quantity_kg": 10.0,
+     "transport_cost": 9.0,
+     "processing_cost": 6.0
+    },
+    {
+     "batch_id": "batch-mixed-dried-01",
+     "facility_id": "facility-vermicompost-01",
+     "quantity_kg": 20.0,
+     "transport_cost": 15.0,
+     "processing_cost": 12.0
+    },
+    {
+     "batch_id": "batch-damaged-01",
+     "facility_id": "facility-compost-01",
+     "quantity_kg": 15.0,
+     "transport_cost": 6.0,
+     "processing_cost": 12.0
+    }
+   ],
+   "unallocated_batches": [
+    {
+     "batch_id": "batch-rose-fresh-01",
+     "quantity_kg": 5.0,
+     "reason": "capacity_exceeded"
+    },
+    {
+     "batch_id": "batch-lily-wilting-01",
+     "quantity_kg": 20.0,
+     "reason": "capacity_exceeded"
+    }
+   ],
+   "total_cost": 118.5,
+   "solver_status": "partial"
+  }
+ },
+ "sample-off:facility-biogas-01|facility-vermicompost-01": {
+  "inputs": {
+   "batches": [
+    {
+     "id": "batch-rose-fresh-01",
+     "flower_types": [
+      "rose"
+     ],
+     "quantity_kg": 50.0,
+     "condition": "fresh",
+     "available_from": "2026-06-15T08:00:00Z",
+     "available_until": "2026-06-15T20:00:00Z",
+     "source_location": "Bangalore Central Market"
+    },
+    {
+     "id": "batch-lily-wilting-01",
+     "flower_types": [
+      "lily",
+      "carnation"
+     ],
+     "quantity_kg": 30.0,
+     "condition": "wilting",
+     "available_from": "2026-06-15T08:00:00Z",
+     "available_until": "2026-06-16T02:00:00Z",
+     "source_location": "Mysore Flower Exchange"
+    },
+    {
+     "id": "batch-mixed-dried-01",
+     "flower_types": [
+      "rose",
+      "marigold",
+      "jasmine"
+     ],
+     "quantity_kg": 20.0,
+     "condition": "dried",
+     "available_from": "2026-06-15T08:00:00Z",
+     "available_until": "2026-06-16T08:00:00Z",
+     "source_location": "Hosur Road Florist Hub"
+    },
+    {
+     "id": "batch-damaged-01",
+     "flower_types": [
+      "rose"
+     ],
+     "quantity_kg": 15.0,
+     "condition": "damaged",
+     "available_from": "2026-06-15T08:00:00Z",
+     "available_until": "2026-06-15T14:00:00Z",
+     "source_location": "Koramangala Boutique"
+    }
+   ],
+   "facilities": [
+    {
+     "id": "facility-compost-01",
+     "name": "GreenCycle Composting Unit",
+     "accepted_flower_types": [],
+     "accepted_conditions": [
+      "fresh",
+      "wilting",
+      "dried",
+      "damaged"
+     ],
+     "capacity_kg": 60.0,
+     "processing_cost_per_kg": 0.8,
+     "location": "Electronic City, Bangalore",
+     "is_available": true
+    },
+    {
+     "id": "facility-biogas-01",
+     "name": "FloraGas Biodigester",
+     "accepted_flower_types": [
+      "rose",
+      "lily",
+      "carnation"
+     ],
+     "accepted_conditions": [
+      "fresh",
+      "wilting"
+     ],
+     "capacity_kg": 40.0,
+     "processing_cost_per_kg": 1.2,
+     "location": "Peenya Industrial Area",
+     "is_available": false
+    },
+    {
+     "id": "facility-potpourri-01",
+     "name": "Artisan Dried Blends Co.",
+     "accepted_flower_types": [
+      "rose",
+      "marigold",
+      "jasmine",
+      "lavender"
+     ],
+     "accepted_conditions": [
+      "dried"
+     ],
+     "capacity_kg": 25.0,
+     "processing_cost_per_kg": 2.5,
+     "location": "Indiranagar Craft Zone",
+     "is_available": true
+    },
+    {
+     "id": "facility-vermicompost-01",
+     "name": "EarthWorm Vermicompost Farm",
+     "accepted_flower_types": [],
+     "accepted_conditions": [
+      "wilting",
+      "dried",
+      "damaged"
+     ],
+     "capacity_kg": 30.0,
+     "processing_cost_per_kg": 0.6,
+     "location": "Whitefield Agri-Park",
+     "is_available": false
+    }
+   ],
+   "transport_costs": [
+    {
+     "batch_id": "batch-rose-fresh-01",
+     "facility_id": "facility-compost-01",
+     "cost_per_kg": 0.5
+    },
+    {
+     "batch_id": "batch-rose-fresh-01",
+     "facility_id": "facility-biogas-01",
+     "cost_per_kg": 0.8
+    },
+    {
+     "batch_id": "batch-rose-fresh-01",
+     "facility_id": "facility-vermicompost-01",
+     "cost_per_kg": 1.2
+    },
+    {
+     "batch_id": "batch-lily-wilting-01",
+     "facility_id": "facility-compost-01",
+     "cost_per_kg": 0.6
+    },
+    {
+     "batch_id": "batch-lily-wilting-01",
+     "facility_id": "facility-biogas-01",
+     "cost_per_kg": 0.7
+    },
+    {
+     "batch_id": "batch-lily-wilting-01",
+     "facility_id": "facility-vermicompost-01",
+     "cost_per_kg": 0.9
+    },
+    {
+     "batch_id": "batch-mixed-dried-01",
+     "facility_id": "facility-compost-01",
+     "cost_per_kg": 0.55
+    },
+    {
+     "batch_id": "batch-mixed-dried-01",
+     "facility_id": "facility-potpourri-01",
+     "cost_per_kg": 1.0
+    },
+    {
+     "batch_id": "batch-mixed-dried-01",
+     "facility_id": "facility-vermicompost-01",
+     "cost_per_kg": 0.75
+    },
+    {
+     "batch_id": "batch-damaged-01",
+     "facility_id": "facility-compost-01",
+     "cost_per_kg": 0.4
+    },
+    {
+     "batch_id": "batch-damaged-01",
+     "facility_id": "facility-vermicompost-01",
+     "cost_per_kg": 1.1
+    }
+   ],
+   "horizon": "2026-06-15T08:00:00+00:00"
+  },
+  "result": {
+   "allocations": [
+    {
+     "batch_id": "batch-rose-fresh-01",
+     "facility_id": "facility-compost-01",
+     "quantity_kg": 45.0,
+     "transport_cost": 22.5,
+     "processing_cost": 36.0
+    },
+    {
+     "batch_id": "batch-mixed-dried-01",
+     "facility_id": "facility-potpourri-01",
+     "quantity_kg": 20.0,
+     "transport_cost": 20.0,
+     "processing_cost": 50.0
+    },
+    {
+     "batch_id": "batch-damaged-01",
+     "facility_id": "facility-compost-01",
+     "quantity_kg": 15.0,
+     "transport_cost": 6.0,
+     "processing_cost": 12.0
+    }
+   ],
+   "unallocated_batches": [
+    {
+     "batch_id": "batch-rose-fresh-01",
+     "quantity_kg": 5.0,
+     "reason": "capacity_exceeded"
+    },
+    {
+     "batch_id": "batch-lily-wilting-01",
+     "quantity_kg": 30.0,
+     "reason": "capacity_exceeded"
+    }
+   ],
+   "total_cost": 146.5,
+   "solver_status": "partial"
+  }
+ },
+ "sample-off:facility-potpourri-01|facility-vermicompost-01": {
+  "inputs": {
+   "batches": [
+    {
+     "id": "batch-rose-fresh-01",
+     "flower_types": [
+      "rose"
+     ],
+     "quantity_kg": 50.0,
+     "condition": "fresh",
+     "available_from": "2026-06-15T08:00:00Z",
+     "available_until": "2026-06-15T20:00:00Z",
+     "source_location": "Bangalore Central Market"
+    },
+    {
+     "id": "batch-lily-wilting-01",
+     "flower_types": [
+      "lily",
+      "carnation"
+     ],
+     "quantity_kg": 30.0,
+     "condition": "wilting",
+     "available_from": "2026-06-15T08:00:00Z",
+     "available_until": "2026-06-16T02:00:00Z",
+     "source_location": "Mysore Flower Exchange"
+    },
+    {
+     "id": "batch-mixed-dried-01",
+     "flower_types": [
+      "rose",
+      "marigold",
+      "jasmine"
+     ],
+     "quantity_kg": 20.0,
+     "condition": "dried",
+     "available_from": "2026-06-15T08:00:00Z",
+     "available_until": "2026-06-16T08:00:00Z",
+     "source_location": "Hosur Road Florist Hub"
+    },
+    {
+     "id": "batch-damaged-01",
+     "flower_types": [
+      "rose"
+     ],
+     "quantity_kg": 15.0,
+     "condition": "damaged",
+     "available_from": "2026-06-15T08:00:00Z",
+     "available_until": "2026-06-15T14:00:00Z",
+     "source_location": "Koramangala Boutique"
+    }
+   ],
+   "facilities": [
+    {
+     "id": "facility-compost-01",
+     "name": "GreenCycle Composting Unit",
+     "accepted_flower_types": [],
+     "accepted_conditions": [
+      "fresh",
+      "wilting",
+      "dried",
+      "damaged"
+     ],
+     "capacity_kg": 60.0,
+     "processing_cost_per_kg": 0.8,
+     "location": "Electronic City, Bangalore",
+     "is_available": true
+    },
+    {
+     "id": "facility-biogas-01",
+     "name": "FloraGas Biodigester",
+     "accepted_flower_types": [
+      "rose",
+      "lily",
+      "carnation"
+     ],
+     "accepted_conditions": [
+      "fresh",
+      "wilting"
+     ],
+     "capacity_kg": 40.0,
+     "processing_cost_per_kg": 1.2,
+     "location": "Peenya Industrial Area",
+     "is_available": true
+    },
+    {
+     "id": "facility-potpourri-01",
+     "name": "Artisan Dried Blends Co.",
+     "accepted_flower_types": [
+      "rose",
+      "marigold",
+      "jasmine",
+      "lavender"
+     ],
+     "accepted_conditions": [
+      "dried"
+     ],
+     "capacity_kg": 25.0,
+     "processing_cost_per_kg": 2.5,
+     "location": "Indiranagar Craft Zone",
+     "is_available": false
+    },
+    {
+     "id": "facility-vermicompost-01",
+     "name": "EarthWorm Vermicompost Farm",
+     "accepted_flower_types": [],
+     "accepted_conditions": [
+      "wilting",
+      "dried",
+      "damaged"
+     ],
+     "capacity_kg": 30.0,
+     "processing_cost_per_kg": 0.6,
+     "location": "Whitefield Agri-Park",
+     "is_available": false
+    }
+   ],
+   "transport_costs": [
+    {
+     "batch_id": "batch-rose-fresh-01",
+     "facility_id": "facility-compost-01",
+     "cost_per_kg": 0.5
+    },
+    {
+     "batch_id": "batch-rose-fresh-01",
+     "facility_id": "facility-biogas-01",
+     "cost_per_kg": 0.8
+    },
+    {
+     "batch_id": "batch-rose-fresh-01",
+     "facility_id": "facility-vermicompost-01",
+     "cost_per_kg": 1.2
+    },
+    {
+     "batch_id": "batch-lily-wilting-01",
+     "facility_id": "facility-compost-01",
+     "cost_per_kg": 0.6
+    },
+    {
+     "batch_id": "batch-lily-wilting-01",
+     "facility_id": "facility-biogas-01",
+     "cost_per_kg": 0.7
+    },
+    {
+     "batch_id": "batch-lily-wilting-01",
+     "facility_id": "facility-vermicompost-01",
+     "cost_per_kg": 0.9
+    },
+    {
+     "batch_id": "batch-mixed-dried-01",
+     "facility_id": "facility-compost-01",
+     "cost_per_kg": 0.55
+    },
+    {
+     "batch_id": "batch-mixed-dried-01",
+     "facility_id": "facility-potpourri-01",
+     "cost_per_kg": 1.0
+    },
+    {
+     "batch_id": "batch-mixed-dried-01",
+     "facility_id": "facility-vermicompost-01",
+     "cost_per_kg": 0.75
+    },
+    {
+     "batch_id": "batch-damaged-01",
+     "facility_id": "facility-compost-01",
+     "cost_per_kg": 0.4
+    },
+    {
+     "batch_id": "batch-damaged-01",
+     "facility_id": "facility-vermicompost-01",
+     "cost_per_kg": 1.1
+    }
+   ],
+   "horizon": "2026-06-15T08:00:00+00:00"
+  },
+  "result": {
+   "allocations": [
+    {
+     "batch_id": "batch-rose-fresh-01",
+     "facility_id": "facility-compost-01",
+     "quantity_kg": 40.0,
+     "transport_cost": 20.0,
+     "processing_cost": 32.0
+    },
+    {
+     "batch_id": "batch-rose-fresh-01",
+     "facility_id": "facility-biogas-01",
+     "quantity_kg": 10.0,
+     "transport_cost": 8.0,
+     "processing_cost": 12.0
+    },
+    {
+     "batch_id": "batch-lily-wilting-01",
+     "facility_id": "facility-biogas-01",
+     "quantity_kg": 30.0,
+     "transport_cost": 21.0,
+     "processing_cost": 36.0
+    },
+    {
+     "batch_id": "batch-mixed-dried-01",
+     "facility_id": "facility-compost-01",
+     "quantity_kg": 5.0,
+     "transport_cost": 2.75,
+     "processing_cost": 4.0
+    },
+    {
+     "batch_id": "batch-damaged-01",
+     "facility_id": "facility-compost-01",
+     "quantity_kg": 15.0,
+     "transport_cost": 6.0,
+     "processing_cost": 12.0
+    }
+   ],
+   "unallocated_batches": [
+    {
+     "batch_id": "batch-mixed-dried-01",
+     "quantity_kg": 15.0,
+     "reason": "capacity_exceeded"
+    }
+   ],
+   "total_cost": 153.75,
+   "solver_status": "partial"
+  }
+ },
+ "sample-off:facility-compost-01|facility-biogas-01|facility-potpourri-01": {
+  "inputs": {
+   "batches": [
+    {
+     "id": "batch-rose-fresh-01",
+     "flower_types": [
+      "rose"
+     ],
+     "quantity_kg": 50.0,
+     "condition": "fresh",
+     "available_from": "2026-06-15T08:00:00Z",
+     "available_until": "2026-06-15T20:00:00Z",
+     "source_location": "Bangalore Central Market"
+    },
+    {
+     "id": "batch-lily-wilting-01",
+     "flower_types": [
+      "lily",
+      "carnation"
+     ],
+     "quantity_kg": 30.0,
+     "condition": "wilting",
+     "available_from": "2026-06-15T08:00:00Z",
+     "available_until": "2026-06-16T02:00:00Z",
+     "source_location": "Mysore Flower Exchange"
+    },
+    {
+     "id": "batch-mixed-dried-01",
+     "flower_types": [
+      "rose",
+      "marigold",
+      "jasmine"
+     ],
+     "quantity_kg": 20.0,
+     "condition": "dried",
+     "available_from": "2026-06-15T08:00:00Z",
+     "available_until": "2026-06-16T08:00:00Z",
+     "source_location": "Hosur Road Florist Hub"
+    },
+    {
+     "id": "batch-damaged-01",
+     "flower_types": [
+      "rose"
+     ],
+     "quantity_kg": 15.0,
+     "condition": "damaged",
+     "available_from": "2026-06-15T08:00:00Z",
+     "available_until": "2026-06-15T14:00:00Z",
+     "source_location": "Koramangala Boutique"
+    }
+   ],
+   "facilities": [
+    {
+     "id": "facility-compost-01",
+     "name": "GreenCycle Composting Unit",
+     "accepted_flower_types": [],
+     "accepted_conditions": [
+      "fresh",
+      "wilting",
+      "dried",
+      "damaged"
+     ],
+     "capacity_kg": 60.0,
+     "processing_cost_per_kg": 0.8,
+     "location": "Electronic City, Bangalore",
+     "is_available": false
+    },
+    {
+     "id": "facility-biogas-01",
+     "name": "FloraGas Biodigester",
+     "accepted_flower_types": [
+      "rose",
+      "lily",
+      "carnation"
+     ],
+     "accepted_conditions": [
+      "fresh",
+      "wilting"
+     ],
+     "capacity_kg": 40.0,
+     "processing_cost_per_kg": 1.2,
+     "location": "Peenya Industrial Area",
+     "is_available": false
+    },
+    {
+     "id": "facility-potpourri-01",
+     "name": "Artisan Dried Blends Co.",
+     "accepted_flower_types": [
+      "rose",
+      "marigold",
+      "jasmine",
+      "lavender"
+     ],
+     "accepted_conditions": [
+      "dried"
+     ],
+     "capacity_kg": 25.0,
+     "processing_cost_per_kg": 2.5,
+     "location": "Indiranagar Craft Zone",
+     "is_available": false
+    },
+    {
+     "id": "facility-vermicompost-01",
+     "name": "EarthWorm Vermicompost Farm",
+     "accepted_flower_types": [],
+     "accepted_conditions": [
+      "wilting",
+      "dried",
+      "damaged"
+     ],
+     "capacity_kg": 30.0,
+     "processing_cost_per_kg": 0.6,
+     "location": "Whitefield Agri-Park",
+     "is_available": true
+    }
+   ],
+   "transport_costs": [
+    {
+     "batch_id": "batch-rose-fresh-01",
+     "facility_id": "facility-compost-01",
+     "cost_per_kg": 0.5
+    },
+    {
+     "batch_id": "batch-rose-fresh-01",
+     "facility_id": "facility-biogas-01",
+     "cost_per_kg": 0.8
+    },
+    {
+     "batch_id": "batch-rose-fresh-01",
+     "facility_id": "facility-vermicompost-01",
+     "cost_per_kg": 1.2
+    },
+    {
+     "batch_id": "batch-lily-wilting-01",
+     "facility_id": "facility-compost-01",
+     "cost_per_kg": 0.6
+    },
+    {
+     "batch_id": "batch-lily-wilting-01",
+     "facility_id": "facility-biogas-01",
+     "cost_per_kg": 0.7
+    },
+    {
+     "batch_id": "batch-lily-wilting-01",
+     "facility_id": "facility-vermicompost-01",
+     "cost_per_kg": 0.9
+    },
+    {
+     "batch_id": "batch-mixed-dried-01",
+     "facility_id": "facility-compost-01",
+     "cost_per_kg": 0.55
+    },
+    {
+     "batch_id": "batch-mixed-dried-01",
+     "facility_id": "facility-potpourri-01",
+     "cost_per_kg": 1.0
+    },
+    {
+     "batch_id": "batch-mixed-dried-01",
+     "facility_id": "facility-vermicompost-01",
+     "cost_per_kg": 0.75
+    },
+    {
+     "batch_id": "batch-damaged-01",
+     "facility_id": "facility-compost-01",
+     "cost_per_kg": 0.4
+    },
+    {
+     "batch_id": "batch-damaged-01",
+     "facility_id": "facility-vermicompost-01",
+     "cost_per_kg": 1.1
+    }
+   ],
+   "horizon": "2026-06-15T08:00:00+00:00"
+  },
+  "result": {
+   "allocations": [
+    {
+     "batch_id": "batch-lily-wilting-01",
+     "facility_id": "facility-vermicompost-01",
+     "quantity_kg": 10.0,
+     "transport_cost": 9.0,
+     "processing_cost": 6.0
+    },
+    {
+     "batch_id": "batch-mixed-dried-01",
+     "facility_id": "facility-vermicompost-01",
+     "quantity_kg": 20.0,
+     "transport_cost": 15.0,
+     "processing_cost": 12.0
+    }
+   ],
+   "unallocated_batches": [
+    {
+     "batch_id": "batch-rose-fresh-01",
+     "quantity_kg": 50.0,
+     "reason": "no_compatible_facility"
+    },
+    {
+     "batch_id": "batch-lily-wilting-01",
+     "quantity_kg": 20.0,
+     "reason": "capacity_exceeded"
+    },
+    {
+     "batch_id": "batch-damaged-01",
+     "quantity_kg": 15.0,
+     "reason": "capacity_exceeded"
+    }
+   ],
+   "total_cost": 42.0,
+   "solver_status": "partial"
+  }
+ },
+ "sample-off:facility-compost-01|facility-biogas-01|facility-vermicompost-01": {
+  "inputs": {
+   "batches": [
+    {
+     "id": "batch-rose-fresh-01",
+     "flower_types": [
+      "rose"
+     ],
+     "quantity_kg": 50.0,
+     "condition": "fresh",
+     "available_from": "2026-06-15T08:00:00Z",
+     "available_until": "2026-06-15T20:00:00Z",
+     "source_location": "Bangalore Central Market"
+    },
+    {
+     "id": "batch-lily-wilting-01",
+     "flower_types": [
+      "lily",
+      "carnation"
+     ],
+     "quantity_kg": 30.0,
+     "condition": "wilting",
+     "available_from": "2026-06-15T08:00:00Z",
+     "available_until": "2026-06-16T02:00:00Z",
+     "source_location": "Mysore Flower Exchange"
+    },
+    {
+     "id": "batch-mixed-dried-01",
+     "flower_types": [
+      "rose",
+      "marigold",
+      "jasmine"
+     ],
+     "quantity_kg": 20.0,
+     "condition": "dried",
+     "available_from": "2026-06-15T08:00:00Z",
+     "available_until": "2026-06-16T08:00:00Z",
+     "source_location": "Hosur Road Florist Hub"
+    },
+    {
+     "id": "batch-damaged-01",
+     "flower_types": [
+      "rose"
+     ],
+     "quantity_kg": 15.0,
+     "condition": "damaged",
+     "available_from": "2026-06-15T08:00:00Z",
+     "available_until": "2026-06-15T14:00:00Z",
+     "source_location": "Koramangala Boutique"
+    }
+   ],
+   "facilities": [
+    {
+     "id": "facility-compost-01",
+     "name": "GreenCycle Composting Unit",
+     "accepted_flower_types": [],
+     "accepted_conditions": [
+      "fresh",
+      "wilting",
+      "dried",
+      "damaged"
+     ],
+     "capacity_kg": 60.0,
+     "processing_cost_per_kg": 0.8,
+     "location": "Electronic City, Bangalore",
+     "is_available": false
+    },
+    {
+     "id": "facility-biogas-01",
+     "name": "FloraGas Biodigester",
+     "accepted_flower_types": [
+      "rose",
+      "lily",
+      "carnation"
+     ],
+     "accepted_conditions": [
+      "fresh",
+      "wilting"
+     ],
+     "capacity_kg": 40.0,
+     "processing_cost_per_kg": 1.2,
+     "location": "Peenya Industrial Area",
+     "is_available": false
+    },
+    {
+     "id": "facility-potpourri-01",
+     "name": "Artisan Dried Blends Co.",
+     "accepted_flower_types": [
+      "rose",
+      "marigold",
+      "jasmine",
+      "lavender"
+     ],
+     "accepted_conditions": [
+      "dried"
+     ],
+     "capacity_kg": 25.0,
+     "processing_cost_per_kg": 2.5,
+     "location": "Indiranagar Craft Zone",
+     "is_available": true
+    },
+    {
+     "id": "facility-vermicompost-01",
+     "name": "EarthWorm Vermicompost Farm",
+     "accepted_flower_types": [],
+     "accepted_conditions": [
+      "wilting",
+      "dried",
+      "damaged"
+     ],
+     "capacity_kg": 30.0,
+     "processing_cost_per_kg": 0.6,
+     "location": "Whitefield Agri-Park",
+     "is_available": false
+    }
+   ],
+   "transport_costs": [
+    {
+     "batch_id": "batch-rose-fresh-01",
+     "facility_id": "facility-compost-01",
+     "cost_per_kg": 0.5
+    },
+    {
+     "batch_id": "batch-rose-fresh-01",
+     "facility_id": "facility-biogas-01",
+     "cost_per_kg": 0.8
+    },
+    {
+     "batch_id": "batch-rose-fresh-01",
+     "facility_id": "facility-vermicompost-01",
+     "cost_per_kg": 1.2
+    },
+    {
+     "batch_id": "batch-lily-wilting-01",
+     "facility_id": "facility-compost-01",
+     "cost_per_kg": 0.6
+    },
+    {
+     "batch_id": "batch-lily-wilting-01",
+     "facility_id": "facility-biogas-01",
+     "cost_per_kg": 0.7
+    },
+    {
+     "batch_id": "batch-lily-wilting-01",
+     "facility_id": "facility-vermicompost-01",
+     "cost_per_kg": 0.9
+    },
+    {
+     "batch_id": "batch-mixed-dried-01",
+     "facility_id": "facility-compost-01",
+     "cost_per_kg": 0.55
+    },
+    {
+     "batch_id": "batch-mixed-dried-01",
+     "facility_id": "facility-potpourri-01",
+     "cost_per_kg": 1.0
+    },
+    {
+     "batch_id": "batch-mixed-dried-01",
+     "facility_id": "facility-vermicompost-01",
+     "cost_per_kg": 0.75
+    },
+    {
+     "batch_id": "batch-damaged-01",
+     "facility_id": "facility-compost-01",
+     "cost_per_kg": 0.4
+    },
+    {
+     "batch_id": "batch-damaged-01",
+     "facility_id": "facility-vermicompost-01",
+     "cost_per_kg": 1.1
+    }
+   ],
+   "horizon": "2026-06-15T08:00:00+00:00"
+  },
+  "result": {
+   "allocations": [
+    {
+     "batch_id": "batch-mixed-dried-01",
+     "facility_id": "facility-potpourri-01",
+     "quantity_kg": 20.0,
+     "transport_cost": 20.0,
+     "processing_cost": 50.0
+    }
+   ],
+   "unallocated_batches": [
+    {
+     "batch_id": "batch-rose-fresh-01",
+     "quantity_kg": 50.0,
+     "reason": "no_compatible_facility"
+    },
+    {
+     "batch_id": "batch-lily-wilting-01",
+     "quantity_kg": 30.0,
+     "reason": "no_compatible_facility"
+    },
+    {
+     "batch_id": "batch-damaged-01",
+     "quantity_kg": 15.0,
+     "reason": "no_compatible_facility"
+    }
+   ],
+   "total_cost": 70.0,
+   "solver_status": "partial"
+  }
+ },
+ "sample-off:facility-compost-01|facility-potpourri-01|facility-vermicompost-01": {
+  "inputs": {
+   "batches": [
+    {
+     "id": "batch-rose-fresh-01",
+     "flower_types": [
+      "rose"
+     ],
+     "quantity_kg": 50.0,
+     "condition": "fresh",
+     "available_from": "2026-06-15T08:00:00Z",
+     "available_until": "2026-06-15T20:00:00Z",
+     "source_location": "Bangalore Central Market"
+    },
+    {
+     "id": "batch-lily-wilting-01",
+     "flower_types": [
+      "lily",
+      "carnation"
+     ],
+     "quantity_kg": 30.0,
+     "condition": "wilting",
+     "available_from": "2026-06-15T08:00:00Z",
+     "available_until": "2026-06-16T02:00:00Z",
+     "source_location": "Mysore Flower Exchange"
+    },
+    {
+     "id": "batch-mixed-dried-01",
+     "flower_types": [
+      "rose",
+      "marigold",
+      "jasmine"
+     ],
+     "quantity_kg": 20.0,
+     "condition": "dried",
+     "available_from": "2026-06-15T08:00:00Z",
+     "available_until": "2026-06-16T08:00:00Z",
+     "source_location": "Hosur Road Florist Hub"
+    },
+    {
+     "id": "batch-damaged-01",
+     "flower_types": [
+      "rose"
+     ],
+     "quantity_kg": 15.0,
+     "condition": "damaged",
+     "available_from": "2026-06-15T08:00:00Z",
+     "available_until": "2026-06-15T14:00:00Z",
+     "source_location": "Koramangala Boutique"
+    }
+   ],
+   "facilities": [
+    {
+     "id": "facility-compost-01",
+     "name": "GreenCycle Composting Unit",
+     "accepted_flower_types": [],
+     "accepted_conditions": [
+      "fresh",
+      "wilting",
+      "dried",
+      "damaged"
+     ],
+     "capacity_kg": 60.0,
+     "processing_cost_per_kg": 0.8,
+     "location": "Electronic City, Bangalore",
+     "is_available": false
+    },
+    {
+     "id": "facility-biogas-01",
+     "name": "FloraGas Biodigester",
+     "accepted_flower_types": [
+      "rose",
+      "lily",
+      "carnation"
+     ],
+     "accepted_conditions": [
+      "fresh",
+      "wilting"
+     ],
+     "capacity_kg": 40.0,
+     "processing_cost_per_kg": 1.2,
+     "location": "Peenya Industrial Area",
+     "is_available": true
+    },
+    {
+     "id": "facility-potpourri-01",
+     "name": "Artisan Dried Blends Co.",
+     "accepted_flower_types": [
+      "rose",
+      "marigold",
+      "jasmine",
+      "lavender"
+     ],
+     "accepted_conditions": [
+      "dried"
+     ],
+     "capacity_kg": 25.0,
+     "processing_cost_per_kg": 2.5,
+     "location": "Indiranagar Craft Zone",
+     "is_available": false
+    },
+    {
+     "id": "facility-vermicompost-01",
+     "name": "EarthWorm Vermicompost Farm",
+     "accepted_flower_types": [],
+     "accepted_conditions": [
+      "wilting",
+      "dried",
+      "damaged"
+     ],
+     "capacity_kg": 30.0,
+     "processing_cost_per_kg": 0.6,
+     "location": "Whitefield Agri-Park",
+     "is_available": false
+    }
+   ],
+   "transport_costs": [
+    {
+     "batch_id": "batch-rose-fresh-01",
+     "facility_id": "facility-compost-01",
+     "cost_per_kg": 0.5
+    },
+    {
+     "batch_id": "batch-rose-fresh-01",
+     "facility_id": "facility-biogas-01",
+     "cost_per_kg": 0.8
+    },
+    {
+     "batch_id": "batch-rose-fresh-01",
+     "facility_id": "facility-vermicompost-01",
+     "cost_per_kg": 1.2
+    },
+    {
+     "batch_id": "batch-lily-wilting-01",
+     "facility_id": "facility-compost-01",
+     "cost_per_kg": 0.6
+    },
+    {
+     "batch_id": "batch-lily-wilting-01",
+     "facility_id": "facility-biogas-01",
+     "cost_per_kg": 0.7
+    },
+    {
+     "batch_id": "batch-lily-wilting-01",
+     "facility_id": "facility-vermicompost-01",
+     "cost_per_kg": 0.9
+    },
+    {
+     "batch_id": "batch-mixed-dried-01",
+     "facility_id": "facility-compost-01",
+     "cost_per_kg": 0.55
+    },
+    {
+     "batch_id": "batch-mixed-dried-01",
+     "facility_id": "facility-potpourri-01",
+     "cost_per_kg": 1.0
+    },
+    {
+     "batch_id": "batch-mixed-dried-01",
+     "facility_id": "facility-vermicompost-01",
+     "cost_per_kg": 0.75
+    },
+    {
+     "batch_id": "batch-damaged-01",
+     "facility_id": "facility-compost-01",
+     "cost_per_kg": 0.4
+    },
+    {
+     "batch_id": "batch-damaged-01",
+     "facility_id": "facility-vermicompost-01",
+     "cost_per_kg": 1.1
+    }
+   ],
+   "horizon": "2026-06-15T08:00:00+00:00"
+  },
+  "result": {
+   "allocations": [
+    {
+     "batch_id": "batch-rose-fresh-01",
+     "facility_id": "facility-biogas-01",
+     "quantity_kg": 10.0,
+     "transport_cost": 8.0,
+     "processing_cost": 12.0
+    },
+    {
+     "batch_id": "batch-lily-wilting-01",
+     "facility_id": "facility-biogas-01",
+     "quantity_kg": 30.0,
+     "transport_cost": 21.0,
+     "processing_cost": 36.0
+    }
+   ],
+   "unallocated_batches": [
+    {
+     "batch_id": "batch-rose-fresh-01",
+     "quantity_kg": 40.0,
+     "reason": "capacity_exceeded"
+    },
+    {
+     "batch_id": "batch-mixed-dried-01",
+     "quantity_kg": 20.0,
+     "reason": "no_compatible_facility"
+    },
+    {
+     "batch_id": "batch-damaged-01",
+     "quantity_kg": 15.0,
+     "reason": "no_compatible_facility"
+    }
+   ],
+   "total_cost": 77.0,
+   "solver_status": "partial"
+  }
+ },
+ "sample-off:facility-biogas-01|facility-potpourri-01|facility-vermicompost-01": {
+  "inputs": {
+   "batches": [
+    {
+     "id": "batch-rose-fresh-01",
+     "flower_types": [
+      "rose"
+     ],
+     "quantity_kg": 50.0,
+     "condition": "fresh",
+     "available_from": "2026-06-15T08:00:00Z",
+     "available_until": "2026-06-15T20:00:00Z",
+     "source_location": "Bangalore Central Market"
+    },
+    {
+     "id": "batch-lily-wilting-01",
+     "flower_types": [
+      "lily",
+      "carnation"
+     ],
+     "quantity_kg": 30.0,
+     "condition": "wilting",
+     "available_from": "2026-06-15T08:00:00Z",
+     "available_until": "2026-06-16T02:00:00Z",
+     "source_location": "Mysore Flower Exchange"
+    },
+    {
+     "id": "batch-mixed-dried-01",
+     "flower_types": [
+      "rose",
+      "marigold",
+      "jasmine"
+     ],
+     "quantity_kg": 20.0,
+     "condition": "dried",
+     "available_from": "2026-06-15T08:00:00Z",
+     "available_until": "2026-06-16T08:00:00Z",
+     "source_location": "Hosur Road Florist Hub"
+    },
+    {
+     "id": "batch-damaged-01",
+     "flower_types": [
+      "rose"
+     ],
+     "quantity_kg": 15.0,
+     "condition": "damaged",
+     "available_from": "2026-06-15T08:00:00Z",
+     "available_until": "2026-06-15T14:00:00Z",
+     "source_location": "Koramangala Boutique"
+    }
+   ],
+   "facilities": [
+    {
+     "id": "facility-compost-01",
+     "name": "GreenCycle Composting Unit",
+     "accepted_flower_types": [],
+     "accepted_conditions": [
+      "fresh",
+      "wilting",
+      "dried",
+      "damaged"
+     ],
+     "capacity_kg": 60.0,
+     "processing_cost_per_kg": 0.8,
+     "location": "Electronic City, Bangalore",
+     "is_available": true
+    },
+    {
+     "id": "facility-biogas-01",
+     "name": "FloraGas Biodigester",
+     "accepted_flower_types": [
+      "rose",
+      "lily",
+      "carnation"
+     ],
+     "accepted_conditions": [
+      "fresh",
+      "wilting"
+     ],
+     "capacity_kg": 40.0,
+     "processing_cost_per_kg": 1.2,
+     "location": "Peenya Industrial Area",
+     "is_available": false
+    },
+    {
+     "id": "facility-potpourri-01",
+     "name": "Artisan Dried Blends Co.",
+     "accepted_flower_types": [
+      "rose",
+      "marigold",
+      "jasmine",
+      "lavender"
+     ],
+     "accepted_conditions": [
+      "dried"
+     ],
+     "capacity_kg": 25.0,
+     "processing_cost_per_kg": 2.5,
+     "location": "Indiranagar Craft Zone",
+     "is_available": false
+    },
+    {
+     "id": "facility-vermicompost-01",
+     "name": "EarthWorm Vermicompost Farm",
+     "accepted_flower_types": [],
+     "accepted_conditions": [
+      "wilting",
+      "dried",
+      "damaged"
+     ],
+     "capacity_kg": 30.0,
+     "processing_cost_per_kg": 0.6,
+     "location": "Whitefield Agri-Park",
+     "is_available": false
+    }
+   ],
+   "transport_costs": [
+    {
+     "batch_id": "batch-rose-fresh-01",
+     "facility_id": "facility-compost-01",
+     "cost_per_kg": 0.5
+    },
+    {
+     "batch_id": "batch-rose-fresh-01",
+     "facility_id": "facility-biogas-01",
+     "cost_per_kg": 0.8
+    },
+    {
+     "batch_id": "batch-rose-fresh-01",
+     "facility_id": "facility-vermicompost-01",
+     "cost_per_kg": 1.2
+    },
+    {
+     "batch_id": "batch-lily-wilting-01",
+     "facility_id": "facility-compost-01",
+     "cost_per_kg": 0.6
+    },
+    {
+     "batch_id": "batch-lily-wilting-01",
+     "facility_id": "facility-biogas-01",
+     "cost_per_kg": 0.7
+    },
+    {
+     "batch_id": "batch-lily-wilting-01",
+     "facility_id": "facility-vermicompost-01",
+     "cost_per_kg": 0.9
+    },
+    {
+     "batch_id": "batch-mixed-dried-01",
+     "facility_id": "facility-compost-01",
+     "cost_per_kg": 0.55
+    },
+    {
+     "batch_id": "batch-mixed-dried-01",
+     "facility_id": "facility-potpourri-01",
+     "cost_per_kg": 1.0
+    },
+    {
+     "batch_id": "batch-mixed-dried-01",
+     "facility_id": "facility-vermicompost-01",
+     "cost_per_kg": 0.75
+    },
+    {
+     "batch_id": "batch-damaged-01",
+     "facility_id": "facility-compost-01",
+     "cost_per_kg": 0.4
+    },
+    {
+     "batch_id": "batch-damaged-01",
+     "facility_id": "facility-vermicompost-01",
+     "cost_per_kg": 1.1
+    }
+   ],
+   "horizon": "2026-06-15T08:00:00+00:00"
+  },
+  "result": {
+   "allocations": [
+    {
+     "batch_id": "batch-rose-fresh-01",
+     "facility_id": "facility-compost-01",
+     "quantity_kg": 45.0,
+     "transport_cost": 22.5,
+     "processing_cost": 36.0
+    },
+    {
+     "batch_id": "batch-damaged-01",
+     "facility_id": "facility-compost-01",
+     "quantity_kg": 15.0,
+     "transport_cost": 6.0,
+     "processing_cost": 12.0
+    }
+   ],
+   "unallocated_batches": [
+    {
+     "batch_id": "batch-rose-fresh-01",
+     "quantity_kg": 5.0,
+     "reason": "capacity_exceeded"
+    },
+    {
+     "batch_id": "batch-lily-wilting-01",
+     "quantity_kg": 30.0,
+     "reason": "capacity_exceeded"
+    },
+    {
+     "batch_id": "batch-mixed-dried-01",
+     "quantity_kg": 20.0,
+     "reason": "capacity_exceeded"
+    }
+   ],
+   "total_cost": 76.5,
+   "solver_status": "partial"
+  }
+ },
+ "sample-off:facility-compost-01|facility-biogas-01|facility-potpourri-01|facility-vermicompost-01": {
+  "inputs": {
+   "batches": [
+    {
+     "id": "batch-rose-fresh-01",
+     "flower_types": [
+      "rose"
+     ],
+     "quantity_kg": 50.0,
+     "condition": "fresh",
+     "available_from": "2026-06-15T08:00:00Z",
+     "available_until": "2026-06-15T20:00:00Z",
+     "source_location": "Bangalore Central Market"
+    },
+    {
+     "id": "batch-lily-wilting-01",
+     "flower_types": [
+      "lily",
+      "carnation"
+     ],
+     "quantity_kg": 30.0,
+     "condition": "wilting",
+     "available_from": "2026-06-15T08:00:00Z",
+     "available_until": "2026-06-16T02:00:00Z",
+     "source_location": "Mysore Flower Exchange"
+    },
+    {
+     "id": "batch-mixed-dried-01",
+     "flower_types": [
+      "rose",
+      "marigold",
+      "jasmine"
+     ],
+     "quantity_kg": 20.0,
+     "condition": "dried",
+     "available_from": "2026-06-15T08:00:00Z",
+     "available_until": "2026-06-16T08:00:00Z",
+     "source_location": "Hosur Road Florist Hub"
+    },
+    {
+     "id": "batch-damaged-01",
+     "flower_types": [
+      "rose"
+     ],
+     "quantity_kg": 15.0,
+     "condition": "damaged",
+     "available_from": "2026-06-15T08:00:00Z",
+     "available_until": "2026-06-15T14:00:00Z",
+     "source_location": "Koramangala Boutique"
+    }
+   ],
+   "facilities": [
+    {
+     "id": "facility-compost-01",
+     "name": "GreenCycle Composting Unit",
+     "accepted_flower_types": [],
+     "accepted_conditions": [
+      "fresh",
+      "wilting",
+      "dried",
+      "damaged"
+     ],
+     "capacity_kg": 60.0,
+     "processing_cost_per_kg": 0.8,
+     "location": "Electronic City, Bangalore",
+     "is_available": false
+    },
+    {
+     "id": "facility-biogas-01",
+     "name": "FloraGas Biodigester",
+     "accepted_flower_types": [
+      "rose",
+      "lily",
+      "carnation"
+     ],
+     "accepted_conditions": [
+      "fresh",
+      "wilting"
+     ],
+     "capacity_kg": 40.0,
+     "processing_cost_per_kg": 1.2,
+     "location": "Peenya Industrial Area",
+     "is_available": false
+    },
+    {
+     "id": "facility-potpourri-01",
+     "name": "Artisan Dried Blends Co.",
+     "accepted_flower_types": [
+      "rose",
+      "marigold",
+      "jasmine",
+      "lavender"
+     ],
+     "accepted_conditions": [
+      "dried"
+     ],
+     "capacity_kg": 25.0,
+     "processing_cost_per_kg": 2.5,
+     "location": "Indiranagar Craft Zone",
+     "is_available": false
+    },
+    {
+     "id": "facility-vermicompost-01",
+     "name": "EarthWorm Vermicompost Farm",
+     "accepted_flower_types": [],
+     "accepted_conditions": [
+      "wilting",
+      "dried",
+      "damaged"
+     ],
+     "capacity_kg": 30.0,
+     "processing_cost_per_kg": 0.6,
+     "location": "Whitefield Agri-Park",
+     "is_available": false
+    }
+   ],
+   "transport_costs": [
+    {
+     "batch_id": "batch-rose-fresh-01",
+     "facility_id": "facility-compost-01",
+     "cost_per_kg": 0.5
+    },
+    {
+     "batch_id": "batch-rose-fresh-01",
+     "facility_id": "facility-biogas-01",
+     "cost_per_kg": 0.8
+    },
+    {
+     "batch_id": "batch-rose-fresh-01",
+     "facility_id": "facility-vermicompost-01",
+     "cost_per_kg": 1.2
+    },
+    {
+     "batch_id": "batch-lily-wilting-01",
+     "facility_id": "facility-compost-01",
+     "cost_per_kg": 0.6
+    },
+    {
+     "batch_id": "batch-lily-wilting-01",
+     "facility_id": "facility-biogas-01",
+     "cost_per_kg": 0.7
+    },
+    {
+     "batch_id": "batch-lily-wilting-01",
+     "facility_id": "facility-vermicompost-01",
+     "cost_per_kg": 0.9
+    },
+    {
+     "batch_id": "batch-mixed-dried-01",
+     "facility_id": "facility-compost-01",
+     "cost_per_kg": 0.55
+    },
+    {
+     "batch_id": "batch-mixed-dried-01",
+     "facility_id": "facility-potpourri-01",
+     "cost_per_kg": 1.0
+    },
+    {
+     "batch_id": "batch-mixed-dried-01",
+     "facility_id": "facility-vermicompost-01",
+     "cost_per_kg": 0.75
+    },
+    {
+     "batch_id": "batch-damaged-01",
+     "facility_id": "facility-compost-01",
+     "cost_per_kg": 0.4
+    },
+    {
+     "batch_id": "batch-damaged-01",
+     "facility_id": "facility-vermicompost-01",
+     "cost_per_kg": 1.1
+    }
+   ],
+   "horizon": "2026-06-15T08:00:00+00:00"
+  },
+  "result": {
+   "allocations": [],
+   "unallocated_batches": [
+    {
+     "batch_id": "batch-rose-fresh-01",
+     "quantity_kg": 50.0,
+     "reason": "no_compatible_facility"
+    },
+    {
+     "batch_id": "batch-lily-wilting-01",
+     "quantity_kg": 30.0,
+     "reason": "no_compatible_facility"
+    },
+    {
+     "batch_id": "batch-mixed-dried-01",
+     "quantity_kg": 20.0,
+     "reason": "no_compatible_facility"
+    },
+    {
+     "batch_id": "batch-damaged-01",
+     "quantity_kg": 15.0,
+     "reason": "no_compatible_facility"
+    }
+   ],
+   "total_cost": 0.0,
+   "solver_status": "partial"
+  }
+ }
+}

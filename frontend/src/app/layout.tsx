@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { Sidebar } from "@/components/sidebar";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -14,25 +13,18 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "BloomLoop",
-  description: "Intelligent floral waste recovery, optimization and coordination network",
+  title: {
+    default: "BloomLoop: floral waste recovery planning",
+    template: "%s | BloomLoop",
+  },
+  description:
+    "BloomLoop helps venues, decorators, collectors and recyclers plan floral waste recovery from before the event until the material is processed.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-      <body className="min-h-dvh md:flex">
-        <a
-          href="#main"
-          className="sr-only rounded-lg bg-forest px-3 py-2 text-sm font-medium text-ivory focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50"
-        >
-          Skip to content
-        </a>
-        <Sidebar />
-        <main id="main" className="min-w-0 flex-1 px-4 py-6 sm:px-8 sm:py-8">
-          <div className="mx-auto max-w-6xl">{children}</div>
-        </main>
-      </body>
+      <body className="min-h-dvh">{children}</body>
     </html>
   );
 }
