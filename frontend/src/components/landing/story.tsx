@@ -1,7 +1,8 @@
 "use client";
 
-import { motion, useInView, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
-import { useRef } from "react";
+import { motion, useInView, useMotionValueEvent, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
+import { useRef, useState } from "react";
+import { Caret, CountUp } from "./text-motion";
 import { Contours, LOOP_PATH } from "./drawings";
 import { Picture, Texture, type Available } from "./picture";
 import { ToneSection } from "./scene";
@@ -18,7 +19,7 @@ function Word({ word, progress, range, accent }: { word: string; progress: Motio
   const opacity = useTransform(progress, range, [0.14, 1]);
   return (
     <motion.span
-      className={accent ? "text-marigold italic [font-stretch:100%]" : undefined}
+      className={accent ? "font-brush text-[1.05em] font-normal normal-case text-marigold [font-stretch:100%]" : undefined}
       style={{ opacity: reduce ? 1 : opacity }}
     >
       {word}{" "}
@@ -30,6 +31,8 @@ export function Manifesto({ available }: { available: Available }) {
   const ref = useRef<HTMLParagraphElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.85", "end 0.45"] });
   const words = MANIFESTO.split(" ");
+  const [done, setDone] = useState(false);
+  useMotionValueEvent(scrollYProgress, "change", (v) => setDone(v > 0.97));
 
   return (
     <ToneSection tone="olive" className="relative overflow-hidden px-4 py-[18vh] text-mist sm:px-6">
@@ -46,6 +49,7 @@ export function Manifesto({ available }: { available: Available }) {
           const start = i / words.length;
           return <Word key={i} word={clean} accent={accent} progress={scrollYProgress} range={[start, start + 1.5 / words.length]} />;
         })}
+        <Caret show={done} />
       </p>
     </ToneSection>
   );
@@ -104,7 +108,9 @@ export function Signature({ available }: { available: Available }) {
       </div>
 
       <div className="relative mx-auto grid max-w-6xl grid-cols-1 gap-6 px-4 sm:px-6 md:grid-cols-12">
-        <p className="display text-[clamp(3.5rem,9vw,8rem)] text-marigold tabular-nums md:col-span-7">136.91 kg</p>
+        <p className="display text-[clamp(3.5rem,9vw,8rem)] text-marigold md:col-span-7">
+          <CountUp to={136.91} decimals={2} suffix=" kg" />
+        </p>
         <p className="max-w-sm self-end text-base text-pretty text-sage md:col-span-5">
           Average floral waste per function-hall ceremony, from a 2021 Hyderabad study of 62 floral waste generators,
           12 of them function halls.

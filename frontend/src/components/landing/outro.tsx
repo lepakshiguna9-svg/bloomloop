@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 import { Contours } from "./drawings";
 import { Picture, Texture, type AssetName, type Available } from "./picture";
 import { ToneSection } from "./scene";
+import { RevealText } from "./text-motion";
 
 // ---------------------------------------------------------------------------
 // Scattered gallery: photos at different depths drifting at different speeds.
@@ -105,9 +106,7 @@ export function Fan({ available }: { available: Available }) {
           ))}
         </ul>
       </div>
-      <h2 className="mt-16 text-center text-[clamp(1.6rem,3vw,2.6rem)] font-light [font-stretch:110%]">
-        What the flowers <span className="font-extrabold">become</span>
-      </h2>
+      <RevealText as="h2" text="What the flowers become" className="display mt-16 block text-center text-[clamp(2rem,5vw,4.5rem)]" />
       <p className="mt-3 text-center text-sm font-bold uppercase text-olive-2">Reuse, upcycling and composting partners</p>
     </ToneSection>
   );

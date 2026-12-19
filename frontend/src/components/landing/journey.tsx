@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "motion/react";
 import { useRef, useState } from "react";
 import { Contours, LOOP_STEPS } from "./drawings";
-import { Picture, Texture, type Available } from "./picture";
+import { RevealText } from "./text-motion";
+import { Picture, Texture, type AssetName, type Available } from "./picture";
 import { ToneSection } from "./scene";
 
 const EASE = [0.65, 0.05, 0, 1] as const;
@@ -31,7 +32,7 @@ function Half({
     <div className={align === "right" ? "text-right" : "text-left"}>
       <p className="relative leading-[0.86]">
         <span className="block text-[clamp(2.2rem,5.4vw,5.2rem)] font-light uppercase [font-stretch:110%]">{top}</span>
-        <span className="display block text-[clamp(2.4rem,6vw,5.8rem)]">{bottom}</span>
+        <RevealText text={bottom} className="display block text-[clamp(2.4rem,6vw,5.8rem)]" />
         {brush && (
           <motion.span
             className="font-brush absolute -top-[0.2em] right-[18%] text-[clamp(3rem,7.4vw,7rem)] font-normal normal-case text-marigold [text-shadow:0_3px_0_#282c20]"
@@ -96,102 +97,104 @@ export function BeforeAfter({ available }: { available: Available }) {
 }
 
 // ---------------------------------------------------------------------------
-// The loop: a pinned scene. Scrolling walks the five steps while the ring draws itself.
+// The loop, sideways: the section pins and vertical scroll pans five panels to the left.
 // ---------------------------------------------------------------------------
 
-const STEP_COPY: Record<(typeof LOOP_STEPS)[number], { module: string; text: string }> = {
-  Predict: { module: "BloomForecast", text: "Estimate floral waste when the event is registered, with every assumption on screen." },
-  Match: { module: "CapacityMatch", text: "Find partners who accept each flower type and condition, and still have room." },
-  Optimize: { module: "BloomOptimize + BloomSimulator", text: "Place as much material as possible across every event at once. Test what breaks if a partner drops out." },
-  Coordinate: { module: "BloomCollect", text: "Send requests, let partners accept or reject, schedule pickups and record weights." },
-  Verify: { module: "BloomTrace + BloomImpact", text: "Keep planned and recorded weights apart, so a plan is never reported as recycling." },
-};
+const PANELS: { step: (typeof LOOP_STEPS)[number]; module: string; text: string; asset: AssetName; cutout?: boolean; ground: string; ink: string; muted: string }[] = [
+  { step: "Predict", module: "BloomForecast", text: "Estimate the floral waste when the event is registered, with every assumption on screen.", asset: "mandap-night", ground: "#111112", ink: "#f4f4ed", muted: "#a5a898" },
+  { step: "Match", module: "CapacityMatch", text: "Find partners who accept each flower type and condition, and still have room this cycle.", asset: "sorting-table", ground: "#282c20", ink: "#f4f4ed", muted: "#b4b8a5" },
+  { step: "Optimize", module: "BloomOptimize + BloomSimulator", text: "Place as much material as possible across every event at once. Test what breaks if a partner drops out.", asset: "petals-loose", cutout: true, ground: "#ffb703", ink: "#111112", muted: "#3b3c38" },
+  { step: "Coordinate", module: "BloomCollect", text: "Send requests, let partners accept or reject, schedule pickups and weigh every load.", asset: "collection-crates", ground: "#f4f4ed", ink: "#111112", muted: "#3b3c38" },
+  { step: "Verify", module: "BloomTrace + BloomImpact", text: "Keep planned and recorded weights apart, so a plan is never reported as recycling.", asset: "output-compost", cutout: true, ground: "#3b3c38", ink: "#f4f4ed", muted: "#b4b8a5" },
+];
 
-const R = 200;
-const C = 2 * Math.PI * R;
+function Panel({ p, i, progress, available }: { p: (typeof PANELS)[number]; i: number; progress: MotionValue<number>; available: Available }) {
+  const reduce = useReducedMotion();
+  const n = PANELS.length;
+  // Where this panel sits in the pan: 0 when centred, -1 one screen left, +1 one screen right.
+  const rel = useTransform(progress, (v) => i - v * (n - 1));
+  const imgX = useTransform(rel, [-1, 0, 1], ["-18%", "0%", "18%"]);
+  const imgScale = useTransform(rel, [-1, 0, 1], [0.9, 1, 0.9]);
+  const wordX = useTransform(rel, [-1, 0, 1], ["30%", "0%", "-30%"]);
+
+  return (
+    <article
+      className="relative grid h-dvh w-screen shrink-0 grid-cols-1 content-center gap-6 overflow-hidden px-6 py-20 md:grid-cols-2 md:items-center md:gap-10 md:px-16"
+      style={{ backgroundColor: p.ground, color: p.ink }}
+    >
+      {/* Giant step word sliding against the pan, behind everything. */}
+      <motion.p aria-hidden className="display pointer-events-none absolute bottom-[-0.12em] left-0 whitespace-nowrap text-[clamp(7rem,24vw,22rem)] opacity-[0.08]" style={reduce ? undefined : { x: wordX }}>
+        {p.step}
+      </motion.p>
+
+      <div className="relative order-2 md:order-1">
+        <p className="text-sm font-bold tabular-nums" style={{ color: p.muted }}>
+          0{i + 1} / 0{n}
+        </p>
+        <RevealText as="h3" text={p.step} className="display mt-2 block text-[clamp(3rem,8vw,7.5rem)]" once={false} />
+        <p className="mt-3 text-sm font-bold uppercase" style={{ color: p.muted }}>
+          {p.module}
+        </p>
+        <p className="mt-4 max-w-md text-lg text-pretty">{p.text}</p>
+      </div>
+
+      <motion.div className="relative order-1 mx-auto aspect-[4/3] w-full max-w-[640px] md:order-2" style={reduce ? undefined : { x: imgX, scale: imgScale }}>
+        <Picture
+          name={p.asset}
+          available={available}
+          sizes="(min-width: 768px) 50vw, 90vw"
+          className={p.cutout ? "size-full drop-shadow-[0_24px_30px_rgba(17,17,18,0.3)]" : "size-full overflow-hidden rounded-[28px]"}
+          imgClassName={p.cutout ? "object-contain" : "object-cover"}
+        />
+      </motion.div>
+    </article>
+  );
+}
 
 export function LoopSequence({ available }: { available: Available }) {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  const smooth = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.4 });
+  const n = PANELS.length;
+  const x = useTransform(smooth, [0, 1], ["0vw", `-${(n - 1) * 100}vw`]);
   const [step, setStep] = useState(0);
-  useMotionValueEvent(scrollYProgress, "change", (v) => setStep(Math.min(LOOP_STEPS.length - 1, Math.floor(v * LOOP_STEPS.length))));
-  const dash = useTransform(scrollYProgress, [0, 1], [C, 0]);
-  const name = LOOP_STEPS[step];
+  useMotionValueEvent(scrollYProgress, "change", (v) => setStep(Math.min(n - 1, Math.round(v * (n - 1)))));
+
+  if (reduce) {
+    // No pinning or panning: the panels simply stack.
+    return (
+      <ToneSection tone="charcoal" className="relative">
+        {PANELS.map((p, i) => (
+          <Panel key={p.step} p={p} i={i} progress={scrollYProgress} available={available} />
+        ))}
+      </ToneSection>
+    );
+  }
 
   return (
-    <ToneSection tone="charcoal" className="relative text-mist">
-      <div ref={ref} className="relative h-[460vh]">
-        <div className="sticky top-0 flex h-dvh items-center overflow-hidden">
-          <Texture name="texture-olive-petals" available={available} className="opacity-40" />
-          <Contours seed={57} className="absolute inset-0 size-full text-sage/8" />
-          <div className="relative mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-8 px-4 sm:px-6 md:grid-cols-2">
-            <div aria-hidden className="min-h-[16rem] md:min-h-[20rem]">
-              <p className="text-xs font-bold uppercase text-sage">The loop</p>
-                <motion.div
-                  key={name}
-                  initial={reduce ? false : { opacity: 0, y: 40, clipPath: "inset(0 0 100% 0)" }}
-                  animate={{ opacity: 1, y: 0, clipPath: "inset(0 0 0% 0)" }}
-                  transition={{ duration: 0.6, ease: EASE }}
-                >
-                  <h2 className="display mt-3 text-[clamp(2.4rem,5.6vw,5.4rem)] text-marigold">{name}</h2>
-                  <p className="mt-2 text-sm font-bold uppercase text-sage">{STEP_COPY[name].module}</p>
-                  <p className="mt-4 max-w-md text-lg text-pretty">{STEP_COPY[name].text}</p>
-                </motion.div>
-            </div>
+    <ToneSection tone="charcoal" className="relative" aria-label="How BloomLoop works, in five steps">
+      <div ref={ref} style={{ height: `${n * 100}vh` }} className="relative">
+        <div className="sticky top-0 h-dvh overflow-hidden">
+          <motion.div className="flex h-full" style={{ x, width: `${n * 100}vw` }}>
+            {PANELS.map((p, i) => (
+              <Panel key={p.step} p={p} i={i} progress={smooth} available={available} />
+            ))}
+          </motion.div>
 
-            <svg viewBox="-380 -290 760 580" overflow="visible" className="mx-auto w-[min(92vw,560px)]" aria-hidden>
-              <circle r={R} fill="none" stroke="#3b3c38" strokeWidth={10} />
-              <motion.circle
-                r={R}
-                fill="none"
-                stroke="#ffb703"
-                strokeWidth={10}
-                strokeLinecap="round"
-                strokeDasharray={C}
-                style={{ strokeDashoffset: reduce ? 0 : dash }}
-                transform="rotate(-90)"
-              />
-              {LOOP_STEPS.map((s, i) => {
-                const a = (i / LOOP_STEPS.length) * Math.PI * 2 - Math.PI / 2;
-                const x = Math.cos(a) * R;
-                const y = Math.sin(a) * R;
-                const on = i <= step;
-                return (
-                  <g key={s} transform={`translate(${x} ${y})`}>
-                    <circle r={on ? 16 : 11} fill={on ? "#ffb703" : "#111112"} stroke={on ? "#ffb703" : "#6b6e62"} strokeWidth={3} style={{ transition: "r 0.5s, fill 0.5s" }} />
-                    <text
-                      x={Math.cos(a) * 44}
-                      y={Math.sin(a) * 44 + 6}
-                      textAnchor={Math.abs(Math.cos(a)) < 0.2 ? "middle" : Math.cos(a) > 0 ? "start" : "end"}
-                      fontSize={20}
-                      fontWeight={800}
-                      fill={on ? "#f4f4ed" : "#8a8d80"}
-                      style={{ textTransform: "uppercase", fontStretch: "115%" }}
-                    >
-                      {s}
-                    </text>
-                  </g>
-                );
-              })}
-              <text y={-8} textAnchor="middle" fontSize={44} fontWeight={300} fill="#f4f4ed" style={{ fontStretch: "115%", textTransform: "uppercase" }}>
-                Bloom
-              </text>
-              <text y={38} textAnchor="middle" fontSize={48} fontWeight={800} fill="#f4f4ed" style={{ fontStretch: "125%", textTransform: "uppercase" }}>
-                Loop
-              </text>
-            </svg>
-          </div>
+          {/* Step rail: where the pan is now. */}
+          <ol aria-hidden className="absolute inset-x-6 bottom-6 flex gap-2 md:inset-x-16">
+            {PANELS.map((p, i) => (
+              <li key={p.step} className="flex-1">
+                <div className="h-1 overflow-hidden rounded-full bg-[rgba(165,168,152,0.35)]">
+                  <motion.div className="h-full bg-marigold" initial={false} animate={{ width: i <= step ? "100%" : "0%" }} transition={{ duration: 0.5, ease: EASE }} />
+                </div>
+                <p className={`mt-2 hidden text-xs font-bold uppercase sm:block ${i === step ? "text-marigold" : "text-[#8a8d80]"}`}>{p.step}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </div>
-      {/* Screen-reader and no-JS version of the five steps. */}
-      <ol className="sr-only">
-        {LOOP_STEPS.map((s) => (
-          <li key={s}>
-            {s}: {STEP_COPY[s].text}
-          </li>
-        ))}
-      </ol>
     </ToneSection>
   );
 }
