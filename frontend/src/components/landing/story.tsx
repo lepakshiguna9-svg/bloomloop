@@ -1,0 +1,114 @@
+"use client";
+
+import { motion, useInView, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
+import { useRef } from "react";
+import { Contours, LOOP_PATH } from "./drawings";
+import { Picture, type Available } from "./picture";
+import { ToneSection } from "./scene";
+
+// ---------------------------------------------------------------------------
+// Manifesto: words light up one by one as the paragraph scrolls through.
+// ---------------------------------------------------------------------------
+
+const MANIFESTO =
+  "Every wedding leaves a mountain of *flowers.* BloomLoop *plans* where each kilogram goes before the first garland is tied, then follows it all the way to the *compost* bed.";
+
+function Word({ word, progress, range, accent }: { word: string; progress: MotionValue<number>; range: [number, number]; accent: boolean }) {
+  const reduce = useReducedMotion();
+  const opacity = useTransform(progress, range, [0.14, 1]);
+  return (
+    <motion.span
+      className={accent ? "text-marigold italic [font-stretch:100%]" : undefined}
+      style={{ opacity: reduce ? 1 : opacity }}
+    >
+      {word}{" "}
+    </motion.span>
+  );
+}
+
+export function Manifesto() {
+  const ref = useRef<HTMLParagraphElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.85", "end 0.45"] });
+  const words = MANIFESTO.split(" ");
+
+  return (
+    <ToneSection tone="olive" className="relative overflow-hidden px-4 py-[18vh] text-mist sm:px-6">
+      <Contours seed={23} className="absolute inset-0 size-full text-sage/10" />
+      <p className="relative mx-auto mb-10 w-fit text-xs font-bold uppercase text-sage">Why BloomLoop</p>
+      <p
+        ref={ref}
+        className="display relative mx-auto max-w-[17ch] text-center text-[clamp(2.2rem,6.6vw,6.4rem)] leading-[0.95]"
+      >
+        {words.map((w, i) => {
+          const accent = w.startsWith("*");
+          const clean = w.replaceAll("*", "");
+          const start = i / words.length;
+          return <Word key={i} word={clean} accent={accent} progress={scrollYProgress} range={[start, start + 1.5 / words.length]} />;
+        })}
+      </p>
+    </ToneSection>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Signature: twin marquee bands behind a framed photo, the loop drawn over it on scroll.
+// ---------------------------------------------------------------------------
+
+function Marquee({ text, reverse, className }: { text: string; reverse?: boolean; className?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { margin: "100px" });
+  const run = `${text} · `.repeat(4);
+  return (
+    <div ref={ref} className={`overflow-hidden whitespace-nowrap ${className ?? ""}`} aria-hidden>
+      <div className="marquee-track inline-flex" data-reverse={reverse} data-paused={!inView} style={{ ["--marquee-duration" as string]: "48s" }}>
+        <span className="pr-[0.3em]">{run}</span>
+        <span className="pr-[0.3em]">{run}</span>
+      </div>
+    </div>
+  );
+}
+
+export function Signature({ available }: { available: Available }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.9", "end 0.3"] });
+  const draw = useTransform(scrollYProgress, [0.1, 0.75], [0, 1]);
+  const frameScale = useTransform(scrollYProgress, [0, 0.6], [0.86, 1]);
+  const tint = useTransform(scrollYProgress, [0.2, 0.7], ["grayscale(1) brightness(0.8)", "grayscale(0) brightness(1)"]);
+
+  return (
+    <ToneSection tone="olive" className="relative overflow-hidden pb-[16vh] text-mist">
+      <div ref={ref} className="relative flex min-h-[90dvh] flex-col justify-center">
+        <div className="display pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 select-none text-[clamp(3.4rem,10vw,9.5rem)]">
+          <Marquee text="Forecast · Match · Optimize" className="text-marigold/85" />
+          <Marquee text="Coordinate · Verify · Repeat" reverse className="text-mist" />
+        </div>
+
+        <motion.div className="relative mx-auto aspect-[4/5] w-[min(72vw,380px)] overflow-hidden" style={reduce ? undefined : { scale: frameScale, filter: tint }}>
+          <Picture name="after-event" available={available} sizes="380px" className="size-full" imgClassName="object-cover" />
+        </motion.div>
+
+        {/* The loop, drawn like a signature across the photo. */}
+        <svg viewBox="0 0 1000 900" className="pointer-events-none absolute inset-0 m-auto h-[min(110vw,820px)] w-[min(120vw,920px)]" aria-hidden>
+          <motion.path
+            d={LOOP_PATH}
+            fill="none"
+            stroke="#ffb703"
+            strokeWidth={14}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            style={{ pathLength: reduce ? 1 : draw }}
+          />
+        </svg>
+      </div>
+
+      <div className="relative mx-auto grid max-w-6xl grid-cols-1 gap-6 px-4 sm:px-6 md:grid-cols-12">
+        <p className="display text-[clamp(3.5rem,9vw,8rem)] text-marigold tabular-nums md:col-span-7">136.91 kg</p>
+        <p className="max-w-sm self-end text-base text-pretty text-sage md:col-span-5">
+          Average floral waste per function-hall ceremony, from a 2021 Hyderabad study of 62 floral waste generators,
+          12 of them function halls.
+        </p>
+      </div>
+    </ToneSection>
+  );
+}

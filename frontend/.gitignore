@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# raw image downloads (cut versions live in public/assets)
+/assets-raw/

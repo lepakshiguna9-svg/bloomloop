@@ -1,0 +1,95 @@
+import Image from "next/image";
+import type { ReactNode } from "react";
+import { cn } from "@/lib/utils";
+import { Contours, Jasmine, Marigold, Rose } from "./drawings";
+
+export type AssetName =
+  | "hero-garland"
+  | "hero-hands"
+  | "petal-marigold"
+  | "petal-rose"
+  | "petal-jasmine"
+  | "mandap-night"
+  | "after-event"
+  | "collection-crates"
+  | "output-incense"
+  | "output-compost"
+  | "output-dye"
+  | "output-garland";
+
+export type Available = Partial<Record<AssetName, boolean>>;
+
+const ALT: Record<AssetName, string> = {
+  "hero-garland": "A heap of marigold garlands, rose petals and jasmine strings",
+  "hero-hands": "Cupped hands holding marigolds and rose petals",
+  "petal-marigold": "",
+  "petal-rose": "",
+  "petal-jasmine": "",
+  "mandap-night": "A wedding mandap decorated with marigold garlands at night",
+  "after-event": "Wilting garlands and petals on a function hall floor the morning after a wedding",
+  "collection-crates": "Crates of sorted flowers being loaded into a small delivery vehicle",
+  "output-incense": "Handmade incense sticks",
+  "output-compost": "A heap of compost with dried petals",
+  "output-dye": "Jars of natural flower dye",
+  "output-garland": "Garlands remade from reused flowers",
+};
+
+/** Drawn stand-in shown until the photo exists, in the same palette. Never a grey box. */
+function Fallback({ name }: { name: AssetName }) {
+  if (name === "petal-rose" || name === "output-dye") return <Rose className="size-full" />;
+  if (name === "petal-jasmine") return <Jasmine className="size-full" />;
+  if (name.startsWith("petal") || name.startsWith("hero") || name.startsWith("output"))
+    return <Marigold seed={name.length} className="size-full" />;
+  // Photo slots: olive ground, contour lines, a marigold.
+  return (
+    <div className="relative size-full overflow-hidden bg-forest text-sage/30">
+      <Contours seed={name.length * 13} className="absolute inset-0 size-full" />
+      <Marigold seed={name.length} className="absolute top-1/2 left-1/2 w-2/5 -translate-x-1/2 -translate-y-1/2" />
+    </div>
+  );
+}
+
+/**
+ * An asset from /public/assets, or its drawn stand-in. `available` comes from the server
+ * page, which checks the files at build time.
+ */
+export function Picture({
+  name,
+  available,
+  sizes,
+  className,
+  imgClassName,
+  priority,
+  alt,
+  children,
+}: {
+  name: AssetName;
+  available: Available;
+  sizes: string;
+  className?: string;
+  imgClassName?: string;
+  priority?: boolean;
+  alt?: string;
+  children?: ReactNode;
+}) {
+  const decorative = ALT[name] === "" && alt === undefined;
+  return (
+    <div className={cn("relative", className)}>
+      {available[name] ? (
+        <Image
+          src={`/assets/${name}.webp`}
+          alt={decorative ? "" : (alt ?? ALT[name])}
+          fill
+          sizes={sizes}
+          priority={priority}
+          className={cn("object-contain", imgClassName)}
+        />
+      ) : (
+        <div role={decorative ? undefined : "img"} aria-label={decorative ? undefined : (alt ?? ALT[name])} aria-hidden={decorative || undefined} className="size-full">
+          <Fallback name={name} />
+        </div>
+      )}
+      {children}
+    </div>
+  );
+}

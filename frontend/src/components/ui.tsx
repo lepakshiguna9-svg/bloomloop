@@ -63,7 +63,7 @@ export function Panel({ children, className }: { children: ReactNode; className?
 const buttonBase =
   "inline-flex min-h-10 items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition-[background-color,border-color,color,transform] duration-150 ease-out motion-safe:active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100";
 export const buttonStyles = {
-  primary: cn(buttonBase, "bg-forest text-ivory hover:bg-forest/90"),
+  primary: cn(buttonBase, "bg-marigold font-semibold text-charcoal hover:bg-marigold-2"),
   secondary: cn(buttonBase, "border border-stone-300 bg-white text-charcoal hover:bg-stone-50"),
   danger: cn(buttonBase, "border border-rose-300 bg-white text-rose-800 hover:bg-rose-50"),
   quiet: cn(buttonBase, "px-2 text-stone-700 hover:bg-stone-100"),
