@@ -71,8 +71,3 @@ export interface SimulationResult {
   cost_delta: number;
   newly_unallocated: UnallocatedBatch[];
 }
-
-export interface SimulationScenarioInfo {
-  label: string;
-  disabled_facility_ids: string[];
-}

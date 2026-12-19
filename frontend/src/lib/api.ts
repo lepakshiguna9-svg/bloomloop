@@ -8,15 +8,13 @@ import {
   batches,
   facilities,
   PLAN_START,
-  simulationResult,
-  simulationScenario,
 } from "./mock-data";
+import { simulationScenarios } from "./simulation-scenarios";
 import type {
   AllocationReport,
   AllocationResult,
   RecoveryFacility,
   SimulationResult,
-  SimulationScenarioInfo,
   WasteBatch,
 } from "./types";
 
@@ -35,11 +33,13 @@ export async function getAllocation(): Promise<{
   return { result: baselineResult, report: baselineReport };
 }
 
-export async function getSimulation(): Promise<{
-  scenario: SimulationScenarioInfo;
-  result: SimulationResult;
-}> {
-  return { scenario: simulationScenario, result: simulationResult };
+/**
+ * Simulation results keyed by the disabled facility ids (sorted, joined with "|";
+ * "" means nothing disabled). With a live backend this becomes a POST that takes the
+ * list of disabled ids and returns one SimulationResult.
+ */
+export async function getSimulationScenarios(): Promise<Record<string, SimulationResult>> {
+  return simulationScenarios;
 }
 
 /** Reference time for "hours left" displays (the planning run start). */

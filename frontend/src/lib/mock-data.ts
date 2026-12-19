@@ -6,8 +6,6 @@ import type {
   AllocationReport,
   AllocationResult,
   RecoveryFacility,
-  SimulationResult,
-  SimulationScenarioInfo,
   WasteBatch,
 } from "./types";
 
@@ -162,62 +160,4 @@ export const baselineReport: AllocationReport = {
     "facility-biogas-01": 25,
     "facility-vermicompost-01": 30,
   },
-};
-
-export const simulationScenario: SimulationScenarioInfo = {
-  label: "FloraGas Biodigester goes offline",
-  disabled_facility_ids: ["facility-biogas-01"],
-};
-
-export const simulationResult: SimulationResult = {
-  baseline: baselineResult,
-  scenario: {
-    allocations: [
-      {
-        batch_id: "batch-rose-fresh-01",
-        facility_id: "facility-compost-01",
-        quantity_kg: 45,
-        transport_cost: 22.5,
-        processing_cost: 36,
-      },
-      {
-        batch_id: "batch-lily-wilting-01",
-        facility_id: "facility-vermicompost-01",
-        quantity_kg: 30,
-        transport_cost: 27,
-        processing_cost: 18,
-      },
-      {
-        batch_id: "batch-mixed-dried-01",
-        facility_id: "facility-potpourri-01",
-        quantity_kg: 20,
-        transport_cost: 20,
-        processing_cost: 50,
-      },
-      {
-        batch_id: "batch-damaged-01",
-        facility_id: "facility-compost-01",
-        quantity_kg: 15,
-        transport_cost: 6,
-        processing_cost: 12,
-      },
-    ],
-    unallocated_batches: [
-      {
-        batch_id: "batch-rose-fresh-01",
-        quantity_kg: 5,
-        reason: "capacity_exceeded",
-      },
-    ],
-    total_cost: 191.5,
-    solver_status: "partial",
-  },
-  cost_delta: 25,
-  newly_unallocated: [
-    {
-      batch_id: "batch-rose-fresh-01",
-      quantity_kg: 5,
-      reason: "capacity_exceeded",
-    },
-  ],
 };
