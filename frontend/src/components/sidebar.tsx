@@ -10,6 +10,7 @@ import {
   Leaf,
   Package,
 } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 const links = [
   { href: "/", label: "Dashboard", icon: LayoutDashboard },
@@ -23,14 +24,14 @@ export function Sidebar() {
   const pathname = usePathname();
 
   return (
-    <aside className="border-b border-stone-200 bg-white md:sticky md:top-0 md:h-screen md:w-60 md:shrink-0 md:border-r md:border-b-0">
+    <aside className="border-b border-stone-200 bg-white md:sticky md:top-0 md:h-dvh md:w-60 md:shrink-0 md:border-r md:border-b-0">
       <div className="flex items-center gap-2 px-4 py-4 md:px-5 md:py-6">
-        <span className="flex size-9 items-center justify-center rounded-xl bg-emerald-600 text-white">
+        <span className="flex size-9 items-center justify-center rounded-xl bg-forest text-ivory">
           <Leaf className="size-5" aria-hidden />
         </span>
         <div className="leading-tight">
-          <p className="text-base font-semibold tracking-tight">BloomLoop</p>
-          <p className="text-xs text-stone-500">Floral waste recovery</p>
+          <p className="text-base font-semibold">BloomLoop</p>
+          <p className="text-xs text-stone-600">From celebration to circulation</p>
         </div>
       </div>
 
@@ -45,11 +46,12 @@ export function Sidebar() {
               key={href}
               href={href}
               aria-current={active ? "page" : undefined}
-              className={`flex shrink-0 items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+              className={cn(
+                "flex shrink-0 items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium",
                 active
-                  ? "bg-emerald-50 text-emerald-800"
-                  : "text-stone-600 hover:bg-stone-100 hover:text-stone-900"
-              }`}
+                  ? "bg-forest text-ivory"
+                  : "text-stone-700 hover:bg-stone-100 hover:text-charcoal",
+              )}
             >
               <Icon className="size-4" aria-hidden />
               {label}

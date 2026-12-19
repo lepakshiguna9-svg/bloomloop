@@ -4,11 +4,14 @@ import { useState } from "react";
 import { RotateCcw, TriangleAlert } from "lucide-react";
 import { formatCost, formatKg, formatPercent, reasonLabel } from "@/lib/format";
 import type { AllocationResult, RecoveryFacility, SimulationResult } from "@/lib/types";
-import { Card, SolverStatusBadge } from "@/components/ui";
+import { cn } from "@/lib/utils";
+import { Card, SolverStatusBadge, StatCard, type Tone } from "@/components/ui";
 
 const keyFor = (disabled: Set<string>) => [...disabled].sort().join("|");
 
 const sumKg = (rows: { quantity_kg: number }[]) => rows.reduce((s, r) => s + r.quantity_kg, 0);
+
+const signed = (n: number, format: (n: number) => string) => (n > 0 ? "+" : "") + format(n);
 
 function Summary({
   title,
@@ -30,32 +33,32 @@ function Summary({
   return (
     <Card>
       <div className="mb-4 flex items-center justify-between gap-2">
-        <h2 className="text-sm font-semibold text-stone-700">{title}</h2>
+        <h2 className="text-sm font-semibold text-balance text-stone-700">{title}</h2>
         <SolverStatusBadge status={result.solver_status} />
       </div>
       <dl className="grid grid-cols-3 gap-3 text-sm">
         <div>
-          <dt className="text-stone-500">Total cost</dt>
-          <dd className="text-lg font-semibold tabular-nums">{formatCost(result.total_cost)}</dd>
-        </div>
-        <div>
-          <dt className="text-stone-500">Recovered</dt>
-          <dd className="text-lg font-semibold tabular-nums">{formatKg(recovered)}</dd>
-        </div>
-        <div>
-          <dt className="text-stone-500">Rate</dt>
+          <dt className="text-stone-600">Recovery</dt>
           <dd className="text-lg font-semibold tabular-nums">
             {formatPercent(totalKg > 0 ? (recovered / totalKg) * 100 : 0)}
           </dd>
         </div>
+        <div>
+          <dt className="text-stone-600">Allocated</dt>
+          <dd className="text-lg font-semibold tabular-nums">{formatKg(recovered)}</dd>
+        </div>
+        <div>
+          <dt className="text-stone-600">Est. cost</dt>
+          <dd className="text-lg font-semibold tabular-nums">{formatCost(result.total_cost)}</dd>
+        </div>
       </dl>
       {byFacility.size === 0 ? (
-        <p className="mt-4 text-sm text-stone-500">No waste is allocated to any facility.</p>
+        <p className="mt-4 text-sm text-stone-600">No waste is allocated to any facility.</p>
       ) : (
         <ul className="mt-4 divide-y divide-stone-100 text-sm">
           {[...byFacility.entries()].map(([id, kg]) => (
-            <li key={id} className="flex justify-between py-2">
-              <span>{facilityName(id)}</span>
+            <li key={id} className="flex justify-between gap-3 py-2">
+              <span className="truncate">{facilityName(id)}</span>
               <span className="tabular-nums text-stone-600">{formatKg(kg)}</span>
             </li>
           ))}
@@ -87,8 +90,13 @@ export function SimulationExplorer({
       return next;
     });
 
+  const pct = (r: AllocationResult) => (totalKg > 0 ? (sumKg(r.allocations) / totalKg) * 100 : 0);
+  const recoveryDelta = pct(result.scenario) - pct(result.baseline);
   const unallocatedKg = sumKg(result.scenario.unallocated_batches);
   const costDroppedBecauseOfLostWaste = result.cost_delta < 0 && unallocatedKg > 0;
+
+  const recoveryTone: Tone = recoveryDelta < 0 ? "bad" : "good";
+  const costTone: Tone = result.cost_delta > 0 ? "warn" : "default";
 
   return (
     <>
@@ -99,25 +107,22 @@ export function SimulationExplorer({
             return (
               <li key={f.id}>
                 <label
-                  className={`flex cursor-pointer items-center gap-3 rounded-xl border p-3 text-sm transition-colors ${
-                    off
-                      ? "border-rose-200 bg-rose-50"
-                      : "border-stone-200 bg-white hover:bg-stone-50"
-                  }`}
+                  className={cn(
+                    "flex cursor-pointer items-center gap-3 rounded-xl border p-3 text-sm",
+                    off ? "border-rose-200 bg-rose-50" : "border-stone-200 bg-white hover:bg-stone-50",
+                  )}
                 >
                   <input
                     type="checkbox"
                     checked={off}
                     onChange={() => toggle(f.id)}
-                    className="size-4 accent-rose-600"
+                    className="size-4 accent-rose-700"
                   />
-                  <span className="flex-1">
-                    <span className="block font-medium">{f.name}</span>
-                    <span className="block text-xs text-stone-500">{f.location}</span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate font-medium">{f.name}</span>
+                    <span className="block truncate text-xs text-stone-600">{f.location}</span>
                   </span>
-                  <span
-                    className={`text-xs font-medium ${off ? "text-rose-700" : "text-emerald-700"}`}
-                  >
+                  <span className={cn("text-xs font-medium", off ? "text-rose-700" : "text-forest")}>
                     {off ? "Offline" : "Online"}
                   </span>
                 </label>
@@ -129,49 +134,39 @@ export function SimulationExplorer({
           type="button"
           onClick={() => setDisabled(new Set())}
           disabled={disabled.size === 0}
-          className="mt-4 inline-flex items-center gap-2 rounded-lg border border-stone-300 px-3 py-1.5 text-sm font-medium text-stone-700 hover:bg-stone-50 disabled:cursor-not-allowed disabled:opacity-40"
+          className="mt-4 inline-flex items-center gap-2 rounded-lg border border-stone-300 px-3 py-1.5 text-sm font-medium text-stone-700 hover:bg-stone-50 disabled:cursor-not-allowed disabled:opacity-50"
         >
           <RotateCcw className="size-4" aria-hidden />
-          Reset
+          Reset all to online
         </button>
       </Card>
 
-      <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <div className="rounded-2xl border border-stone-200 bg-white p-5">
-          <p className="text-sm text-stone-500">Cost change</p>
-          <p
-            className={`mt-2 text-3xl font-semibold tracking-tight tabular-nums ${
-              result.cost_delta > 0
-                ? "text-rose-700"
-                : result.cost_delta < 0
-                  ? "text-amber-700"
-                  : "text-stone-900"
-            }`}
-          >
-            {result.cost_delta > 0 ? "+" : ""}
-            {formatCost(result.cost_delta)}
-          </p>
-        </div>
-        <div className="rounded-2xl border border-stone-200 bg-white p-5">
-          <p className="text-sm text-stone-500">Waste with no facility</p>
-          <p
-            className={`mt-2 text-3xl font-semibold tracking-tight tabular-nums ${
-              unallocatedKg > 0 ? "text-rose-700" : "text-emerald-700"
-            }`}
-          >
-            {formatKg(unallocatedKg)}
-          </p>
-        </div>
-        <div className="rounded-2xl border border-stone-200 bg-white p-5">
-          <p className="text-sm text-stone-500">Offline facilities</p>
-          <p className="mt-2 text-3xl font-semibold tracking-tight tabular-nums">
-            {disabled.size} <span className="text-lg text-stone-400">of {facilities.length}</span>
-          </p>
-        </div>
+      <div aria-live="polite" className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <StatCard
+          label="Recovery rate"
+          value={formatPercent(pct(result.scenario))}
+          hint={
+            disabled.size === 0
+              ? "Baseline plan"
+              : `${signed(recoveryDelta, formatPercent)} vs baseline`
+          }
+          tone={disabled.size === 0 ? "good" : recoveryTone}
+        />
+        <StatCard
+          label="Waste with no facility"
+          value={formatKg(unallocatedKg)}
+          tone={unallocatedKg > 0 ? "bad" : "good"}
+        />
+        <StatCard
+          label="Estimated cost change"
+          value={signed(result.cost_delta, formatCost)}
+          hint="Secondary to recovery. Positive means more expensive."
+          tone={costTone}
+        />
       </div>
 
       {costDroppedBecauseOfLostWaste && (
-        <p className="mb-6 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900">
+        <p className="mb-6 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-pretty text-amber-900">
           The cost is lower only because {formatKg(unallocatedKg)} of waste is no longer processed.
           That is waste lost, not a saving.
         </p>

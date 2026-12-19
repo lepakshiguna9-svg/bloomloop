@@ -63,7 +63,7 @@ export default async function DashboardPage() {
               </div>
               <div className="mt-2 h-2 overflow-hidden rounded-full bg-stone-100">
                 <div
-                  className="h-full rounded-full bg-emerald-500"
+                  className="h-full rounded-full bg-forest"
                   style={{ width: `${transportShare}%` }}
                 />
               </div>
@@ -77,7 +77,7 @@ export default async function DashboardPage() {
               </div>
               <div className="mt-2 h-2 overflow-hidden rounded-full bg-stone-100">
                 <div
-                  className="h-full rounded-full bg-rose-400"
+                  className="h-full rounded-full bg-sage"
                   style={{ width: `${100 - transportShare}%` }}
                 />
               </div>

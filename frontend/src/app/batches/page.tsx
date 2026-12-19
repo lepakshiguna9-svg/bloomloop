@@ -21,7 +21,7 @@ export default async function BatchesPage() {
       />
       <SampleDataNotice />
 
-      <TableWrap>
+      <TableWrap caption="Floral waste batches waiting for collection">
         <thead>
           <tr>
             <th className={th}>Batch</th>

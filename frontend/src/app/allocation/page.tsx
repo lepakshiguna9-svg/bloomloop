@@ -31,7 +31,7 @@ export default async function AllocationPage() {
       </PageHeader>
       <SampleDataNotice />
 
-      <TableWrap>
+      <TableWrap caption="Recovery plan: waste allocated from each batch to each facility, with costs">
         <thead>
           <tr>
             <th className={th}>Batch</th>
@@ -77,7 +77,7 @@ export default async function AllocationPage() {
 
       <Card title="Unallocated waste" className="mt-6">
         {result.unallocated_batches.length === 0 ? (
-          <p className="flex items-center gap-2 text-sm text-emerald-800">
+          <p className="flex items-center gap-2 text-sm text-forest">
             <CircleCheck className="size-4" aria-hidden />
             Every batch has a facility.
           </p>

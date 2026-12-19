@@ -1,19 +1,26 @@
 @import "tailwindcss";
 
-:root {
-  --background: #f7f8f4;
-  --foreground: #1c2a22;
+/* BloomLoop palette (from the project context, section 14). */
+@theme {
+  --color-forest: #163d2b;
+  --color-sage: #a8c3a0;
+  --color-ivory: #f7f8f2;
+  --color-charcoal: #202722;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--color-ivory);
+  color: var(--color-charcoal);
   font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+/* Visible focus ring for keyboard users on every interactive element. */
+:focus-visible {
+  outline: 2px solid var(--color-forest);
+  outline-offset: 2px;
 }

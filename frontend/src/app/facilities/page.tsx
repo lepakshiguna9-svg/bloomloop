@@ -28,12 +28,12 @@ export default async function FacilitiesPage() {
               <span
                 className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset ${
                   f.is_available
-                    ? "bg-emerald-50 text-emerald-800 ring-emerald-200"
+                    ? "bg-forest/10 text-forest ring-forest/20"
                     : "bg-stone-100 text-stone-600 ring-stone-200"
                 }`}
               >
                 <span
-                  className={`size-1.5 rounded-full ${f.is_available ? "bg-emerald-500" : "bg-stone-400"}`}
+                  className={`size-1.5 rounded-full ${f.is_available ? "bg-forest" : "bg-stone-400"}`}
                 />
                 {f.is_available ? "Online" : "Offline"}
               </span>
