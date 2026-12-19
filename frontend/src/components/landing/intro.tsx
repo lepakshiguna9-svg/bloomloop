@@ -12,7 +12,7 @@ const EASE = [0.65, 0.05, 0, 1] as const;
 export const INTRO = 1.9;
 
 /**
- * Opening sequence: the five petals assemble while a counter runs to 100, then the page
+ * Opening sequence: the five petals assemble and the ring draws, then the page
  * opens up through the centre of the mark. Scrolling is held until the page is visible.
  */
 export function Intro() {
