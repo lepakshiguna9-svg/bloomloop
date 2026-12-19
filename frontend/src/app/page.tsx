@@ -1,69 +1,90 @@
-import Image from "next/image";
+import { getAllocation, getBatches, getFacilities } from "@/lib/api";
+import { formatCost, formatKg, formatPercent } from "@/lib/format";
+import { Card, PageHeader, SampleDataNotice, SolverStatusBadge, StatCard } from "@/components/ui";
+import { UtilizationChart } from "@/components/utilization-chart";
 
-export default function Home() {
+export default async function DashboardPage() {
+  const [{ report }, facilities, batches] = await Promise.all([
+    getAllocation(),
+    getFacilities(),
+    getBatches(),
+  ]);
+
+  const chartData = facilities.map((f) => ({
+    name: f.name.split(" ")[0],
+    received: report.facility_utilization[f.id] ?? 0,
+    capacity: f.capacity_kg,
+  }));
+
+  const transportShare =
+    report.total_cost > 0 ? (report.total_transport_cost / report.total_cost) * 100 : 0;
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <>
+      <PageHeader
+        title="Dashboard"
+        description="How much floral waste is being recovered, and what it costs."
+      >
+        <SolverStatusBadge status={report.solver_status} />
+      </PageHeader>
+      <SampleDataNotice />
+
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <StatCard
+          label="Waste collected"
+          value={formatKg(report.total_generated_kg)}
+          hint={`${batches.length} batches`}
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+        <StatCard
+          label="Recovered"
+          value={formatKg(report.total_allocated_kg)}
+          hint={`${formatKg(report.total_unallocated_kg)} unallocated`}
+          tone="good"
+        />
+        <StatCard
+          label="Recovery rate"
+          value={formatPercent(report.recovery_percentage)}
+          tone={report.recovery_percentage >= 100 ? "good" : "warn"}
+        />
+        <StatCard label="Total cost" value={formatCost(report.total_cost)} hint="cost units" />
+      </div>
+
+      <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <Card title="Facility load (received vs capacity)" className="lg:col-span-2">
+          <UtilizationChart data={chartData} />
+        </Card>
+
+        <Card title="Where the cost goes">
+          <dl className="space-y-4 text-sm">
+            <div>
+              <div className="flex justify-between">
+                <dt className="text-stone-600">Transport</dt>
+                <dd className="font-medium tabular-nums">{formatCost(report.total_transport_cost)}</dd>
+              </div>
+              <div className="mt-2 h-2 overflow-hidden rounded-full bg-stone-100">
+                <div
+                  className="h-full rounded-full bg-emerald-500"
+                  style={{ width: `${transportShare}%` }}
+                />
+              </div>
+            </div>
+            <div>
+              <div className="flex justify-between">
+                <dt className="text-stone-600">Processing</dt>
+                <dd className="font-medium tabular-nums">
+                  {formatCost(report.total_processing_cost)}
+                </dd>
+              </div>
+              <div className="mt-2 h-2 overflow-hidden rounded-full bg-stone-100">
+                <div
+                  className="h-full rounded-full bg-rose-400"
+                  style={{ width: `${100 - transportShare}%` }}
+                />
+              </div>
+            </div>
+          </dl>
+        </Card>
+      </div>
+    </>
   );
 }
