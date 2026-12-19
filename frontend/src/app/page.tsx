@@ -4,6 +4,7 @@ import { Hero } from "@/components/landing/hero";
 import { BeforeAfter, LoopSequence } from "@/components/landing/journey";
 import { Fan, Gallery, Outro } from "@/components/landing/outro";
 import type { AssetName, Available } from "@/components/landing/picture";
+import { Intro } from "@/components/landing/intro";
 import { Scene } from "@/components/landing/scene";
 import { Manifesto, Signature } from "@/components/landing/story";
 
@@ -48,6 +49,7 @@ export default function LandingPage() {
   const available = availableAssets();
   return (
     <Scene>
+      <Intro />
       <main>
         <Hero available={available} />
         <Manifesto available={available} />

@@ -8,6 +8,7 @@ import { LogoMark } from "@/components/logo";
 import { Contours } from "./drawings";
 import { Picture, Texture, type AssetName, type Available } from "./picture";
 import { ToneSection } from "./scene";
+import { INTRO } from "./intro";
 
 const EASE = [0.65, 0.05, 0, 1] as const;
 
@@ -31,7 +32,7 @@ function Petal({ p, mx, my, available, index }: { p: (typeof PETALS)[number]; mx
       style={{ left: p.x, top: p.y, width: p.size, height: p.size, x: reduce ? 0 : x, y: reduce ? 0 : y }}
       initial={{ opacity: 0, scale: 0.8, rotate: p.rotate - 20 }}
       animate={{ opacity: 1, scale: 1, rotate: p.rotate }}
-      transition={{ duration: 1.1, ease: EASE, delay: 0.5 + index * 0.07 }}
+      transition={{ duration: 1.1, ease: EASE, delay: INTRO + 0.5 + index * 0.07 }}
     >
       <motion.div
         className="size-full"
@@ -48,7 +49,7 @@ function Petal({ p, mx, my, available, index }: { p: (typeof PETALS)[number]; mx
 function Line({ children, delay, className }: { children: string; delay: number; className?: string }) {
   return (
     <span className={`block overflow-hidden pb-[0.06em] ${className ?? ""}`}>
-      <motion.span className="block" initial={{ y: "105%" }} animate={{ y: "0%" }} transition={{ duration: 0.9, ease: EASE, delay }}>
+      <motion.span className="block" initial={{ y: "105%" }} animate={{ y: "0%" }} transition={{ duration: 0.9, ease: EASE, delay: INTRO + delay }}>
         {children}
       </motion.span>
     </span>
@@ -93,7 +94,7 @@ export function Hero({ available }: { available: Available }) {
           className="absolute left-1/2 top-4 hidden -translate-x-1/2 sm:block"
           initial={{ rotate: -144, scale: 0.6, opacity: 0 }}
           animate={{ rotate: 0, scale: 1, opacity: 1 }}
-          transition={{ duration: 1.2, ease: EASE, delay: 0.2 }}
+          transition={{ duration: 1.2, ease: EASE, delay: INTRO + 0.2 }}
         >
           <LogoMark className="size-12" />
         </motion.span>
@@ -120,7 +121,7 @@ export function Hero({ available }: { available: Available }) {
           style={reduce ? undefined : { x: heroX, rotate: heroRotate }}
           initial={{ opacity: 0, scale: 0.9, y: 40 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 1.2, ease: EASE, delay: 0.15 }}
+          transition={{ duration: 1.2, ease: EASE, delay: INTRO + 0.15 }}
         >
           <Picture name="hero-garland" available={available} priority sizes="(min-width: 768px) 600px, 70vw" className="size-full drop-shadow-[0_30px_40px_rgba(40,44,32,0.22)]" imgClassName="object-bottom" />
         </motion.div>
@@ -137,7 +138,7 @@ export function Hero({ available }: { available: Available }) {
               className="font-brush absolute left-[8%] top-[-0.55em] text-[0.62em] font-normal normal-case tracking-normal text-marigold [font-stretch:100%] [text-shadow:0_2px_0_#282c20] sm:left-[14%]"
               initial={{ clipPath: "inset(0 100% 0 0)", rotate: -8 }}
               animate={{ clipPath: "inset(0 0% 0 0)", rotate: -8 }}
-              transition={{ duration: 0.9, ease: EASE, delay: 0.95 }}
+              transition={{ duration: 0.9, ease: EASE, delay: INTRO + 0.95 }}
             >
               to
             </motion.span>
@@ -150,7 +151,7 @@ export function Hero({ available }: { available: Available }) {
           className="w-56 rounded-xl border-2 border-charcoal bg-ivory/80 p-3"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: EASE, delay: 1.1 }}
+          transition={{ duration: 0.8, ease: EASE, delay: INTRO + 1.1 }}
         >
           <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase">
             <Truck className="size-3.5" aria-hidden />
@@ -163,7 +164,7 @@ export function Hero({ available }: { available: Available }) {
           className="max-w-sm"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: EASE, delay: 1.2 }}
+          transition={{ duration: 0.8, ease: EASE, delay: INTRO + 1.2 }}
         >
           <p className="text-base text-pretty text-olive-2">
             Plan where every kilogram of wedding flowers goes, before the event and until it is processed.
