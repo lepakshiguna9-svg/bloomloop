@@ -5,7 +5,7 @@ import { ArrowUpRight } from "lucide-react";
 import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { useRef, useState } from "react";
 import { Contours, LOOP_STEPS } from "./drawings";
-import { Picture, type Available } from "./picture";
+import { Picture, Texture, type Available } from "./picture";
 import { ToneSection } from "./scene";
 
 const EASE = [0.65, 0.05, 0, 1] as const;
@@ -66,10 +66,16 @@ export function BeforeAfter({ available }: { available: Available }) {
   const band = useRef<HTMLDivElement>(null);
   const { scrollYProgress: bandProgress } = useScroll({ target: band, offset: ["start end", "start 0.25"] });
   const inset = useTransform(bandProgress, [0, 1], ["inset(18% 22% 0% 22% round 48px)", "inset(0% 0% 0% 0% round 0px)"]);
+  const swing = useTransform(scrollYProgress, [0, 1], [-6, 0]);
+  const slide = useTransform(scrollYProgress, [0, 1], ["-18%", "0%"]);
 
   return (
     <ToneSection tone="ivory" id="how" className="relative overflow-hidden text-forest">
+      <Texture name="texture-paper" available={available} className="bg-auto bg-repeat opacity-70 mix-blend-multiply" />
       <Contours seed={41} className="absolute inset-0 size-full text-forest/10" />
+      <motion.div className="relative mx-auto -mb-10 h-[clamp(40px,7vw,96px)] w-[min(110vw,1500px)] -translate-x-[2%] pt-10" style={reduce ? undefined : { rotate: swing, x: slide }}>
+        <Picture name="garland-strand" available={available} sizes="100vw" className="size-full drop-shadow-[0_10px_12px_rgba(40,44,32,0.25)]" />
+      </motion.div>
       <div ref={ref} className="relative mx-auto grid min-h-[90dvh] max-w-[1500px] grid-cols-1 items-center gap-10 px-4 py-24 sm:px-6 lg:grid-cols-[1fr_auto_auto_1fr] lg:gap-8">
         <motion.div className="mx-auto aspect-square w-[min(70vw,420px)] lg:-ml-[4vw]" style={reduce ? undefined : { x: leftX }}>
           <Picture name="hero-hands" available={available} sizes="420px" className="size-full" />
@@ -104,7 +110,7 @@ const STEP_COPY: Record<(typeof LOOP_STEPS)[number], { module: string; text: str
 const R = 200;
 const C = 2 * Math.PI * R;
 
-export function LoopSequence() {
+export function LoopSequence({ available }: { available: Available }) {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
@@ -117,6 +123,7 @@ export function LoopSequence() {
     <ToneSection tone="charcoal" className="relative text-mist">
       <div ref={ref} className="relative h-[460vh]">
         <div className="sticky top-0 flex h-dvh items-center overflow-hidden">
+          <Texture name="texture-olive-petals" available={available} className="opacity-40" />
           <Contours seed={57} className="absolute inset-0 size-full text-sage/8" />
           <div className="relative mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-8 px-4 sm:px-6 md:grid-cols-2">
             <div aria-hidden className="min-h-[16rem] md:min-h-[20rem]">

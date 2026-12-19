@@ -3,7 +3,7 @@
 import { motion, useInView, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { useRef } from "react";
 import { Contours, LOOP_PATH } from "./drawings";
-import { Picture, type Available } from "./picture";
+import { Picture, Texture, type Available } from "./picture";
 import { ToneSection } from "./scene";
 
 // ---------------------------------------------------------------------------
@@ -26,13 +26,14 @@ function Word({ word, progress, range, accent }: { word: string; progress: Motio
   );
 }
 
-export function Manifesto() {
+export function Manifesto({ available }: { available: Available }) {
   const ref = useRef<HTMLParagraphElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.85", "end 0.45"] });
   const words = MANIFESTO.split(" ");
 
   return (
     <ToneSection tone="olive" className="relative overflow-hidden px-4 py-[18vh] text-mist sm:px-6">
+      <Texture name="texture-petal-macro" available={available} className="opacity-[0.13] mix-blend-screen [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" />
       <Contours seed={23} className="absolute inset-0 size-full text-sage/10" />
       <p className="relative mx-auto mb-10 w-fit text-xs font-bold uppercase text-sage">Why BloomLoop</p>
       <p

@@ -15,7 +15,13 @@ export type AssetName =
   | "output-incense"
   | "output-compost"
   | "output-dye"
-  | "output-garland";
+  | "output-garland"
+  | "petals-loose"
+  | "garland-strand"
+  | "sorting-table"
+  | "texture-paper"
+  | "texture-petal-macro"
+  | "texture-olive-petals";
 
 export type Available = Partial<Record<AssetName, boolean>>;
 
@@ -32,6 +38,12 @@ const ALT: Record<AssetName, string> = {
   "output-compost": "A heap of compost with dried petals",
   "output-dye": "Jars of natural flower dye",
   "output-garland": "Garlands remade from reused flowers",
+  "petals-loose": "",
+  "garland-strand": "",
+  "sorting-table": "Flowers sorted into heaps by condition, with plastic and wire removed",
+  "texture-paper": "",
+  "texture-petal-macro": "",
+  "texture-olive-petals": "",
 };
 
 /** Drawn stand-in shown until the photo exists, in the same palette. Never a grey box. */
@@ -47,6 +59,12 @@ function Fallback({ name }: { name: AssetName }) {
       <Marigold seed={name.length} className="absolute top-1/2 left-1/2 w-2/5 -translate-x-1/2 -translate-y-1/2" />
     </div>
   );
+}
+
+/** Full-bleed texture layer behind a section. Renders nothing until the file exists. */
+export function Texture({ name, available, className }: { name: AssetName; available: Available; className?: string }) {
+  if (!available[name]) return null;
+  return <div aria-hidden className={cn("pointer-events-none absolute inset-0 bg-cover bg-center", className)} style={{ backgroundImage: `url(/assets/${name}.webp)` }} />;
 }
 
 /**

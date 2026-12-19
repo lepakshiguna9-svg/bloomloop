@@ -20,6 +20,12 @@ const ASSETS: AssetName[] = [
   "output-compost",
   "output-dye",
   "output-garland",
+  "petals-loose",
+  "garland-strand",
+  "sorting-table",
+  "texture-paper",
+  "texture-petal-macro",
+  "texture-olive-petals",
 ];
 
 /** Which photos exist in public/assets. Missing ones render as drawn stand-ins. */
@@ -34,13 +40,13 @@ export default function LandingPage() {
     <Scene>
       <main>
         <Hero available={available} />
-        <Manifesto />
+        <Manifesto available={available} />
         <Signature available={available} />
         <BeforeAfter available={available} />
-        <LoopSequence />
+        <LoopSequence available={available} />
         <Gallery available={available} />
         <Fan available={available} />
-        <Outro />
+        <Outro available={available} />
       </main>
     </Scene>
   );

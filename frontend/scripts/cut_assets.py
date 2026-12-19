@@ -24,7 +24,7 @@ OUT = ROOT / "public" / "assets"
 
 CUTOUTS = {
     "hero-garland", "hero-hands", "petal-marigold", "petal-rose", "petal-jasmine",
-    "output-incense", "output-compost", "output-dye", "output-garland",
+    "output-incense", "output-compost", "output-dye", "output-garland", "petals-loose", "garland-strand",
 }
 MAX_SIDE = {"cutout": 1600, "photo": 2400}
 FLOOD_TOLERANCE = 28   # how far from the background colour still counts as background

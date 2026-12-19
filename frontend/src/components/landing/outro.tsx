@@ -7,7 +7,7 @@ import { useRef } from "react";
 import { LogoMark } from "@/components/logo";
 import { cn } from "@/lib/utils";
 import { Contours } from "./drawings";
-import { Picture, type AssetName, type Available } from "./picture";
+import { Picture, Texture, type AssetName, type Available } from "./picture";
 import { ToneSection } from "./scene";
 
 // ---------------------------------------------------------------------------
@@ -17,10 +17,11 @@ import { ToneSection } from "./scene";
 // Positions are literal class strings so Tailwind can see them. On phones the shots form a grid.
 const SHOTS: { name: AssetName; caption: string; place: string; aspect: string; speed: number; tinted?: boolean }[] = [
   { name: "after-event", caption: "The morning after", place: "md:left-0 md:top-[14%] md:w-[38%]", aspect: "aspect-[4/5]", speed: 0.5 },
-  { name: "petal-marigold", caption: "", place: "md:left-[44%] md:top-[2%] md:w-[13%]", aspect: "aspect-square", speed: 1.4 },
+  { name: "petals-loose", caption: "", place: "md:left-[42%] md:top-[1%] md:w-[18%]", aspect: "aspect-[3/2]", speed: 1.4 },
   { name: "collection-crates", caption: "Sorted and loaded", place: "md:right-[6%] md:top-[8%] md:w-[30%]", aspect: "aspect-[3/2]", speed: 0.9, tinted: true },
   { name: "output-dye", caption: "Back as dye", place: "md:left-[46%] md:top-[48%] md:w-[22%]", aspect: "aspect-square", speed: 1.15, tinted: true },
   { name: "mandap-night", caption: "Planned before the vows", place: "md:right-0 md:top-[58%] md:w-[24%]", aspect: "aspect-[4/3]", speed: 0.7 },
+  { name: "sorting-table", caption: "Sorted by condition", place: "md:left-[6%] md:top-[76%] md:w-[34%]", aspect: "aspect-[16/9]", speed: 0.85, tinted: true },
 ];
 
 function Shot({ shot, available, progress }: { shot: (typeof SHOTS)[number]; available: Available; progress: ReturnType<typeof useScroll>["scrollYProgress"] }) {
@@ -53,7 +54,7 @@ export function Gallery({ available }: { available: Available }) {
       <h2 className="relative max-w-[16ch] text-[clamp(1.4rem,2.4vw,2.2rem)] leading-tight font-light [font-stretch:110%]">
         It only becomes waste when <span className="font-extrabold">nobody plans</span> where it goes.
       </h2>
-      <div ref={ref} className="relative mt-10 grid grid-cols-2 gap-4 md:mt-0 md:block md:h-[150vh]">
+      <div ref={ref} className="relative mt-10 grid grid-cols-2 gap-4 md:mt-0 md:block md:h-[175vh]">
         {SHOTS.map((s) => (
           <Shot key={s.name + s.caption} shot={s} available={available} progress={scrollYProgress} />
         ))}
@@ -96,6 +97,7 @@ export function Fan({ available }: { available: Available }) {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.95", "start 0.35"] });
   return (
     <ToneSection tone="ivory" className="relative overflow-hidden pt-24 pb-10 text-charcoal">
+      <Texture name="texture-paper" available={available} className="bg-auto bg-repeat opacity-70 mix-blend-multiply" />
       <div ref={ref} className="relative mx-auto h-[min(70vw,380px)] max-w-5xl">
         <ul aria-label="What the flowers become">
           {OUTPUTS.map((o, i) => (
@@ -115,7 +117,7 @@ export function Fan({ available }: { available: Available }) {
 // Close: the honest statement, the call to action, a glow and the footer.
 // ---------------------------------------------------------------------------
 
-export function Outro() {
+export function Outro({ available }: { available: Available }) {
   return (
     <ToneSection tone="ivory" className="relative overflow-hidden text-charcoal">
       <div className="relative mx-auto max-w-4xl px-4 py-24 text-center sm:px-6">
@@ -136,6 +138,7 @@ export function Outro() {
       <div aria-hidden className="h-40 bg-[linear-gradient(to_bottom,transparent,rgba(255,183,3,0.55))]" />
       <footer className="on-dark relative bg-[rgba(255,183,3,0.55)] px-3 pb-3">
         <div className="relative overflow-hidden rounded-[32px] bg-forest px-6 pt-16 pb-8 text-mist sm:px-10">
+          <Texture name="texture-olive-petals" available={available} className="opacity-60" />
           <Contours seed={91} className="absolute inset-0 size-full text-sage/10" />
           {/* The notch, echoing the reference's tab shape. */}
           <div aria-hidden className="absolute -top-px left-1/2 h-8 w-56 -translate-x-1/2 rounded-b-[28px] bg-[rgb(250,210,108)]" />

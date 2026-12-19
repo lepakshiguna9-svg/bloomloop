@@ -6,7 +6,7 @@ import { motion, useMotionValue, useReducedMotion, useSpring, useTransform, type
 import { useEffect } from "react";
 import { LogoMark } from "@/components/logo";
 import { Contours } from "./drawings";
-import { Picture, type AssetName, type Available } from "./picture";
+import { Picture, Texture, type AssetName, type Available } from "./picture";
 import { ToneSection } from "./scene";
 
 const EASE = [0.65, 0.05, 0, 1] as const;
@@ -79,6 +79,7 @@ export function Hero({ available }: { available: Available }) {
 
   return (
     <ToneSection tone="ivory" className="relative flex min-h-dvh flex-col overflow-hidden text-charcoal">
+      <Texture name="texture-paper" available={available} className="bg-auto bg-repeat opacity-70 mix-blend-multiply" />
       <motion.div className="absolute -inset-8 text-forest/12" style={reduce ? undefined : { x: contourX, y: contourY }} aria-hidden>
         <Contours seed={11} className="size-full" />
       </motion.div>
@@ -103,18 +104,18 @@ export function Hero({ available }: { available: Available }) {
       </header>
 
       {/* Stage: the garland, with petals at different depths around it. */}
-      <div className="relative z-10 mx-auto -mb-[9vw] w-full max-w-[1500px] flex-1" style={{ minHeight: "min(62dvh, 640px)" }}>
+      <div className="relative z-10 mx-auto -mb-[2.5vw] w-full max-w-[1500px] flex-1" style={{ minHeight: "min(62dvh, 640px)" }}>
         {PETALS.map((p, i) => (
           <Petal key={i} p={p} mx={mx} my={my} available={available} index={i} />
         ))}
         <motion.div
-          className="absolute inset-x-0 top-[2%] bottom-0 mx-auto w-[min(78vw,720px)]"
+          className="absolute inset-x-0 top-[4%] bottom-0 mx-auto w-[min(70vw,600px)]"
           style={reduce ? undefined : { x: heroX, rotate: heroRotate }}
           initial={{ opacity: 0, scale: 0.9, y: 40 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 1.2, ease: EASE, delay: 0.15 }}
         >
-          <Picture name="hero-garland" available={available} priority sizes="(min-width: 768px) 720px, 78vw" className="size-full drop-shadow-[0_30px_40px_rgba(40,44,32,0.22)]" imgClassName="object-bottom" />
+          <Picture name="hero-garland" available={available} priority sizes="(min-width: 768px) 600px, 70vw" className="size-full drop-shadow-[0_30px_40px_rgba(40,44,32,0.22)]" imgClassName="object-bottom" />
         </motion.div>
       </div>
 
