@@ -21,7 +21,21 @@ KEY_RE = re.compile(r"^evidence/col_[a-z0-9]+/(pickup|intake|processing)/evd_[a-
 class EvidenceStore(Protocol):
     def presign_upload(self, key: str, content_type: str) -> tuple[str, dict[str, str]]: ...
     def exists(self, key: str) -> bool: ...
+    def read_head(self, key: str, n: int = 16) -> bytes: ...
     def view_url(self, key: str) -> str: ...
+
+
+def content_matches(content_type: str, head: bytes) -> bool:
+    """Magic-byte check so a file declared as an image/PDF really is one."""
+    if content_type == "image/jpeg":
+        return head[:3] == b"\xff\xd8\xff"
+    if content_type == "image/png":
+        return head[:8] == b"\x89PNG\r\n\x1a\n"
+    if content_type == "image/webp":
+        return head[:4] == b"RIFF" and head[8:12] == b"WEBP"
+    if content_type == "application/pdf":
+        return head[:5] == b"%PDF-"
+    return False
 
 
 class S3Store:
@@ -59,6 +73,10 @@ class S3Store:
             if exc.response["Error"]["Code"] in ("404", "NoSuchKey", "NotFound"):
                 return False
             raise
+
+    def read_head(self, key: str, n: int = 16) -> bytes:
+        resp = self.client.get_object(Bucket=self.bucket, Key=key, Range=f"bytes=0-{n - 1}")
+        return resp["Body"].read(n)
 
     def view_url(self, key: str) -> str:
         return self.client.generate_presigned_url(
@@ -107,6 +125,10 @@ class LocalStore:
 
     def exists(self, key: str) -> bool:
         return self.path_for(key).is_file()
+
+    def read_head(self, key: str, n: int = 16) -> bytes:
+        with self.path_for(key).open("rb") as fh:
+            return fh.read(n)
 
     def view_url(self, key: str) -> str:
         expires = str(int(time.time()) + get_settings().view_url_ttl_seconds)

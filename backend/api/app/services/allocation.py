@@ -48,8 +48,11 @@ def _select_batches(batch_ids: list[str] | None) -> tuple[list[dict], list[dict]
 def _prepare(batch_ids: list[str] | None, include_partner_ids: set[str] = frozenset()):
     batches, skipped_batches = _select_batches(batch_ids)
     events = {eid: load("events", eid, "Event") for eid in {b["event_id"] for b in batches}}
-    partners, skipped_partners = [], []
+    partners, skipped_partners, unverified_partners = [], [], []
     for p in get_db().scan("partners"):
+        if not p.get("is_verified"):  # unvetted registrations never receive waste
+            unverified_partners.append(p["partner_id"])
+            continue
         if (p["is_available"] and p["available_capacity_kg"] > EPS_KG) or (
             p["partner_id"] in include_partner_ids and p["available_capacity_kg"] > EPS_KG
         ):
@@ -74,6 +77,7 @@ def _prepare(batch_ids: list[str] | None, include_partner_ids: set[str] = frozen
         "transport_pairs": len(pairs),
         "skipped_batches": skipped_batches,
         "skipped_partners_unavailable_or_full": skipped_partners,
+        "skipped_partners_unverified": unverified_partners,
     }
     return batches, events, partners, pairs, distance, summary
 

@@ -65,9 +65,16 @@ class PartnerUpdate(_AcceptedFlowersMixin, Input):
     is_available: bool | None = None
 
 
+class VerificationUpdate(Input):
+    """Admin decision on a partner or collector registration."""
+
+    verified: bool = True
+    note: ShortText | None = None
+
+
 class PartnerOut(Output):
     partner_id: str
-    owner_id: str
+    owner_id: str | None = Field(None, description="Only shown to the owner and admins")
     name: str
     partner_type: PartnerType
     address: str | None = None
@@ -79,6 +86,8 @@ class PartnerOut(Output):
     available_capacity_kg: float
     processing_cost_per_kg: float
     is_available: bool
+    is_verified: bool = Field(False, description="Set by an admin; only verified partners receive allocations")
+    verified_at: datetime | None = None
     created_at: datetime
     updated_at: datetime
 
@@ -110,6 +119,8 @@ class CollectorOut(Output):
     service_radius_km: float
     vehicle_capacity_kg: float
     is_available: bool
+    is_verified: bool = Field(False, description="Set by an admin; only verified collectors are assigned or can claim")
+    verified_at: datetime | None = None
     active_collections: int
     created_at: datetime
     updated_at: datetime

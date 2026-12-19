@@ -17,6 +17,8 @@ def road_km(a: dict, b: dict) -> float:
 
 def compatibility_issues(batch: dict, partner: dict) -> list[str]:
     issues = []
+    if not partner.get("is_verified"):
+        issues.append("partner_not_verified")
     if not partner.get("is_available", True):
         issues.append("partner_unavailable")
     if batch["condition"] not in partner["accepted_conditions"]:

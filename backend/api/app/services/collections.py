@@ -25,7 +25,7 @@ from app.services import batches as batch_svc
 from app.services import notify
 from app.services.common import history, iso, load, parse_iso, save
 from app.services.partners import my_collector
-from app.storage import get_store
+from app.storage import content_matches, get_store
 
 MAX_EVIDENCE = 30
 
@@ -47,6 +47,8 @@ def participant_roles(c: dict, user: CurrentUser) -> set[str]:
 
 def _claimable_by(c: dict, collector: dict) -> bool:
     if c["status"] != "pending_assignment" or not collector.get("is_available", True):
+        return False
+    if not collector.get("is_verified"):  # unvetted collectors can't see, claim or be auto-assigned pickups
         return False
     if collector["vehicle_capacity_kg"] + EPS_KG < c["quantity_kg"]:
         return False
@@ -116,6 +118,11 @@ def _confirm_evidence(c: dict, evidence_ids: list[str], stage: str) -> None:
         if not e.get("confirmed"):
             if not store.exists(e["key"]):
                 raise Unprocessable(f"Evidence {eid} has not been uploaded yet")
+            if not content_matches(e["content_type"], store.read_head(e["key"])):
+                raise Unprocessable(
+                    f"Evidence {eid} content does not match its declared type {e['content_type']}",
+                    code="evidence_content_mismatch",
+                )
             e["confirmed"] = True
 
 
@@ -196,6 +203,8 @@ def assign(user: CurrentUser, collection_id: str, body: AssignRequest) -> dict:
     new = load("collectors", body.collector_id, "Collector")
     if c["status"] not in ("pending_assignment", "scheduled"):
         raise InvalidTransition(f"Collection is '{c['status']}'; cannot reassign")
+    if not new.get("is_verified"):
+        raise Unprocessable("Collector is not verified yet (POST /v1/collectors/{id}/verify)", code="collector_not_verified")
     if new["vehicle_capacity_kg"] + EPS_KG < c["quantity_kg"]:
         raise Unprocessable("Collector vehicle capacity is smaller than this collection")
     old_id = c.get("collector_id")

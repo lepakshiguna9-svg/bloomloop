@@ -12,6 +12,7 @@ from app.schemas.partners import (
     PartnerCreate,
     PartnerOut,
     PartnerUpdate,
+    VerificationUpdate,
 )
 from app.services import partners as svc
 
@@ -38,8 +39,17 @@ def get_partner(partner_id: str, user: CurrentUser = Depends(get_current_user)) 
 def update_partner(
     partner_id: str, body: PartnerUpdate, user: CurrentUser = Depends(require_role("recycler"))
 ) -> dict:
-    """Update capacity, availability, accepted flowers/conditions or cost."""
+    """Update capacity, availability, accepted flowers/conditions or cost.
+    Changing name, type, address or service area requires admin re-verification."""
     return svc.update_partner(user, partner_id, body)
+
+
+@router.post("/partners/{partner_id}/verify", response_model=PartnerOut, tags=["partners"])
+def verify_partner(
+    partner_id: str, body: VerificationUpdate, user: CurrentUser = Depends(require_role("admin"))
+) -> dict:
+    """Admin approves (or revokes) a partner. Only verified partners receive allocations."""
+    return svc.verify_partner(user, partner_id, body)
 
 
 @router.post("/collectors", response_model=CollectorOut, status_code=201, tags=["collectors"])
@@ -70,3 +80,11 @@ def update_collector(
     collector_id: str, body: CollectorUpdate, user: CurrentUser = Depends(require_role("collector"))
 ) -> dict:
     return svc.update_collector(user, collector_id, body)
+
+
+@router.post("/collectors/{collector_id}/verify", response_model=CollectorOut, tags=["collectors"])
+def verify_collector(
+    collector_id: str, body: VerificationUpdate, user: CurrentUser = Depends(require_role("admin"))
+) -> dict:
+    """Admin approves (or revokes) a collector. Only verified collectors are assigned or can claim."""
+    return svc.verify_collector(user, collector_id, body)
