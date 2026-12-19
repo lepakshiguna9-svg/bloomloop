@@ -14,7 +14,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 from app.config import LOCAL_STAGES, get_settings
 from app.core.errors import AppError
 from app.core.logging import configure_logging, request_id_var
-from app.routers import dev, users
+from app.routers import dev, events, partners, users
 
 log = logging.getLogger("bloomloop.api")
 
@@ -94,6 +94,8 @@ def create_app() -> FastAPI:
         return _error(500, "internal_error", "Something went wrong; quote the request_id when reporting")
 
     app.include_router(users.router)
+    app.include_router(events.router)
+    app.include_router(partners.router)
     if local:
         app.include_router(dev.router)
 
