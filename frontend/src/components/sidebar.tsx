@@ -81,15 +81,15 @@ export function Sidebar() {
         <ActiveNav role={role} />
       </Suspense>
 
-      <div className="hidden border-t border-stone-200 p-4 md:mt-auto md:block">
-        <label htmlFor="role-switch" className="mb-1 block text-xs font-medium text-stone-600">
+      <div className="flex items-center gap-3 border-t border-stone-200 px-4 py-3 md:mt-auto md:block md:p-4">
+        <label htmlFor="role-switch" className="shrink-0 text-xs font-medium text-stone-600 md:mb-1 md:block">
           Viewing as (demo)
         </label>
         <select
           id="role-switch"
           value={role}
           onChange={(e) => setRole(e.target.value as Role)}
-          className="w-full rounded-lg border border-stone-300 bg-white px-2 py-1.5 text-sm"
+          className="w-full min-w-0 rounded-lg border border-stone-300 bg-white px-2 py-2 text-base md:py-1.5 md:text-sm"
         >
           {ALL.map((r) => (
             <option key={r} value={r}>

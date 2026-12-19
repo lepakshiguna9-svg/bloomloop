@@ -61,7 +61,7 @@ export function Panel({ children, className }: { children: ReactNode; className?
 // ---------------------------------------------------------------------------
 
 const buttonBase =
-  "inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium disabled:cursor-not-allowed disabled:opacity-50";
+  "inline-flex min-h-10 items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition-[background-color,border-color,color,transform] duration-150 ease-out motion-safe:active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100";
 export const buttonStyles = {
   primary: cn(buttonBase, "bg-forest text-ivory hover:bg-forest/90"),
   secondary: cn(buttonBase, "border border-stone-300 bg-white text-charcoal hover:bg-stone-50"),
@@ -90,7 +90,7 @@ export function ButtonLink({
 // ---------------------------------------------------------------------------
 
 export const inputStyles =
-  "w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm text-charcoal placeholder:text-stone-500 aria-invalid:border-rose-500";
+  "w-full rounded-lg border border-stone-300 bg-white px-3 py-2.5 text-base text-charcoal placeholder:text-stone-500 aria-invalid:border-rose-500 sm:py-2 sm:text-sm";
 
 export function Field({
   label,

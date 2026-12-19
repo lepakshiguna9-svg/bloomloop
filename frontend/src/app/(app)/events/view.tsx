@@ -54,7 +54,7 @@ export function EventsView() {
               return (
                 <tr key={e.id} className="hover:bg-stone-50">
                   <td className={td}>
-                    <Link href={`/events/${e.id}`} className="font-medium text-forest underline-offset-4 hover:underline">
+                    <Link href={`/events/${e.id}`} className="inline-block py-1 font-medium text-forest underline-offset-4 hover:underline">
                       {e.name}
                     </Link>
                     <p className="text-xs text-stone-600">

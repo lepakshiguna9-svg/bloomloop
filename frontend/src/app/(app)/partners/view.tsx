@@ -120,7 +120,7 @@ export function PartnersView() {
                     {p.location} · serves {p.service_area.toLowerCase()}
                   </p>
                 </div>
-                <label className="flex items-center gap-2 text-sm">
+                <label className="flex min-h-10 items-center gap-2 text-sm">
                   <input
                     type="checkbox"
                     role="switch"

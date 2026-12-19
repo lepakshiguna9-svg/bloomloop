@@ -102,7 +102,7 @@ export function OverviewView() {
           )}
         </Section>
 
-        <Section title="Capacity right now" className="lg:col-span-2 lg:mt-0">
+        <Section title="Capacity right now" className="mt-0 lg:col-span-2">
           <Panel>
             <dl className="space-y-3 text-sm">
               <div className="flex justify-between gap-3">
@@ -132,7 +132,7 @@ export function OverviewView() {
             : undefined
         }
         actions={
-          <Link href="/events" className="text-sm font-medium text-forest underline-offset-4 hover:underline">
+          <Link href="/events" className="inline-block py-1 text-sm font-medium text-forest underline-offset-4 hover:underline">
             All events
           </Link>
         }

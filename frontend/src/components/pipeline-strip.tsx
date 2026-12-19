@@ -18,10 +18,10 @@ const STAGES: { key: keyof Trace; label: string; group: "projected" | "verified"
  */
 export function PipelineStrip({ trace, compact = false }: { trace: Trace; compact?: boolean }) {
   return (
-    <div className="overflow-x-auto">
-      <ol className="flex min-w-[640px] items-stretch">
+    <div>
+      <ol className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:flex lg:items-stretch lg:gap-0">
         {STAGES.map((s, i) => (
-          <li key={s.key} className="flex flex-1 items-center">
+          <li key={s.key} className="flex lg:flex-1 lg:items-center">
             <div
               className={cn(
                 "flex-1 rounded-lg px-3",
@@ -39,7 +39,7 @@ export function PipelineStrip({ trace, compact = false }: { trace: Trace; compac
                 </p>
               )}
             </div>
-            {i < STAGES.length - 1 && <ChevronRight className="mx-0.5 size-4 shrink-0 text-stone-400" aria-hidden />}
+            {i < STAGES.length - 1 && <ChevronRight className="mx-0.5 hidden size-4 shrink-0 self-center text-stone-400 lg:block" aria-hidden />}
           </li>
         ))}
       </ol>

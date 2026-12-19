@@ -218,7 +218,7 @@ function Row({ c }: { c: Collection }) {
         {weights.map(([label, value]) => (
           <div key={label} className="flex gap-1">
             <dt className="text-stone-600">{label}</dt>
-            <dd className="font-medium tabular-nums">{value === undefined ? "–" : formatKg(value)}</dd>
+            <dd className="font-medium tabular-nums">{value === undefined ? "Not yet" : formatKg(value)}</dd>
           </div>
         ))}
         {c.output && (

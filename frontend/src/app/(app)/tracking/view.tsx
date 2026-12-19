@@ -64,7 +64,7 @@ export function TrackingView() {
               <li key={e.id}>
                 <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
                   <h2 className="text-base font-semibold">
-                    <Link href={`/events/${e.id}`} className="underline-offset-4 hover:underline">
+                    <Link href={`/events/${e.id}`} className="inline-block py-1 underline-offset-4 hover:underline">
                       {e.name}
                     </Link>
                   </h2>
