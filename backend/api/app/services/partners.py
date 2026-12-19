@@ -46,8 +46,10 @@ def update_partner(user: CurrentUser, partner_id: str, body: PartnerUpdate) -> d
 # --- Collection partners -----------------------------------------------------
 
 def my_collector(user: CurrentUser) -> dict | None:
+    """Find via GSI, then re-read by primary key: GSI copies can be stale, and
+    callers write this item back with a version check."""
     rows = get_db().query("collectors", "by_owner", user.user_id)
-    return rows[0] if rows else None
+    return get_db().get("collectors", rows[0]["collector_id"]) if rows else None
 
 
 def create_collector(user: CurrentUser, body: CollectorCreate) -> dict:

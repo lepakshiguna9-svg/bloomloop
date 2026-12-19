@@ -44,7 +44,7 @@ def create(user: CurrentUser, collection_id: str, body: RecoveryCreate) -> dict:
     c["updated_at"] = iso()
     versions = _write([Write("collections", c), Write("recovery_records", record)])
     record["version"] = versions[1]
-    batch_svc.refresh_status(c["batch_id"])
+    batch_svc.refresh_status(c["batch_id"], changed=c)
     notify.publish(
         "recovery.recorded",
         "Floral waste processed",

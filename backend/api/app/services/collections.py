@@ -282,7 +282,7 @@ def collect(user: CurrentUser, collection_id: str, body: CollectRequest) -> dict
     c["collected_kg"] = round_kg(body.collected_kg)
     c["collected_at"] = iso()
     save("collections", c)
-    batch_svc.refresh_status(c["batch_id"])
+    batch_svc.refresh_status(c["batch_id"], changed=c)
     _notify(c, "collection.collected", "Floral waste collected")
     return view(c)
 
@@ -298,7 +298,7 @@ def deliver(user: CurrentUser, collection_id: str, body: DeliverRequest) -> dict
     c["delivered_at"] = iso()
     collector = load("collectors", c["collector_id"], "Collector") if c.get("collector_id") else None
     _save_with_collector(c, _adjust_collector(collector, -1) if collector else None)
-    batch_svc.refresh_status(c["batch_id"])
+    batch_svc.refresh_status(c["batch_id"], changed=c)
     _notify(c, "collection.delivered", "Recycler confirmed intake")
     return view(c)
 
@@ -316,6 +316,6 @@ def cancel(user: CurrentUser, collection_id: str, body: CancelRequest) -> dict:
         writes.append(Write("collectors", _adjust_collector(load("collectors", c["collector_id"], "Collector"), -1)))
     c["updated_at"] = iso()
     c["version"] = _write(writes)[0]
-    batch_svc.refresh_status(c["batch_id"], restore_kg=c["quantity_kg"])
+    batch_svc.refresh_status(c["batch_id"], restore_kg=c["quantity_kg"], changed=c)
     _notify(c, "collection.cancelled", "Collection cancelled")
     return view(c)
