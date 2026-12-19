@@ -1,0 +1,5 @@
+-r requirements.txt
+uvicorn[standard]==0.58.0
+httpx==0.29.0
+# AWS mocks for `python -m scripts.smoke --aws-mock`
+moto[dynamodb,s3,sns]==5.2.7

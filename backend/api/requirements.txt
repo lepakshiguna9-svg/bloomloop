@@ -1,0 +1,9 @@
+# BloomLoop API runtime dependencies (also packaged into the Lambda artifact).
+fastapi==0.168.2
+mangum==0.22.0
+pydantic-settings==2.16.4
+pyjwt==2.15.1
+python-multipart==0.0.36
+boto3==1.45.2
+# Required by Member 1's optimization engine (optimization/), imported in-process.
+networkx==3.7
