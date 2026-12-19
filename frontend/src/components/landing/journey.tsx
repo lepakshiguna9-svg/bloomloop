@@ -6,7 +6,7 @@ import { motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring, us
 import { useRef, useState } from "react";
 import { Contours, LOOP_STEPS } from "./drawings";
 import { RevealText } from "./text-motion";
-import { PanelArt, type ArtKind } from "./panel-art";
+import type { ArtKind } from "./panel-art";
 import { Picture, Texture, type AssetName, type Available } from "./picture";
 import { ToneSection } from "./scene";
 
@@ -117,7 +117,6 @@ function Panel({ p, i, progress, available }: { p: (typeof PANELS)[number]; i: n
   const imgX = useTransform(rel, [-1, 0, 1], ["-18%", "0%", "18%"]);
   const imgScale = useTransform(rel, [-1, 0, 1], [1.18, 1.02, 1.18]);
   const wipe = useTransform(rel, [-1, 0, 1], ["inset(0% 70% 0% 0% round 28px)", "inset(0% 0% 0% 0% round 28px)", "inset(0% 0% 0% 70% round 28px)"]);
-  const cardY = useTransform(rel, [-1, 0, 1], ["40%", "0%", "40%"]);
   const wordX = useTransform(rel, [-1, 0, 1], ["30%", "0%", "-30%"]);
 
   return (
@@ -146,9 +145,6 @@ function Panel({ p, i, progress, available }: { p: (typeof PANELS)[number]; i: n
           <motion.div className="size-full" style={reduce ? undefined : { scale: imgScale }}>
             <Picture name={p.photo} available={available} sizes="(min-width: 768px) 640px, 90vw" className="size-full" imgClassName="object-cover" />
           </motion.div>
-        </motion.div>
-        <motion.div className="absolute -bottom-8 -right-3 w-[52%] rounded-2xl p-3 shadow-[0_20px_40px_rgba(17,17,18,0.35)] md:-right-8" style={{ backgroundColor: p.ground, ...(reduce ? {} : { y: cardY }) }}>
-          <PanelArt kind={p.art} ink={p.ink} label={p.label} />
         </motion.div>
       </motion.div>
     </article>

@@ -94,17 +94,18 @@ export function Signature({ available }: { available: Available }) {
           <Marquee text="Coordinate · Verify · Repeat" reverse className="text-mist" />
         </div>
 
-        <motion.div className="relative mx-auto aspect-[4/5] w-[min(72vw,380px)] overflow-hidden" style={reduce ? undefined : { scale: frameScale, filter: tint }}>
-          <Picture name="after-event" available={available} sizes="380px" className="size-full" imgClassName="object-cover" />
+        <motion.div className="relative mx-auto aspect-[16/10] w-[min(84vw,600px)] overflow-hidden rounded-[24px] shadow-[0_30px_60px_rgba(0,0,0,0.35)]" style={reduce ? undefined : { scale: frameScale, filter: tint }}>
+          <Picture name="after-event" available={available} sizes="(min-width: 768px) 600px, 84vw" className="size-full" imgClassName="object-cover" />
         </motion.div>
 
         {/* The loop, drawn like a signature across the photo. */}
-        <svg viewBox="0 0 1000 900" className="pointer-events-none absolute inset-0 m-auto h-[min(110vw,820px)] w-[min(120vw,920px)]" aria-hidden>
+        <svg viewBox="0 0 1000 900" className="pointer-events-none absolute inset-0 m-auto h-[min(80vw,640px)] w-[min(104vw,860px)]" preserveAspectRatio="none" aria-hidden>
           <motion.path
             d={LOOP_PATH}
             fill="none"
             stroke="#ffb703"
-            strokeWidth={14}
+            strokeWidth={12}
+            vectorEffect="non-scaling-stroke"
             strokeLinecap="round"
             strokeLinejoin="round"
             style={{ pathLength: reduce ? 1 : draw }}

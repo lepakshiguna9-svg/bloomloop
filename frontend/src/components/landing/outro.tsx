@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { useRef } from "react";
+import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
+import { useRef, useState } from "react";
 import { LogoMark } from "@/components/logo";
 import { cn } from "@/lib/utils";
 import { Contours } from "./drawings";
@@ -18,7 +18,7 @@ import { RevealText } from "./text-motion";
 // Positions are literal class strings so Tailwind can see them. On phones the shots form a grid.
 const SHOTS: { name: AssetName; caption: string; place: string; aspect: string; speed: number; tinted?: boolean }[] = [
   { name: "sorting-table", caption: "Sorted by condition", place: "md:left-0 md:top-[10%] md:w-[46%]", aspect: "aspect-[16/9]", speed: 0.6, tinted: true },
-  { name: "gallery-temple-steps", caption: "After the festival", place: "md:right-[6%] md:top-0 md:w-[30%]", aspect: "aspect-[16/9]", speed: 1.3 },
+  { name: "gallery-temple-steps", caption: "After the festival", place: "md:right-[6%] md:top-0 md:w-[30%]", aspect: "aspect-[16/9]", speed: 1.3, tinted: true },
   { name: "collection-crates", caption: "Loaded for pickup", place: "md:left-[30%] md:top-[50%] md:w-[40%]", aspect: "aspect-[16/9]", speed: 0.95, tinted: true },
 ];
 
@@ -78,14 +78,45 @@ function FanCard({ o, i, progress, available }: { o: (typeof OUTPUTS)[number]; i
   const rotate = useTransform(progress, [0, 1], [0, offset * 9]);
   const x = useTransform(progress, [0, 1], ["0%", `${offset * 96}%`]);
   const y = useTransform(progress, [0, 1], ["0%", `${Math.abs(offset) * 9}%`]);
+
+  // Cursor tilt: pointer position over the card drives a springy 3D rotation and a lift.
+  const px = useMotionValue(0);
+  const py = useMotionValue(0);
+  const tiltY = useSpring(useTransform(px, [-0.5, 0.5], [-14, 14]), { stiffness: 220, damping: 18 });
+  const tiltX = useSpring(useTransform(py, [-0.5, 0.5], [12, -12]), { stiffness: 220, damping: 18 });
+  const imgX = useSpring(useTransform(px, [-0.5, 0.5], [-14, 14]), { stiffness: 160, damping: 16 });
+  const imgY = useSpring(useTransform(py, [-0.5, 0.5], [-10, 10]), { stiffness: 160, damping: 16 });
+  const [hover, setHover] = useState(false);
+
   return (
     <motion.li
-      className="absolute left-1/2 top-0 aspect-[3/4] w-[min(52vw,240px)] -translate-x-1/2 origin-bottom overflow-hidden rounded-[28px] p-4"
-      style={{ backgroundColor: o.ground, color: o.ink, rotate: reduce ? offset * 9 : rotate, x: reduce ? `${offset * 96}%` : x, y: reduce ? 0 : y, zIndex: 10 - Math.abs(Math.round(offset)) }}
+      className="absolute left-1/2 top-0 aspect-[3/4] w-[min(52vw,240px)] -translate-x-1/2 origin-bottom [perspective:900px]"
+      style={{ rotate: reduce ? offset * 9 : rotate, x: reduce ? `${offset * 96}%` : x, y: reduce ? 0 : y, zIndex: hover ? 20 : 10 - Math.abs(Math.round(offset)) }}
+      onPointerMove={(e) => {
+        if (reduce || e.pointerType !== "mouse") return;
+        const r = e.currentTarget.getBoundingClientRect();
+        px.set((e.clientX - r.left) / r.width - 0.5);
+        py.set((e.clientY - r.top) / r.height - 0.5);
+      }}
+      onPointerEnter={() => setHover(true)}
+      onPointerLeave={() => {
+        setHover(false);
+        px.set(0);
+        py.set(0);
+      }}
     >
-      <p className="text-[11px] font-bold uppercase opacity-70">{o.kind}</p>
-      <p className="display mt-1 text-2xl">{o.label}</p>
-      <Picture name={o.name} available={available} sizes="240px" className="absolute inset-x-3 bottom-3 top-[34%]" />
+      <motion.div
+        className="relative size-full overflow-hidden rounded-[28px] p-4 shadow-[0_18px_40px_rgba(17,17,18,0.18)] [transform-style:preserve-3d]"
+        style={{ backgroundColor: o.ground, color: o.ink, rotateX: reduce ? 0 : tiltX, rotateY: reduce ? 0 : tiltY }}
+        animate={reduce ? undefined : { y: hover ? -28 : 0, scale: hover ? 1.06 : 1 }}
+        transition={{ duration: 0.5, ease: [0.65, 0.05, 0, 1] }}
+      >
+        <p className="text-[11px] font-bold uppercase opacity-70">{o.kind}</p>
+        <p className="display mt-1 text-2xl">{o.label}</p>
+        <motion.div className="absolute inset-x-3 bottom-3 top-[34%]" style={reduce ? undefined : { x: imgX, y: imgY }}>
+          <Picture name={o.name} available={available} sizes="240px" className="size-full" />
+        </motion.div>
+      </motion.div>
     </motion.li>
   );
 }
