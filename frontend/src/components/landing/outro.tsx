@@ -17,12 +17,9 @@ import { RevealText } from "./text-motion";
 
 // Positions are literal class strings so Tailwind can see them. On phones the shots form a grid.
 const SHOTS: { name: AssetName; caption: string; place: string; aspect: string; speed: number; tinted?: boolean }[] = [
-  { name: "after-event", caption: "The morning after", place: "md:left-0 md:top-[14%] md:w-[38%]", aspect: "aspect-[4/5]", speed: 0.5 },
-  { name: "petals-loose", caption: "", place: "md:left-[42%] md:top-[1%] md:w-[18%]", aspect: "aspect-[3/2]", speed: 1.4 },
-  { name: "collection-crates", caption: "Sorted and loaded", place: "md:right-[6%] md:top-[8%] md:w-[30%]", aspect: "aspect-[3/2]", speed: 0.9, tinted: true },
-  { name: "output-dye", caption: "Back as dye", place: "md:left-[46%] md:top-[48%] md:w-[22%]", aspect: "aspect-square", speed: 1.15, tinted: true },
-  { name: "mandap-night", caption: "Planned before the vows", place: "md:right-0 md:top-[58%] md:w-[24%]", aspect: "aspect-[4/3]", speed: 0.7 },
-  { name: "sorting-table", caption: "Sorted by condition", place: "md:left-[6%] md:top-[76%] md:w-[34%]", aspect: "aspect-[16/9]", speed: 0.85, tinted: true },
+  { name: "sorting-table", caption: "Sorted by condition", place: "md:left-0 md:top-[10%] md:w-[46%]", aspect: "aspect-[16/9]", speed: 0.6, tinted: true },
+  { name: "gallery-temple-steps", caption: "After the festival", place: "md:right-[6%] md:top-0 md:w-[30%]", aspect: "aspect-[16/9]", speed: 1.3 },
+  { name: "collection-crates", caption: "Loaded for pickup", place: "md:left-[30%] md:top-[50%] md:w-[40%]", aspect: "aspect-[16/9]", speed: 0.95, tinted: true },
 ];
 
 function Shot({ shot, available, progress }: { shot: (typeof SHOTS)[number]; available: Available; progress: ReturnType<typeof useScroll>["scrollYProgress"] }) {
@@ -55,7 +52,7 @@ export function Gallery({ available }: { available: Available }) {
       <h2 className="relative max-w-[16ch] text-[clamp(1.4rem,2.4vw,2.2rem)] leading-tight font-light [font-stretch:110%]">
         It only becomes waste when <span className="font-extrabold">nobody plans</span> where it goes.
       </h2>
-      <div ref={ref} className="relative mt-10 grid grid-cols-2 gap-4 md:mt-0 md:block md:h-[175vh]">
+      <div ref={ref} className="relative mt-10 grid grid-cols-1 gap-8 md:mt-0 md:block md:h-[130vh]">
         {SHOTS.map((s) => (
           <Shot key={s.name + s.caption} shot={s} available={available} progress={scrollYProgress} />
         ))}

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 import type { CollectionStatus } from "@/lib/domain";
@@ -192,13 +193,16 @@ export function EmptyState({
   title,
   description,
   action,
+  image,
 }: {
   title: string;
   description?: string;
   action?: ReactNode;
+  image?: "empty-events" | "empty-collections";
 }) {
   return (
     <div className="rounded-xl border border-dashed border-stone-300 bg-white px-6 py-10 text-center">
+      {image && <Image src={`/assets/${image}.webp`} alt="" width={140} height={140} className="mx-auto mb-4 h-28 w-auto object-contain" />}
       <p className="font-medium text-balance">{title}</p>
       {description && <p className="mx-auto mt-1 max-w-prose text-sm text-pretty text-stone-600">{description}</p>}
       {action && <div className="mt-4 flex justify-center">{action}</div>}

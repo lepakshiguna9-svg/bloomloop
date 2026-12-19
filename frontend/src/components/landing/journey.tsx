@@ -6,6 +6,7 @@ import { motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring, us
 import { useRef, useState } from "react";
 import { Contours, LOOP_STEPS } from "./drawings";
 import { RevealText } from "./text-motion";
+import { PanelArt, type ArtKind } from "./panel-art";
 import { Picture, Texture, type AssetName, type Available } from "./picture";
 import { ToneSection } from "./scene";
 
@@ -84,7 +85,7 @@ export function BeforeAfter({ available }: { available: Available }) {
         <Half top="Before" bottom="the event" brush="plan" align="right" text="Forecast the waste from flower orders or guest count, and reserve partner capacity early." />
         <Half top="After" bottom="the event" align="left" text="Declare what was left, optimize who takes it, and verify every weight until processing." />
         <motion.div className="mx-auto aspect-square w-[min(70vw,420px)] lg:-mr-[4vw]" style={reduce ? undefined : { x: rightX }}>
-          <Picture name="output-compost" available={available} sizes="420px" className="size-full" />
+          <Picture name="petals-loose" available={available} sizes="420px" className="size-full" />
         </motion.div>
       </div>
 
@@ -100,12 +101,12 @@ export function BeforeAfter({ available }: { available: Available }) {
 // The loop, sideways: the section pins and vertical scroll pans five panels to the left.
 // ---------------------------------------------------------------------------
 
-const PANELS: { step: (typeof LOOP_STEPS)[number]; module: string; text: string; asset: AssetName; cutout?: boolean; ground: string; ink: string; muted: string }[] = [
-  { step: "Predict", module: "BloomForecast", text: "Estimate the floral waste when the event is registered, with every assumption on screen.", asset: "mandap-night", ground: "#111112", ink: "#f4f4ed", muted: "#a5a898" },
-  { step: "Match", module: "CapacityMatch", text: "Find partners who accept each flower type and condition, and still have room this cycle.", asset: "sorting-table", ground: "#282c20", ink: "#f4f4ed", muted: "#b4b8a5" },
-  { step: "Optimize", module: "BloomOptimize + BloomSimulator", text: "Place as much material as possible across every event at once. Test what breaks if a partner drops out.", asset: "petals-loose", cutout: true, ground: "#ffb703", ink: "#111112", muted: "#3b3c38" },
-  { step: "Coordinate", module: "BloomCollect", text: "Send requests, let partners accept or reject, schedule pickups and weigh every load.", asset: "collection-crates", ground: "#f4f4ed", ink: "#111112", muted: "#3b3c38" },
-  { step: "Verify", module: "BloomTrace + BloomImpact", text: "Keep planned and recorded weights apart, so a plan is never reported as recycling.", asset: "output-compost", cutout: true, ground: "#3b3c38", ink: "#f4f4ed", muted: "#b4b8a5" },
+const PANELS: { step: (typeof LOOP_STEPS)[number]; module: string; text: string; art: ArtKind; photo: AssetName; label: string; ground: string; ink: string; muted: string }[] = [
+  { step: "Predict", module: "BloomForecast", text: "Estimate the floral waste when the event is registered, with every assumption on screen.", art: "predict", photo: "panel-predict", label: "Forecast and declared waste for three weddings: 200 and 210 kg, 150 and 140 kg, 250 and 250 kg", ground: "#111112", ink: "#f4f4ed", muted: "#a5a898" },
+  { step: "Match", module: "CapacityMatch", text: "Find partners who accept each flower type and condition, and still have room this cycle.", art: "match", photo: "panel-match", label: "Reuse accepts fresh; upcycling accepts fresh, wilting and dried; compost accepts wilting, dried and damaged", ground: "#282c20", ink: "#f4f4ed", muted: "#b4b8a5" },
+  { step: "Optimize", module: "BloomOptimize + BloomSimulator", text: "Place as much material as possible across every event at once. Test what breaks if a partner drops out.", art: "optimize", photo: "panel-optimize", label: "Three weddings flowing into three partners, with 50 kg left unplaced", ground: "#ffb703", ink: "#111112", muted: "#3b3c38" },
+  { step: "Coordinate", module: "BloomCollect", text: "Send requests, let partners accept or reject, schedule pickups and weigh every load.", art: "coordinate", photo: "panel-coordinate", label: "A route from venue to pickup to partner intake", ground: "#f4f4ed", ink: "#111112", muted: "#3b3c38" },
+  { step: "Verify", module: "BloomTrace + BloomImpact", text: "Keep planned and recorded weights apart, so a plan is never reported as recycling.", art: "verify", photo: "panel-verify", label: "Allocated 85 kg, collected 84.5 kg, received 83.5 kg, processed 82 kg", ground: "#3b3c38", ink: "#f4f4ed", muted: "#b4b8a5" },
 ];
 
 function Panel({ p, i, progress, available }: { p: (typeof PANELS)[number]; i: number; progress: MotionValue<number>; available: Available }) {
@@ -114,7 +115,9 @@ function Panel({ p, i, progress, available }: { p: (typeof PANELS)[number]; i: n
   // Where this panel sits in the pan: 0 when centred, -1 one screen left, +1 one screen right.
   const rel = useTransform(progress, (v) => i - v * (n - 1));
   const imgX = useTransform(rel, [-1, 0, 1], ["-18%", "0%", "18%"]);
-  const imgScale = useTransform(rel, [-1, 0, 1], [0.9, 1, 0.9]);
+  const imgScale = useTransform(rel, [-1, 0, 1], [1.18, 1.02, 1.18]);
+  const wipe = useTransform(rel, [-1, 0, 1], ["inset(0% 70% 0% 0% round 28px)", "inset(0% 0% 0% 0% round 28px)", "inset(0% 0% 0% 70% round 28px)"]);
+  const cardY = useTransform(rel, [-1, 0, 1], ["40%", "0%", "40%"]);
   const wordX = useTransform(rel, [-1, 0, 1], ["30%", "0%", "-30%"]);
 
   return (
@@ -138,14 +141,15 @@ function Panel({ p, i, progress, available }: { p: (typeof PANELS)[number]; i: n
         <p className="mt-4 max-w-md text-lg text-pretty">{p.text}</p>
       </div>
 
-      <motion.div className="relative order-1 mx-auto aspect-[4/3] w-full max-w-[640px] md:order-2" style={reduce ? undefined : { x: imgX, scale: imgScale }}>
-        <Picture
-          name={p.asset}
-          available={available}
-          sizes="(min-width: 768px) 50vw, 90vw"
-          className={p.cutout ? "size-full drop-shadow-[0_24px_30px_rgba(17,17,18,0.3)]" : "size-full overflow-hidden rounded-[28px]"}
-          imgClassName={p.cutout ? "object-contain" : "object-cover"}
-        />
+      <motion.div className="relative order-1 mx-auto aspect-[3/2] w-full max-w-[640px] md:order-2" style={reduce ? undefined : { x: imgX }}>
+        <motion.div className="absolute inset-0 overflow-hidden rounded-[28px]" style={reduce ? undefined : { clipPath: wipe }}>
+          <motion.div className="size-full" style={reduce ? undefined : { scale: imgScale }}>
+            <Picture name={p.photo} available={available} sizes="(min-width: 768px) 640px, 90vw" className="size-full" imgClassName="object-cover" />
+          </motion.div>
+        </motion.div>
+        <motion.div className="absolute -bottom-8 -right-3 w-[52%] rounded-2xl p-3 shadow-[0_20px_40px_rgba(17,17,18,0.35)] md:-right-8" style={{ backgroundColor: p.ground, ...(reduce ? {} : { y: cardY }) }}>
+          <PanelArt kind={p.art} ink={p.ink} label={p.label} />
+        </motion.div>
       </motion.div>
     </article>
   );

@@ -31,12 +31,17 @@ export function Manifesto({ available }: { available: Available }) {
   const ref = useRef<HTMLParagraphElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.85", "end 0.45"] });
   const words = MANIFESTO.split(" ");
+  const reduce = useReducedMotion();
+  const { scrollYProgress: sectionProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const spin = useTransform(sectionProgress, [0, 1], [-40, 40]);
   const [done, setDone] = useState(false);
   useMotionValueEvent(scrollYProgress, "change", (v) => setDone(v > 0.97));
 
   return (
     <ToneSection tone="olive" className="relative overflow-hidden px-4 py-[18vh] text-mist sm:px-6">
-      <Texture name="texture-petal-macro" available={available} className="opacity-[0.13] mix-blend-screen [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" />
+      <motion.div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 aspect-square w-[150vmax] -translate-x-1/2 -translate-y-1/2" style={reduce ? undefined : { rotate: spin }}>
+        <Texture name="texture-petal-swirl" available={available} className="rounded-full opacity-25 [mask-image:radial-gradient(circle,black_25%,transparent_68%)]" />
+      </motion.div>
       <Contours seed={23} className="absolute inset-0 size-full text-sage/10" />
       <p className="relative mx-auto mb-10 w-fit text-xs font-bold uppercase text-sage">Why BloomLoop</p>
       <p

@@ -30,6 +30,7 @@ export function EventsView() {
 
       {events.length === 0 ? (
         <EmptyState
+          image="empty-events"
           title="No events yet"
           description="Start by registering an upcoming wedding or function."
           action={canCreate ? <ButtonLink href="/events/new">Register event</ButtonLink> : undefined}

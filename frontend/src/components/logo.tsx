@@ -1,15 +1,23 @@
 import { cn } from "@/lib/utils";
 
-/** Loop mark: a petal that closes back on itself. */
+/** One petal of the mark, pointing up from the centre, tip hooked clockwise. */
+export const PETAL =
+  "M2,-6 C11,-9 16,-18 15,-27 C14.5,-33 12,-36 15,-41 C9,-41.5 5,-39.5 2,-38 C-8,-35 -14,-26 -11.5,-16.5 C-9.5,-10 -4.5,-7 2,-6 Z";
+
+/**
+ * BloomLoop mark: five marigold petals chasing each other round a circle, a flower and a
+ * cycle at once. `inverted` drops the olive disc for use on dark grounds.
+ */
 export function LogoMark({ className, inverted = false }: { className?: string; inverted?: boolean }) {
+  const ground = "#282c20";
   return (
-    <svg viewBox="0 0 32 32" aria-hidden className={cn("size-9", className)}>
-      <rect width="32" height="32" rx="9" fill={inverted ? "#f7f8f2" : "#163d2b"} />
-      <path
-        d="M16 7c4.5 3 6.2 7.4 4.6 11.2-1.1 2.6-3.2 4.3-4.6 4.8-1.4-.5-3.5-2.2-4.6-4.8C9.8 14.4 11.5 10 16 7Z"
-        fill={inverted ? "#163d2b" : "#a8c3a0"}
-      />
-      <path d="M16 23v3.5M12.5 25.5c1.2.8 2.3 1 3.5 1s2.3-.2 3.5-1" stroke={inverted ? "#163d2b" : "#f7f8f2"} strokeWidth="1.6" fill="none" strokeLinecap="round" />
+    <svg viewBox="0 0 100 100" aria-hidden className={cn("size-9", className)}>
+      {!inverted && <circle cx="50" cy="50" r="48" fill={ground} />}
+      <g transform="translate(50 50) rotate(-8)" fill="#ffb703" stroke={inverted ? "none" : ground} strokeWidth={2.6} strokeLinejoin="round">
+        {[0, 72, 144, 216, 288].map((a) => (
+          <path key={a} d={PETAL} transform={`rotate(${a})`} />
+        ))}
+      </g>
     </svg>
   );
 }
@@ -18,10 +26,13 @@ export function Logo({ tagline = true, inverted = false }: { tagline?: boolean; 
   return (
     <span className="flex items-center gap-2.5">
       <LogoMark inverted={inverted} />
-      <span className="leading-tight">
-        <span className={cn("block text-base font-semibold", inverted ? "text-ivory" : "text-charcoal")}>BloomLoop</span>
+      <span className="leading-[0.9]">
+        <span className={cn("block text-base uppercase", inverted ? "text-ivory" : "text-charcoal")}>
+          <span className="font-light [font-stretch:115%]">Bloom</span>
+          <span className="font-extrabold [font-stretch:125%]">Loop</span>
+        </span>
         {tagline && (
-          <span className={cn("block text-xs", inverted ? "text-sage" : "text-stone-600")}>
+          <span className={cn("mt-1 block text-xs", inverted ? "text-sage" : "text-stone-600")}>
             From celebration to circulation
           </span>
         )}

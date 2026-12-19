@@ -21,7 +21,17 @@ export type AssetName =
   | "sorting-table"
   | "texture-paper"
   | "texture-petal-macro"
-  | "texture-olive-petals";
+  | "texture-olive-petals"
+  | "panel-predict"
+  | "panel-match"
+  | "panel-optimize"
+  | "panel-coordinate"
+  | "panel-verify"
+  | "gallery-temple-steps"
+  | "petal-marigold-yellow"
+  | "petal-rose-pink"
+  | "leaf-mango"
+  | "texture-petal-swirl";
 
 export type Available = Partial<Record<AssetName, boolean>>;
 
@@ -44,6 +54,16 @@ const ALT: Record<AssetName, string> = {
   "texture-paper": "",
   "texture-petal-macro": "",
   "texture-olive-petals": "",
+  "panel-predict": "Wedding flowers weighed on a brass scale before the event",
+  "panel-match": "Three baskets of flowers sorted as fresh, wilting and dried",
+  "panel-optimize": "Streams of petals flowing into three brass bowls",
+  "panel-coordinate": "A tempo loaded with crates of flowers at dawn",
+  "panel-verify": "A balance weighing compost against fresh marigolds",
+  "gallery-temple-steps": "Temple steps covered in fallen marigold and rose petals",
+  "petal-marigold-yellow": "",
+  "petal-rose-pink": "",
+  "leaf-mango": "",
+  "texture-petal-swirl": "",
 };
 
 /** Drawn stand-in shown until the photo exists, in the same palette. Never a grey box. */

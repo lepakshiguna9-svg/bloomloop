@@ -280,6 +280,7 @@ export function CollectionsView() {
 
       {rows.length === 0 ? (
         <EmptyState
+          image="empty-collections"
           title={filter === "mine" ? "Nothing needs your action" : "No collections yet"}
           description={
             s.collections.some((c) => ACTOR[c.status])

@@ -26,6 +26,16 @@ const ASSETS: AssetName[] = [
   "texture-paper",
   "texture-petal-macro",
   "texture-olive-petals",
+  "panel-predict",
+  "panel-match",
+  "panel-optimize",
+  "panel-coordinate",
+  "panel-verify",
+  "gallery-temple-steps",
+  "petal-marigold-yellow",
+  "petal-rose-pink",
+  "leaf-mango",
+  "texture-petal-swirl",
 ];
 
 /** Which photos exist in public/assets. Missing ones render as drawn stand-ins. */

@@ -16,9 +16,9 @@ const PETALS: { name: AssetName; x: string; y: string; size: string; depth: numb
   { name: "petal-marigold", x: "14%", y: "18%", size: "clamp(70px, 9vw, 150px)", depth: 1.4, rotate: -18, drift: 7 },
   { name: "petal-rose", x: "80%", y: "14%", size: "clamp(56px, 7vw, 118px)", depth: 1.1, rotate: 24, drift: 9 },
   { name: "petal-jasmine", x: "8%", y: "56%", size: "clamp(60px, 7.5vw, 124px)", depth: 0.8, rotate: 10, drift: 8 },
-  { name: "petal-marigold", x: "86%", y: "52%", size: "clamp(48px, 5.5vw, 96px)", depth: 1.7, rotate: 40, drift: 6 },
-  { name: "petal-rose", x: "26%", y: "4%", size: "clamp(34px, 3.6vw, 62px)", depth: 2.2, rotate: -40, drift: 10 },
-  { name: "petal-jasmine", x: "70%", y: "70%", size: "clamp(40px, 4.4vw, 74px)", depth: 2, rotate: -12, drift: 7 },
+  { name: "petal-marigold-yellow", x: "86%", y: "52%", size: "clamp(52px, 6vw, 104px)", depth: 1.7, rotate: 40, drift: 6 },
+  { name: "petal-rose-pink", x: "26%", y: "4%", size: "clamp(44px, 4.6vw, 80px)", depth: 2.2, rotate: -24, drift: 10 },
+  { name: "leaf-mango", x: "70%", y: "68%", size: "clamp(46px, 5vw, 86px)", depth: 2, rotate: -30, drift: 7 },
 ];
 
 function Petal({ p, mx, my, available, index }: { p: (typeof PETALS)[number]; mx: MotionValue<number>; my: MotionValue<number>; available: Available; index: number }) {
@@ -89,7 +89,14 @@ export function Hero({ available }: { available: Available }) {
           <span className="block text-[clamp(1.4rem,2.4vw,2.2rem)] font-light [font-stretch:115%] uppercase">Bloom</span>
           <span className="block text-[clamp(1.4rem,2.4vw,2.2rem)] font-extrabold [font-stretch:125%] uppercase">Loop</span>
         </Link>
-        <LogoMark className="absolute left-1/2 top-5 hidden size-10 -translate-x-1/2 sm:block" />
+        <motion.span
+          className="absolute left-1/2 top-4 hidden -translate-x-1/2 sm:block"
+          initial={{ rotate: -144, scale: 0.6, opacity: 0 }}
+          animate={{ rotate: 0, scale: 1, opacity: 1 }}
+          transition={{ duration: 1.2, ease: EASE, delay: 0.2 }}
+        >
+          <LogoMark className="size-12" />
+        </motion.span>
         <nav aria-label="Primary" className="flex items-center gap-2">
           <a href="#how" className="wipe hidden rounded-xl border-2 border-charcoal px-4 py-3 text-sm font-bold uppercase [--wipe:var(--color-charcoal)] hover:text-ivory sm:inline-flex">
             How it works
