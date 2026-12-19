@@ -18,7 +18,6 @@ export const INTRO = 1.9;
 export function Intro() {
   const reduce = useReducedMotion();
   const lenis = useLenis();
-  const [count, setCount] = useState(0);
   const [gone, setGone] = useState(false);
   const hole = useMotionValue(0); // radius of the opening, in vmax
   const mask = useMotionTemplate`radial-gradient(circle at 50% 50%, transparent ${hole}vmax, black calc(${hole}vmax + 1px))`;
@@ -30,7 +29,6 @@ export function Intro() {
     if (reduce) return;
     lenis?.stop();
     document.documentElement.style.overflow = "hidden";
-    const counter = animate(0, 100, { duration: INTRO - 0.2, ease: [0.4, 0, 0.2, 1], onUpdate: (v) => setCount(Math.round(v)) });
     const opening = animate(hole, 90, {
       duration: 1.1,
       ease: EASE,
@@ -42,7 +40,6 @@ export function Intro() {
       },
     });
     return () => {
-      counter.stop();
       opening.stop();
       document.documentElement.style.overflow = "";
       lenis?.start();
@@ -103,7 +100,6 @@ export function Intro() {
           <span className="block text-[clamp(1.2rem,2vw,1.8rem)] font-light uppercase [font-stretch:115%]">Bloom</span>
           <span className="block text-[clamp(1.2rem,2vw,1.8rem)] font-extrabold uppercase [font-stretch:125%]">Loop</span>
         </p>
-        <p className="display text-[clamp(3rem,9vw,8rem)] leading-none text-marigold tabular-nums">{String(count).padStart(3, "0")}</p>
       </motion.div>
     </motion.div>
   );
