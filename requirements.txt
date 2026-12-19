@@ -1,0 +1,10 @@
+# BloomLoop — Optimization module dependencies
+# Install: pip install -r requirements.txt
+#
+# networkx: min-cost flow solver (min_cost_flow)
+# pydantic:  data model validation
+# pytest:    test runner (dev dependency)
+
+networkx>=3.3
+pydantic>=2.7
+pytest>=8.2
