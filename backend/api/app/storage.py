@@ -5,6 +5,7 @@ single-key, size- and content-type-restricted upload grants.
 """
 from __future__ import annotations
 
+import logging
 import re
 import time
 from functools import lru_cache
@@ -15,6 +16,7 @@ from urllib.parse import urlencode
 from app.auth.tokens import hmac_sign, hmac_verify
 from app.config import get_settings
 
+log = logging.getLogger(__name__)
 KEY_RE = re.compile(r"^evidence/col_[a-z0-9]+/(pickup|intake|processing)/evd_[a-z0-9]+\.(jpg|png|webp|pdf)$")
 
 
@@ -70,7 +72,14 @@ class S3Store:
             self.client.head_object(Bucket=self.bucket, Key=key)
             return True
         except ClientError as exc:
-            if exc.response["Error"]["Code"] in ("404", "NoSuchKey", "NotFound"):
+            code = exc.response["Error"]["Code"]
+            if code in ("404", "NoSuchKey", "NotFound"):
+                return False
+            if code in ("403", "AccessDenied", "Forbidden"):
+                # Without s3:ListBucket, S3 reports a missing object as 403. Treat it as
+                # "not uploaded" (clean 422 for the client) but log it: it can also mean
+                # the IAM policy is wrong.
+                log.warning("head_object returned 403; treating as missing", extra={"fields": {"key": key}})
                 return False
             raise
 

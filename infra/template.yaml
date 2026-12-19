@@ -175,18 +175,18 @@ Resources:
                 - !Sub ${RecoveryRecordsTable.Arn}/index/*
                 - !GetAtt AllocationRunsTable.Arn
                 - !Sub ${AllocationRunsTable.Arn}/index/*
-            # Signing presigned POST/GET needs Put/Get; HeadObject needs Get (+List for a clean 404).
+            # Signing presigned POST/GET needs Put/Get; HeadObject needs Get.
             - Sid: EvidenceObjects
               Effect: Allow
               Action: [s3:PutObject, s3:GetObject]
               Resource: !Sub ${EvidenceBucket.Arn}/evidence/*
+            # ListBucket lets S3 answer 404 (not 403) for a missing object. No s3:prefix
+            # condition: HeadObject carries no prefix, so a condition would turn every
+            # "not uploaded yet" into 403. Keys are random ids, so listing exposes nothing.
             - Sid: EvidenceBucketList
               Effect: Allow
               Action: s3:ListBucket
               Resource: !GetAtt EvidenceBucket.Arn
-              Condition:
-                StringLike:
-                  s3:prefix: evidence/*
         - SNSPublishMessagePolicy: { TopicName: !GetAtt NotificationsTopic.TopicName }
       Events:
         Proxy:
