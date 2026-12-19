@@ -1,0 +1,30 @@
+[
+  {
+    "processor_id": "P001",
+    "name": "Demo Flower Reuse Centre",
+    "recovery_type": "Reuse",
+    "capacity_kg": 100,
+    "accepted_conditions": ["Fresh"],
+    "available": true
+  },
+  {
+    "processor_id": "P002",
+    "name": "Demo Incense Manufacturer",
+    "recovery_type": "Upcycling",
+    "capacity_kg": 250,
+    "accepted_conditions": ["Fresh", "Wilted"],
+    "available": true
+  },
+  {
+    "processor_id": "P003",
+    "name": "Demo Composting Facility",
+    "recovery_type": "Composting",
+    "capacity_kg": 200,
+    "accepted_conditions": [
+      "Fresh",
+      "Wilted",
+      "Degraded"
+    ],
+    "available": true
+  }
+]

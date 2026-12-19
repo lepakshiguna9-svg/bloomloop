@@ -1,0 +1,30 @@
+[
+    {
+        "scenario_id": "S001",
+        "name": "Normal scenario",
+        "unavailable_processors": [],
+        "expected_allocated_kg": 550,
+        "expected_unallocated_kg": 50
+    },
+    {
+        "scenario_id": "S002",
+        "name": "Incense manufacturer unavailable",
+        "unavailable_processors": ["P002"],
+        "expected_allocated_kg": 300,
+        "expected_unallocated_kg": 300
+    },
+    {
+        "scenario_id": "S003",
+        "name": "Composting facility unavailable",
+        "unavailable_processors": ["P003"],
+        "expected_allocated_kg": 350,
+        "expected_unallocated_kg": 250
+    },
+    {
+        "scenario_id": "S004",
+        "name": "All processors unavailable",
+        "unavailable_processors": ["P001", "P002", "P003"],
+        "expected_allocated_kg": 0,
+        "expected_unallocated_kg": 600
+    }
+]

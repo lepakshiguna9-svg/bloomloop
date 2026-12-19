@@ -1,0 +1,35 @@
+[
+  {
+    "event_id": "E001",
+    "event_type": "Wedding",
+    "venue": "Demo Convention Hall A",
+    "location": "Vijayawada",
+    "guest_count": 500,
+    "event_date": "2026-12-25",
+    "decoration_level": "High",
+    "estimated_waste_kg": 200,
+    "actual_waste_kg": 210
+  },
+  {
+    "event_id": "E002",
+    "event_type": "Wedding",
+    "venue": "Demo Function Hall B",
+    "location": "Mangalagiri",
+    "guest_count": 350,
+    "event_date": "2026-12-25",
+    "decoration_level": "Medium",
+    "estimated_waste_kg": 150,
+    "actual_waste_kg": 145
+  },
+  {
+    "event_id": "E003",
+    "event_type": "Wedding",
+    "venue": "Demo Convention Hall C",
+    "location": "Guntur",
+    "guest_count": 700,
+    "event_date": "2026-12-25",
+    "decoration_level": "High",
+    "estimated_waste_kg": 250,
+    "actual_waste_kg": 245
+  }
+]

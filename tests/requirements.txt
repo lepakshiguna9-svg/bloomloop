@@ -1,0 +1,6 @@
+pytest
+pandas
+requests
+jsonschema
+networkx
+pytest-html
