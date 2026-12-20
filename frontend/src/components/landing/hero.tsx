@@ -104,9 +104,15 @@ export function Hero({ available }: { available: Available }) {
           </a>
           <Link
             href="/login"
+            className="wipe inline-flex items-center gap-2 rounded-xl border-2 border-charcoal px-4 py-3 text-sm font-bold uppercase [--wipe:var(--color-charcoal)] hover:text-ivory"
+          >
+            Quick demo
+          </Link>
+          <Link
+            href="/live/signin"
             className="wipe inline-flex items-center gap-2 rounded-xl bg-marigold px-4 py-3 text-sm font-extrabold uppercase text-charcoal [--wipe:var(--color-charcoal)] hover:text-marigold"
           >
-            Open the demo
+            Try live
           </Link>
         </nav>
       </header>
@@ -169,10 +175,15 @@ export function Hero({ available }: { available: Available }) {
           <p className="text-base text-pretty text-olive-2">
             Plan where every kilogram of wedding flowers goes, before the event and until it is processed.
           </p>
-          <Link href="/login" className="mt-3 inline-flex items-center gap-2 text-sm font-extrabold uppercase underline decoration-2 underline-offset-4">
-            Open the demo
-            <ArrowRight className="size-4" aria-hidden />
-          </Link>
+          <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
+            <Link href="/live/signin" className="inline-flex items-center gap-2 text-sm font-extrabold uppercase underline decoration-2 underline-offset-4">
+              Try live
+              <ArrowRight className="size-4" aria-hidden />
+            </Link>
+            <Link href="/login" className="inline-flex items-center gap-2 text-sm font-bold uppercase text-olive-2 underline decoration-2 underline-offset-4">
+              Quick demo, no sign-in
+            </Link>
+          </div>
         </motion.div>
       </div>
     </ToneSection>
