@@ -91,12 +91,7 @@ Resources:
     Type: AWS::Serverless::HttpApi
     Properties:
       StageName: $default
-      CorsConfiguration:
-        AllowOrigins: !Split [",", !Ref FrontendOrigin]
-        AllowMethods: [GET, POST, PATCH, PUT, DELETE, OPTIONS]
-        AllowHeaders: [authorization, content-type]
-        ExposeHeaders: [x-request-id]
-        MaxAge: 600
+      # CORS is answered by the app (CORS_ORIGINS) so browser preflights skip the JWT authorizer.
       DefaultRouteSettings:
         ThrottlingBurstLimit: 100
         ThrottlingRateLimit: 50
@@ -127,7 +122,7 @@ Resources:
           EVIDENCE_BUCKET: !Ref EvidenceBucket
           NOTIFY_BACKEND: sns
           NOTIFY_TOPIC_ARN: !Ref NotificationsTopic
-          CORS_ORIGINS: ""            # API Gateway handles CORS
+          CORS_ORIGINS: !Ref FrontendOrigin
           AUTO_ALLOCATE: !Ref AutoAllocate
           CO2E_FACTORS_JSON: !Ref Co2eFactorsJson
           LOG_LEVEL: INFO
@@ -146,6 +141,9 @@ Resources:
         Proxy:
           Type: HttpApi
           Properties: { ApiId: !Ref HttpApi, Path: "/{proxy+}", Method: ANY }
+        Preflight:
+          Type: HttpApi
+          Properties: { ApiId: !Ref HttpApi, Path: "/{proxy+}", Method: OPTIONS, Auth: { Authorizer: NONE } }
         Health:
           Type: HttpApi
           Properties: { ApiId: !Ref HttpApi, Path: /health, Method: GET, Auth: { Authorizer: NONE } }
