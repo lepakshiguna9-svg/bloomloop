@@ -102,6 +102,11 @@ def create_app() -> FastAPI:
     if local:
         app.include_router(dev.router)
 
+    if settings.seed_on_startup and local and settings.storage_backend == "memory":
+        from scripts.seed import seed
+
+        seed()
+
     return app
 
 
