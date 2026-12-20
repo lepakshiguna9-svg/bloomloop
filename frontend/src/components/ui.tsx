@@ -5,6 +5,8 @@ import type { CollectionStatus } from "@/lib/domain";
 import type { Condition, SolverStatus } from "@/lib/types";
 import { conditionLabel, formatKg, statusLabel } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import { CountText, GrowBar, Reveal } from "@/components/motion-ui";
+import { RevealText } from "@/components/landing/text-motion";
 
 export function PageHeader({
   title,
@@ -16,10 +18,10 @@ export function PageHeader({
   children?: ReactNode;
 }) {
   return (
-    <header className="mb-8 flex flex-wrap items-end justify-between gap-4">
+    <header className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-forest/15 pb-6">
       <div>
-        <h1 className="text-2xl font-semibold text-balance sm:text-3xl">{title}</h1>
-        {description && <p className="mt-2 max-w-prose text-sm text-pretty text-stone-600">{description}</p>}
+        <RevealText as="h1" text={title} stagger={0.014} className="display block text-[clamp(1.9rem,4.2vw,3.4rem)] text-forest" />
+        {description && <p className="mt-3 max-w-prose text-base text-pretty text-olive-2">{description}</p>}
       </div>
       {children && <div className="flex flex-wrap gap-2">{children}</div>}
     </header>
@@ -40,21 +42,23 @@ export function Section({
   className?: string;
 }) {
   return (
-    <section className={cn("mt-10 first:mt-0", className)}>
-      <div className="mb-3 flex flex-wrap items-end justify-between gap-2">
-        <div>
-          <h2 className="text-base font-semibold text-balance">{title}</h2>
-          {description && <p className="mt-0.5 max-w-prose text-sm text-pretty text-stone-600">{description}</p>}
+    <Reveal className={cn("mt-12 first:mt-0", className)}>
+      <section>
+        <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <h2 className="text-lg font-extrabold uppercase text-forest [font-stretch:115%] text-balance">{title}</h2>
+            {description && <p className="mt-1 max-w-prose text-sm text-pretty text-olive-2">{description}</p>}
+          </div>
+          {actions}
         </div>
-        {actions}
-      </div>
-      {children}
-    </section>
+        {children}
+      </section>
+    </Reveal>
   );
 }
 
 export function Panel({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cn("rounded-xl border border-stone-200 bg-white p-5", className)}>{children}</div>;
+  return <div className={cn("rounded-2xl border border-forest/10 bg-white/80 p-5 shadow-[0_1px_0_rgba(40,44,32,0.04)]", className)}>{children}</div>;
 }
 
 // ---------------------------------------------------------------------------
@@ -65,7 +69,7 @@ const buttonBase =
   "inline-flex min-h-10 items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition-[background-color,border-color,color,transform] duration-150 ease-out motion-safe:active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100";
 export const buttonStyles = {
   primary: cn(buttonBase, "bg-marigold font-semibold text-charcoal hover:bg-marigold-2"),
-  secondary: cn(buttonBase, "border border-stone-300 bg-white text-charcoal hover:bg-stone-50"),
+  secondary: cn(buttonBase, "border-2 border-forest bg-transparent font-semibold text-forest hover:bg-forest hover:text-ivory"),
   danger: cn(buttonBase, "border border-rose-300 bg-white text-rose-800 hover:bg-rose-50"),
   quiet: cn(buttonBase, "px-2 text-stone-700 hover:bg-stone-100"),
 };
@@ -182,7 +186,7 @@ export function Pill({ children }: { children: ReactNode }) {
 
 export function SyntheticNotice({ children }: { children?: ReactNode }) {
   return (
-    <p className="mb-8 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-pretty text-amber-900">
+    <p className="mb-8 inline-block rounded-full bg-marigold/25 px-3.5 py-1.5 text-xs font-medium text-pretty text-forest">
       {children ??
         "Synthetic demo data. Events, partners and transport costs are made up for the demo; the optimizer logic is real."}
     </p>
@@ -201,9 +205,9 @@ export function EmptyState({
   image?: "empty-events" | "empty-collections";
 }) {
   return (
-    <div className="rounded-xl border border-dashed border-stone-300 bg-white px-6 py-10 text-center">
+    <div className="rounded-2xl border-2 border-dashed border-forest/20 bg-white/50 px-6 py-12 text-center">
       {image && <Image src={`/assets/${image}.webp`} alt="" width={140} height={140} className="mx-auto mb-4 h-28 w-auto object-contain" />}
-      <p className="font-medium text-balance">{title}</p>
+      <p className="text-lg font-extrabold uppercase text-forest [font-stretch:115%] text-balance">{title}</p>
       {description && <p className="mx-auto mt-1 max-w-prose text-sm text-pretty text-stone-600">{description}</p>}
       {action && <div className="mt-4 flex justify-center">{action}</div>}
     </div>
@@ -216,7 +220,7 @@ export function EmptyState({
 
 export function TableWrap({ caption, children, minWidth = 640 }: { caption: string; children: ReactNode; minWidth?: number }) {
   return (
-    <div className="overflow-x-auto rounded-xl border border-stone-200 bg-white">
+    <div className="overflow-x-auto rounded-2xl border border-forest/10 bg-white/80">
       <table className="w-full text-left text-sm" style={{ minWidth }}>
         <caption className="sr-only">{caption}</caption>
         {children}
@@ -225,8 +229,8 @@ export function TableWrap({ caption, children, minWidth = 640 }: { caption: stri
   );
 }
 
-export const th = "px-4 py-2.5 text-xs font-medium text-stone-600 border-b border-stone-200 bg-stone-50 whitespace-nowrap";
-export const td = "px-4 py-3 border-b border-stone-100 align-top";
+export const th = "px-4 py-3 text-xs font-bold uppercase text-forest/70 border-b border-forest/15 bg-cream/70 whitespace-nowrap";
+export const td = "px-4 py-3.5 border-b border-forest/8 align-top";
 
 // ---------------------------------------------------------------------------
 // Quantities
@@ -244,7 +248,6 @@ export function CapacityBar({ used, capacity, label }: { used: number; capacity:
         </span>
       </div>
       <div
-        className="h-2 overflow-hidden rounded-full bg-stone-100"
         role="meter"
         aria-label={label}
         aria-valuemin={0}
@@ -252,10 +255,7 @@ export function CapacityBar({ used, capacity, label }: { used: number; capacity:
         aria-valuenow={used}
         aria-valuetext={`${formatKg(used)} of ${formatKg(capacity)}`}
       >
-        <div
-          className={cn("h-full rounded-full", share >= 100 ? "bg-amber-600" : "bg-forest")}
-          style={{ width: `${share}%` }}
-        />
+        <GrowBar share={share} className={share >= 100 ? "bg-amber-600" : "bg-forest"} />
       </div>
     </div>
   );
@@ -275,16 +275,17 @@ export function Figure({
 }) {
   return (
     <div>
-      <dt className="text-xs text-stone-600">{label}</dt>
+      <dt className="text-xs font-bold uppercase text-olive-2">{label}</dt>
       <dd
         className={cn(
-          "mt-1 text-2xl font-semibold tabular-nums",
+          "display mt-1.5 text-[clamp(1.7rem,3vw,2.6rem)] leading-none",
+          tone === "default" && "text-forest",
           tone === "good" && "text-forest",
           tone === "warn" && "text-amber-700",
           tone === "bad" && "text-rose-700",
         )}
       >
-        {value}
+        <CountText text={value} />
       </dd>
       {note && <dd className="mt-0.5 text-xs text-pretty text-stone-600">{note}</dd>}
     </div>

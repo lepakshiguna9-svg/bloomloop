@@ -1,5 +1,6 @@
 "use client";
 
+import { useReducedMotion } from "motion/react";
 import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { formatKg } from "@/lib/format";
 
@@ -11,6 +12,7 @@ export interface EventStages {
 }
 
 export function EventStagesChart({ data }: { data: EventStages[] }) {
+  const animated = !useReducedMotion();
   const summary = data
     .map((d) => `${d.name}: declared ${formatKg(d.declared)}, allocated ${formatKg(d.allocated)}, processed ${formatKg(d.processed)}`)
     .join("; ");
@@ -24,9 +26,9 @@ export function EventStagesChart({ data }: { data: EventStages[] }) {
           <YAxis tick={{ fontSize: 12, fill: "#57534e" }} tickLine={false} axisLine={false} unit=" kg" />
           <Tooltip cursor={{ fill: "#f5f5f4" }} formatter={(v) => formatKg(Number(v))} />
           <Legend wrapperStyle={{ fontSize: 12 }} formatter={(v) => <span style={{ color: "#44403c" }}>{v}</span>} />
-          <Bar dataKey="declared" name="Declared" fill="#d6d3d1" radius={[3, 3, 0, 0]} isAnimationActive={false} />
-          <Bar dataKey="allocated" name="Allocated (planned)" fill="#a8c3a0" radius={[3, 3, 0, 0]} isAnimationActive={false} />
-          <Bar dataKey="processed" name="Processed (verified)" fill="#163d2b" radius={[3, 3, 0, 0]} isAnimationActive={false} />
+          <Bar dataKey="declared" name="Declared" fill="#b4b8a5" radius={[3, 3, 0, 0]} isAnimationActive={animated} animationDuration={900} animationEasing="ease-out" />
+          <Bar dataKey="allocated" name="Allocated (planned)" fill="#a8c3a0" radius={[3, 3, 0, 0]} isAnimationActive={animated} animationDuration={900} animationEasing="ease-out" />
+          <Bar dataKey="processed" name="Processed (verified)" fill="#163d2b" radius={[3, 3, 0, 0]} isAnimationActive={animated} animationDuration={900} animationEasing="ease-out" />
         </BarChart>
       </ResponsiveContainer>
     </div>

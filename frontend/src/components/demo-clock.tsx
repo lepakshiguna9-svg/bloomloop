@@ -4,9 +4,9 @@ import { formatDateTime } from "@/lib/format";
 
 export function DemoClock() {
   return (
-    <p className="mb-6 flex items-center gap-1.5 text-xs text-stone-600">
+    <p className="mb-6 flex items-center gap-1.5 text-xs font-medium text-olive-2">
       <Clock className="size-3.5" aria-hidden />
-      Demo clock: {formatDateTime(DEMO_NOW)} IST. Synthetic data, saved in this browser.
+      Demo clock {formatDateTime(DEMO_NOW)} IST
     </p>
   );
 }

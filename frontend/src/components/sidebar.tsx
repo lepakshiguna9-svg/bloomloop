@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { motion } from "motion/react";
 import { Suspense } from "react";
 import {
   CalendarHeart,
@@ -20,6 +21,7 @@ import { roleLabel } from "@/lib/format";
 import { setRole, useAppState } from "@/lib/store";
 import { cn } from "@/lib/utils";
 import { Logo } from "@/components/logo";
+import { Contours } from "@/components/landing/drawings";
 
 const ALL: Role[] = ["organizer", "recycler", "collector", "admin"];
 
@@ -37,7 +39,7 @@ const links: { href: string; label: string; icon: LucideIcon; roles: Role[] }[] 
 
 function NavList({ role, pathname }: { role: Role; pathname: string | null }) {
   return (
-    <nav aria-label="Main" className="flex gap-1 overflow-x-auto px-3 pb-3 md:flex-col md:overflow-visible md:pb-0">
+    <nav aria-label="Main" className="relative flex gap-1 overflow-x-auto px-3 pb-3 md:flex-col md:overflow-visible md:pb-0">
       {links
         .filter((l) => l.roles.includes(role))
         .map(({ href, label, icon: Icon }) => {
@@ -48,12 +50,19 @@ function NavList({ role, pathname }: { role: Role; pathname: string | null }) {
               href={href}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "flex shrink-0 items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium",
-                active ? "bg-forest text-ivory" : "text-stone-700 hover:bg-stone-100 hover:text-charcoal",
+                "relative flex shrink-0 items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-bold transition-colors duration-300",
+                active ? "text-charcoal" : "text-mist hover:text-marigold",
               )}
             >
-              <Icon className="size-4" aria-hidden />
-              {label}
+              {active && (
+                <motion.span
+                  layoutId="nav-pill"
+                  className="absolute inset-0 rounded-xl bg-marigold"
+                  transition={{ duration: 0.55, ease: [0.65, 0.05, 0, 1] }}
+                />
+              )}
+              <Icon className="relative size-4" aria-hidden />
+              <span className="relative">{label}</span>
             </Link>
           );
         })}
@@ -69,10 +78,11 @@ export function Sidebar() {
   const { role } = useAppState();
 
   return (
-    <aside className="border-b border-stone-200 bg-white md:sticky md:top-0 md:flex md:h-dvh md:w-64 md:shrink-0 md:flex-col md:border-r md:border-b-0">
-      <div className="px-4 py-4 md:px-5 md:py-6">
+    <aside className="on-dark relative overflow-hidden bg-forest md:sticky md:top-0 md:flex md:h-dvh md:w-64 md:shrink-0 md:flex-col">
+      <Contours seed={31} className="absolute inset-0 size-full text-sage/10" />
+      <div className="relative px-4 py-4 md:px-5 md:py-6">
         <Link href="/" className="inline-flex rounded-lg">
-          <Logo />
+          <Logo inverted />
         </Link>
       </div>
 
@@ -81,15 +91,15 @@ export function Sidebar() {
         <ActiveNav role={role} />
       </Suspense>
 
-      <div className="flex items-center gap-3 border-t border-stone-200 px-4 py-3 md:mt-auto md:block md:p-4">
-        <label htmlFor="role-switch" className="shrink-0 text-xs font-medium text-stone-600 md:mb-1 md:block">
+      <div className="relative flex items-center gap-3 border-t border-sage/20 px-4 py-3 md:mt-auto md:block md:p-4">
+        <label htmlFor="role-switch" className="shrink-0 text-xs font-bold uppercase text-sage md:mb-1.5 md:block">
           Viewing as (demo)
         </label>
         <select
           id="role-switch"
           value={role}
           onChange={(e) => setRole(e.target.value as Role)}
-          className="w-full min-w-0 rounded-lg border border-stone-300 bg-white px-2 py-2 text-base md:py-1.5 md:text-sm"
+          className="w-full min-w-0 rounded-xl border border-sage/30 bg-olive-2 px-2.5 py-2 text-base text-ivory md:py-2 md:text-sm"
         >
           {ALL.map((r) => (
             <option key={r} value={r}>
