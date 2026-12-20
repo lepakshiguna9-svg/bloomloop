@@ -1,0 +1,12 @@
+# No secrets here. Credentials come from your AWS profile/SSO (sam deploy --profile <name>).
+version = 0.1
+
+[default.global.parameters]
+stack_name = "bloomloop-dev"
+region = "ap-south-1"
+
+[default.deploy.parameters]
+capabilities = "CAPABILITY_IAM"
+resolve_s3 = true
+confirm_changeset = true
+parameter_overrides = "Stage=dev FrontendOrigin=http://localhost:3000"

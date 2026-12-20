@@ -1,0 +1,556 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  BloomLoop backend - API Gateway (HTTP API) + Lambda (FastAPI) + DynamoDB + S3 evidence
+  + Cognito + EventBridge schedule + SNS notifications + CloudWatch monitoring.
+  Build the bundle first: ./build.ps1  (creates infra/.build)
+
+Parameters:
+  Stage:
+    Type: String
+    Default: dev
+    AllowedPattern: "^[a-z0-9-]{2,12}$"
+  FrontendOrigin:
+    Type: String
+    Default: http://localhost:3000
+    Description: Comma-separated browser origins allowed by CORS (e.g. the Amplify URL)
+  AlarmEmail:
+    Type: String
+    Default: ""
+    Description: Email for ops alarms and BloomLoop notifications (leave empty to skip)
+  AutoAllocate:
+    Type: String
+    Default: "false"
+    AllowedValues: ["true", "false"]
+    Description: Scheduled job commits an allocation run for open batches
+  ScheduleExpression:
+    Type: String
+    Default: rate(30 minutes)
+  Co2eFactorsJson:
+    Type: String
+    Default: ""
+    Description: 'Optional JSON map partner_type -> kg CO2e avoided per kg, e.g. {"compost":0.5}'
+
+Conditions:
+  HasAlarmEmail: !Not [!Equals [!Ref AlarmEmail, ""]]
+
+Globals:
+  Function:
+    Runtime: python3.12
+    Architectures: [x86_64]
+    MemorySize: 512
+    Timeout: 15
+    Tracing: Active
+
+Resources:
+  # ---------------------------------------------------------------- Auth
+  UserPool:
+    Type: AWS::Cognito::UserPool
+    Properties:
+      UserPoolName: !Sub bloomloop-${Stage}-users
+      UsernameAttributes: [email]
+      AutoVerifiedAttributes: [email]
+      AdminCreateUserConfig:
+        AllowAdminCreateUserOnly: false
+      Policies:
+        PasswordPolicy:
+          MinimumLength: 8
+          RequireLowercase: true
+          RequireNumbers: true
+          RequireUppercase: false
+          RequireSymbols: false
+      AccountRecoverySetting:
+        RecoveryMechanisms:
+          - Name: verified_email
+            Priority: 1
+      Schema:
+        - Name: email
+          AttributeDataType: String
+          Required: true
+          Mutable: true
+
+  UserPoolClient:
+    Type: AWS::Cognito::UserPoolClient
+    Properties:
+      ClientName: !Sub bloomloop-${Stage}-web
+      UserPoolId: !Ref UserPool
+      GenerateSecret: false
+      ExplicitAuthFlows: [ALLOW_USER_SRP_AUTH, ALLOW_REFRESH_TOKEN_AUTH]
+      PreventUserExistenceErrors: ENABLED
+      EnableTokenRevocation: true
+      IdTokenValidity: 60
+      AccessTokenValidity: 60
+      RefreshTokenValidity: 30
+      TokenValidityUnits:
+        IdToken: minutes
+        AccessToken: minutes
+        RefreshToken: days
+
+  # ---------------------------------------------------------------- API
+  HttpApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      StageName: $default
+      CorsConfiguration:
+        AllowOrigins: !Split [",", !Ref FrontendOrigin]
+        AllowMethods: [GET, POST, PATCH, PUT, DELETE, OPTIONS]
+        AllowHeaders: [authorization, content-type]
+        ExposeHeaders: [x-request-id]
+        MaxAge: 600
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 100
+        ThrottlingRateLimit: 50
+      Auth:
+        DefaultAuthorizer: CognitoJwt
+        Authorizers:
+          CognitoJwt:
+            IdentitySource: $request.header.Authorization
+            JwtConfiguration:
+              issuer: !Sub https://cognito-idp.${AWS::Region}.amazonaws.com/${UserPool}
+              audience:
+                - !Ref UserPoolClient
+
+  ApiFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub bloomloop-${Stage}-api
+      CodeUri: .build/
+      Handler: app.lambda_handler.handler
+      Description: BloomLoop FastAPI app (+ scheduled jobs)
+      Environment:
+        Variables:
+          STAGE: !Ref Stage
+          AUTH_MODE: cognito
+          STORAGE_BACKEND: dynamodb
+          TABLE_PREFIX: !Sub bloomloop-${Stage}
+          EVIDENCE_BACKEND: s3
+          EVIDENCE_BUCKET: !Ref EvidenceBucket
+          NOTIFY_BACKEND: sns
+          NOTIFY_TOPIC_ARN: !Ref NotificationsTopic
+          CORS_ORIGINS: ""            # API Gateway handles CORS
+          AUTO_ALLOCATE: !Ref AutoAllocate
+          CO2E_FACTORS_JSON: !Ref Co2eFactorsJson
+          LOG_LEVEL: INFO
+      Policies:
+        - DynamoDBCrudPolicy: { TableName: !Ref UsersTable }
+        - DynamoDBCrudPolicy: { TableName: !Ref EventsTable }
+        - DynamoDBCrudPolicy: { TableName: !Ref BatchesTable }
+        - DynamoDBCrudPolicy: { TableName: !Ref PartnersTable }
+        - DynamoDBCrudPolicy: { TableName: !Ref CollectorsTable }
+        - DynamoDBCrudPolicy: { TableName: !Ref CollectionsTable }
+        - DynamoDBCrudPolicy: { TableName: !Ref RecoveryRecordsTable }
+        - DynamoDBCrudPolicy: { TableName: !Ref AllocationRunsTable }
+        - S3CrudPolicy: { BucketName: !Ref EvidenceBucket }
+        - SNSPublishMessagePolicy: { TopicName: !GetAtt NotificationsTopic.TopicName }
+      Events:
+        Proxy:
+          Type: HttpApi
+          Properties: { ApiId: !Ref HttpApi, Path: "/{proxy+}", Method: ANY }
+        Health:
+          Type: HttpApi
+          Properties: { ApiId: !Ref HttpApi, Path: /health, Method: GET, Auth: { Authorizer: NONE } }
+        Reference:
+          Type: HttpApi
+          Properties: { ApiId: !Ref HttpApi, Path: /v1/reference, Method: GET, Auth: { Authorizer: NONE } }
+        OpenApi:
+          Type: HttpApi
+          Properties: { ApiId: !Ref HttpApi, Path: /openapi.json, Method: GET, Auth: { Authorizer: NONE } }
+        Docs:
+          Type: HttpApi
+          Properties: { ApiId: !Ref HttpApi, Path: /docs, Method: GET, Auth: { Authorizer: NONE } }
+        Scheduler:
+          Type: ScheduleV2
+          Properties:
+            Name: !Sub bloomloop-${Stage}-scheduler
+            ScheduleExpression: !Ref ScheduleExpression
+            Description: Expire stale batches and (optionally) auto-allocate
+            Input: '{"source": "bloomloop.scheduler"}'
+
+  ApiLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub /aws/lambda/bloomloop-${Stage}-api
+      RetentionInDays: 14
+
+  # ---------------------------------------------------------------- Data (keep in sync with app/db/base.py)
+  UsersTable:
+    Type: AWS::DynamoDB::Table
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      TableName: !Sub bloomloop-${Stage}-users
+      BillingMode: PAY_PER_REQUEST
+      PointInTimeRecoverySpecification: { PointInTimeRecoveryEnabled: true }
+      AttributeDefinitions:
+        - { AttributeName: user_id, AttributeType: S }
+      KeySchema:
+        - { AttributeName: user_id, KeyType: HASH }
+
+  EventsTable:
+    Type: AWS::DynamoDB::Table
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      TableName: !Sub bloomloop-${Stage}-events
+      BillingMode: PAY_PER_REQUEST
+      PointInTimeRecoverySpecification: { PointInTimeRecoveryEnabled: true }
+      AttributeDefinitions:
+        - { AttributeName: event_id, AttributeType: S }
+        - { AttributeName: owner_id, AttributeType: S }
+        - { AttributeName: date, AttributeType: S }
+      KeySchema:
+        - { AttributeName: event_id, KeyType: HASH }
+      GlobalSecondaryIndexes:
+        - IndexName: by_owner
+          KeySchema:
+            - { AttributeName: owner_id, KeyType: HASH }
+            - { AttributeName: date, KeyType: RANGE }
+          Projection: { ProjectionType: ALL }
+
+  BatchesTable:
+    Type: AWS::DynamoDB::Table
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      TableName: !Sub bloomloop-${Stage}-batches
+      BillingMode: PAY_PER_REQUEST
+      PointInTimeRecoverySpecification: { PointInTimeRecoveryEnabled: true }
+      AttributeDefinitions:
+        - { AttributeName: batch_id, AttributeType: S }
+        - { AttributeName: event_id, AttributeType: S }
+        - { AttributeName: created_at, AttributeType: S }
+        - { AttributeName: status, AttributeType: S }
+        - { AttributeName: available_until, AttributeType: S }
+      KeySchema:
+        - { AttributeName: batch_id, KeyType: HASH }
+      GlobalSecondaryIndexes:
+        - IndexName: by_event
+          KeySchema:
+            - { AttributeName: event_id, KeyType: HASH }
+            - { AttributeName: created_at, KeyType: RANGE }
+          Projection: { ProjectionType: ALL }
+        - IndexName: by_status
+          KeySchema:
+            - { AttributeName: status, KeyType: HASH }
+            - { AttributeName: available_until, KeyType: RANGE }
+          Projection: { ProjectionType: ALL }
+
+  PartnersTable:
+    Type: AWS::DynamoDB::Table
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      TableName: !Sub bloomloop-${Stage}-partners
+      BillingMode: PAY_PER_REQUEST
+      PointInTimeRecoverySpecification: { PointInTimeRecoveryEnabled: true }
+      AttributeDefinitions:
+        - { AttributeName: partner_id, AttributeType: S }
+        - { AttributeName: owner_id, AttributeType: S }
+        - { AttributeName: created_at, AttributeType: S }
+      KeySchema:
+        - { AttributeName: partner_id, KeyType: HASH }
+      GlobalSecondaryIndexes:
+        - IndexName: by_owner
+          KeySchema:
+            - { AttributeName: owner_id, KeyType: HASH }
+            - { AttributeName: created_at, KeyType: RANGE }
+          Projection: { ProjectionType: ALL }
+
+  CollectorsTable:
+    Type: AWS::DynamoDB::Table
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      TableName: !Sub bloomloop-${Stage}-collectors
+      BillingMode: PAY_PER_REQUEST
+      PointInTimeRecoverySpecification: { PointInTimeRecoveryEnabled: true }
+      AttributeDefinitions:
+        - { AttributeName: collector_id, AttributeType: S }
+        - { AttributeName: owner_id, AttributeType: S }
+        - { AttributeName: created_at, AttributeType: S }
+      KeySchema:
+        - { AttributeName: collector_id, KeyType: HASH }
+      GlobalSecondaryIndexes:
+        - IndexName: by_owner
+          KeySchema:
+            - { AttributeName: owner_id, KeyType: HASH }
+            - { AttributeName: created_at, KeyType: RANGE }
+          Projection: { ProjectionType: ALL }
+
+  CollectionsTable:
+    Type: AWS::DynamoDB::Table
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      TableName: !Sub bloomloop-${Stage}-collections
+      BillingMode: PAY_PER_REQUEST
+      PointInTimeRecoverySpecification: { PointInTimeRecoveryEnabled: true }
+      AttributeDefinitions:
+        - { AttributeName: collection_id, AttributeType: S }
+        - { AttributeName: batch_id, AttributeType: S }
+        - { AttributeName: event_id, AttributeType: S }
+        - { AttributeName: partner_id, AttributeType: S }
+        - { AttributeName: collector_id, AttributeType: S }
+        - { AttributeName: status, AttributeType: S }
+        - { AttributeName: created_at, AttributeType: S }
+        - { AttributeName: window_start, AttributeType: S }
+      KeySchema:
+        - { AttributeName: collection_id, KeyType: HASH }
+      GlobalSecondaryIndexes:
+        - IndexName: by_batch
+          KeySchema:
+            - { AttributeName: batch_id, KeyType: HASH }
+            - { AttributeName: created_at, KeyType: RANGE }
+          Projection: { ProjectionType: ALL }
+        - IndexName: by_event
+          KeySchema:
+            - { AttributeName: event_id, KeyType: HASH }
+            - { AttributeName: created_at, KeyType: RANGE }
+          Projection: { ProjectionType: ALL }
+        - IndexName: by_partner
+          KeySchema:
+            - { AttributeName: partner_id, KeyType: HASH }
+            - { AttributeName: window_start, KeyType: RANGE }
+          Projection: { ProjectionType: ALL }
+        - IndexName: by_collector
+          KeySchema:
+            - { AttributeName: collector_id, KeyType: HASH }
+            - { AttributeName: window_start, KeyType: RANGE }
+          Projection: { ProjectionType: ALL }
+        - IndexName: by_status
+          KeySchema:
+            - { AttributeName: status, KeyType: HASH }
+            - { AttributeName: window_start, KeyType: RANGE }
+          Projection: { ProjectionType: ALL }
+
+  RecoveryRecordsTable:
+    Type: AWS::DynamoDB::Table
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      TableName: !Sub bloomloop-${Stage}-recovery_records
+      BillingMode: PAY_PER_REQUEST
+      PointInTimeRecoverySpecification: { PointInTimeRecoveryEnabled: true }
+      AttributeDefinitions:
+        - { AttributeName: recovery_id, AttributeType: S }
+        - { AttributeName: collection_id, AttributeType: S }
+        - { AttributeName: partner_id, AttributeType: S }
+        - { AttributeName: created_at, AttributeType: S }
+      KeySchema:
+        - { AttributeName: recovery_id, KeyType: HASH }
+      GlobalSecondaryIndexes:
+        - IndexName: by_collection
+          KeySchema:
+            - { AttributeName: collection_id, KeyType: HASH }
+            - { AttributeName: created_at, KeyType: RANGE }
+          Projection: { ProjectionType: ALL }
+        - IndexName: by_partner
+          KeySchema:
+            - { AttributeName: partner_id, KeyType: HASH }
+            - { AttributeName: created_at, KeyType: RANGE }
+          Projection: { ProjectionType: ALL }
+
+  AllocationRunsTable:
+    Type: AWS::DynamoDB::Table
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      TableName: !Sub bloomloop-${Stage}-allocation_runs
+      BillingMode: PAY_PER_REQUEST
+      PointInTimeRecoverySpecification: { PointInTimeRecoveryEnabled: true }
+      AttributeDefinitions:
+        - { AttributeName: run_id, AttributeType: S }
+        - { AttributeName: kind, AttributeType: S }
+        - { AttributeName: created_at, AttributeType: S }
+      KeySchema:
+        - { AttributeName: run_id, KeyType: HASH }
+      GlobalSecondaryIndexes:
+        - IndexName: by_kind
+          KeySchema:
+            - { AttributeName: kind, KeyType: HASH }
+            - { AttributeName: created_at, KeyType: RANGE }
+          Projection: { ProjectionType: ALL }
+
+  # ---------------------------------------------------------------- Evidence
+  EvidenceBucket:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      BucketName: !Sub bloomloop-${Stage}-evidence-${AWS::AccountId}
+      OwnershipControls:
+        Rules: [{ ObjectOwnership: BucketOwnerEnforced }]
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault: { SSEAlgorithm: AES256 }
+      CorsConfiguration:
+        CorsRules:
+          - AllowedOrigins: !Split [",", !Ref FrontendOrigin]
+            AllowedMethods: [POST, GET]
+            AllowedHeaders: ["*"]
+            MaxAge: 600
+      LifecycleConfiguration:
+        Rules:
+          - Id: expire-evidence
+            Status: Enabled
+            ExpirationInDays: 180
+          - Id: abort-incomplete-uploads
+            Status: Enabled
+            AbortIncompleteMultipartUpload: { DaysAfterInitiation: 1 }
+
+  EvidenceBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref EvidenceBucket
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: DenyInsecureTransport
+            Effect: Deny
+            Principal: "*"
+            Action: "s3:*"
+            Resource:
+              - !GetAtt EvidenceBucket.Arn
+              - !Sub ${EvidenceBucket.Arn}/*
+            Condition:
+              Bool: { "aws:SecureTransport": "false" }
+
+  # ---------------------------------------------------------------- Notifications & monitoring
+  NotificationsTopic:
+    Type: AWS::SNS::Topic
+    Properties:
+      TopicName: !Sub bloomloop-${Stage}-notifications
+
+  AlarmTopic:
+    Type: AWS::SNS::Topic
+    Properties:
+      TopicName: !Sub bloomloop-${Stage}-alarms
+
+  NotificationsEmail:
+    Type: AWS::SNS::Subscription
+    Condition: HasAlarmEmail
+    Properties:
+      TopicArn: !Ref NotificationsTopic
+      Protocol: email
+      Endpoint: !Ref AlarmEmail
+
+  AlarmEmailSubscription:
+    Type: AWS::SNS::Subscription
+    Condition: HasAlarmEmail
+    Properties:
+      TopicArn: !Ref AlarmTopic
+      Protocol: email
+      Endpoint: !Ref AlarmEmail
+
+  LambdaErrorsAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: !Sub bloomloop-${Stage}-lambda-errors
+      AlarmDescription: API Lambda raised errors
+      Namespace: AWS/Lambda
+      MetricName: Errors
+      Dimensions: [{ Name: FunctionName, Value: !Ref ApiFunction }]
+      Statistic: Sum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions: [!Ref AlarmTopic]
+
+  LambdaThrottlesAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: !Sub bloomloop-${Stage}-lambda-throttles
+      Namespace: AWS/Lambda
+      MetricName: Throttles
+      Dimensions: [{ Name: FunctionName, Value: !Ref ApiFunction }]
+      Statistic: Sum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions: [!Ref AlarmTopic]
+
+  LambdaLatencyAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: !Sub bloomloop-${Stage}-lambda-p95-duration
+      Namespace: AWS/Lambda
+      MetricName: Duration
+      Dimensions: [{ Name: FunctionName, Value: !Ref ApiFunction }]
+      ExtendedStatistic: p95
+      Period: 300
+      EvaluationPeriods: 2
+      Threshold: 5000
+      ComparisonOperator: GreaterThanThreshold
+      TreatMissingData: notBreaching
+      AlarmActions: [!Ref AlarmTopic]
+
+  Api5xxAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: !Sub bloomloop-${Stage}-api-5xx
+      AlarmDescription: API Gateway returned 5xx responses
+      Namespace: AWS/ApiGateway
+      MetricName: 5xx
+      Dimensions:
+        - { Name: ApiId, Value: !Ref HttpApi }
+        - { Name: Stage, Value: $default }
+      Statistic: Sum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 5
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions: [!Ref AlarmTopic]
+
+  Dashboard:
+    Type: AWS::CloudWatch::Dashboard
+    Properties:
+      DashboardName: !Sub bloomloop-${Stage}
+      DashboardBody: !Sub |
+        {
+          "widgets": [
+            {"type": "metric", "x": 0, "y": 0, "width": 12, "height": 6, "properties": {
+              "title": "API requests / errors", "region": "${AWS::Region}", "stat": "Sum", "period": 300,
+              "metrics": [["AWS/ApiGateway", "Count", "ApiId", "${HttpApi}", "Stage", "$default"],
+                          [".", "4xx", ".", ".", ".", "."], [".", "5xx", ".", ".", ".", "."]]}},
+            {"type": "metric", "x": 12, "y": 0, "width": 12, "height": 6, "properties": {
+              "title": "API latency (p50/p95)", "region": "${AWS::Region}", "period": 300,
+              "metrics": [["AWS/ApiGateway", "Latency", "ApiId", "${HttpApi}", "Stage", "$default", {"stat": "p50"}],
+                          ["...", {"stat": "p95"}]]}},
+            {"type": "metric", "x": 0, "y": 6, "width": 12, "height": 6, "properties": {
+              "title": "Lambda invocations / errors / throttles", "region": "${AWS::Region}", "stat": "Sum", "period": 300,
+              "metrics": [["AWS/Lambda", "Invocations", "FunctionName", "${ApiFunction}"],
+                          [".", "Errors", ".", "."], [".", "Throttles", ".", "."]]}},
+            {"type": "metric", "x": 12, "y": 6, "width": 12, "height": 6, "properties": {
+              "title": "Lambda duration (p95)", "region": "${AWS::Region}", "stat": "p95", "period": 300,
+              "metrics": [["AWS/Lambda", "Duration", "FunctionName", "${ApiFunction}"]]}},
+            {"type": "log", "x": 0, "y": 12, "width": 24, "height": 6, "properties": {
+              "title": "Recent API errors", "region": "${AWS::Region}",
+              "query": "SOURCE '/aws/lambda/bloomloop-${Stage}-api' | fields @timestamp, level, message, request_id, path, status | filter level = 'ERROR' or status >= 500 | sort @timestamp desc | limit 50"}}
+          ]
+        }
+
+Outputs:
+  ApiUrl:
+    Value: !Sub https://${HttpApi}.execute-api.${AWS::Region}.amazonaws.com
+  UserPoolId:
+    Value: !Ref UserPool
+  UserPoolClientId:
+    Value: !Ref UserPoolClient
+  EvidenceBucketName:
+    Value: !Ref EvidenceBucket
+  NotificationsTopicArn:
+    Value: !Ref NotificationsTopic
+  Region:
+    Value: !Ref AWS::Region
+  DashboardUrl:
+    Value: !Sub https://${AWS::Region}.console.aws.amazon.com/cloudwatch/home?region=${AWS::Region}#dashboards:name=bloomloop-${Stage}
