@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+/*
+  BloomLoop palette. Olive and cream grounds, near-black ink, one marigold accent.
+  Marigold is a fill (buttons, highlights on dark), never text on cream: it fails contrast there.
+*/
+@theme {
+  --color-forest: #282c20;      /* olive: dark ground, primary ink, active nav */
+  --color-olive-2: #3b3c38;
+  --color-sage: #b4b8a5;        /* muted ink on dark, lines */
+  --color-mist: #dde1d2;        /* light text on olive */
+  --color-ivory: #f4f4ed;       /* page ground */
+  --color-cream: #efefe5;
+  --color-charcoal: #111112;    /* ink, deepest ground */
+  --color-marigold: #ffb703;
+  --color-marigold-2: #ffc53d;  /* marigold hover */
+
+  --ease-loop: cubic-bezier(0.65, 0.05, 0, 1);
+}
+
+@theme inline {
+  --font-sans: var(--font-mona), system-ui, sans-serif;
+  --font-brush: var(--font-marker), cursive;
+}
+
+body {
+  background: var(--color-ivory);
+  color: var(--color-charcoal);
+  font-family: var(--font-sans);
+}
+
+/* Visible focus ring for keyboard users on every interactive element. */
+:focus-visible {
+  outline: 2px solid var(--color-forest);
+  outline-offset: 2px;
+}
+.on-dark :focus-visible {
+  outline-color: var(--color-marigold);
+}
+
+/* Wide display cut of Mona Sans for headlines. */
+.display {
+  font-stretch: 125%;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 0.88;
+  text-transform: uppercase;
+}
+
+/* Fill-up hover from the reference: a second layer wipes up from the bottom. */
+.wipe {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.wipe::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--wipe, var(--color-charcoal));
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 0.75s var(--ease-loop);
+}
+@media (hover: hover) and (pointer: fine) {
+  .wipe:hover::before {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* Endless text bands. Paused off-screen by the component, stopped for reduced motion. */
+@keyframes marquee-left {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee-left var(--marquee-duration, 40s) linear infinite;
+}
+.marquee-track[data-reverse="true"] {
+  animation-direction: reverse;
+}
+.marquee-track[data-paused="true"] {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+  .wipe::before {
+    transition: none;
+  }
+}
+
+/* Lenis smooth scroll housekeeping. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
