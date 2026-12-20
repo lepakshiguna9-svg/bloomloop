@@ -25,8 +25,8 @@ export function LoginView() {
       </Link>
       <h1 className="text-2xl font-semibold text-balance">Choose a demo role</h1>
       <p className="mt-2 text-sm text-pretty text-stone-600">
-        No account needed. Sign-in with Amazon Cognito replaces this step once the backend is live. You can switch roles at
-        any time from the sidebar.
+        No account needed. Demo data stays in this browser and is synthetic. You can switch roles at any time from the
+        sidebar. For the real app with shared data, use <Link href="/live/signin" className="font-semibold text-forest underline underline-offset-4">Try live</Link>.
       </p>
 
       <ul className="mt-8 space-y-2">
