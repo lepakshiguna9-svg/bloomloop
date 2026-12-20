@@ -49,10 +49,17 @@ def update(user: CurrentUser, event_id: str, body: EventUpdate) -> dict:
     return save("events", event)
 
 
-def refresh_actual_waste(event_id: str) -> None:
-    """actual_waste_kg = total declared across non-cancelled batches."""
+def refresh_actual_waste(event_id: str, changed: dict | None = None) -> None:
+    """actual_waste_kg = total declared across non-cancelled batches.
+
+    DynamoDB GSI reads are eventually consistent, so the batch that was just
+    written (`changed`) may be missing or stale in the index; merge it in.
+    """
     event = load("events", event_id, "Event")
-    batches = get_db().query("batches", "by_event", event_id)
+    by_id = {b["batch_id"]: b for b in get_db().query("batches", "by_event", event_id)}
+    if changed:
+        by_id[changed["batch_id"]] = changed
+    batches = list(by_id.values())
     total = round_kg(sum(b["quantity_kg"] for b in batches if b["status"] != "cancelled"))
     event["actual_waste_kg"] = total
     event["status"] = "waste_declared" if total > 0 else "planned"

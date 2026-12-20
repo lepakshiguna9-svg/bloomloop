@@ -43,7 +43,7 @@ def create(user: CurrentUser, event_id: str, body: BatchCreate) -> dict:
         status="declared",
     )
     save("batches", item)
-    event_svc.refresh_actual_waste(event_id)
+    event_svc.refresh_actual_waste(event_id, item)
     return with_event(item, event)
 
 
@@ -86,7 +86,7 @@ def update(user: CurrentUser, batch_id: str, body: BatchUpdate) -> dict:
     if "quantity_kg" in changes:
         batch["quantity_kg"] = batch["remaining_kg"] = round_kg(changes["quantity_kg"])
     save("batches", batch)
-    event_svc.refresh_actual_waste(batch["event_id"])
+    event_svc.refresh_actual_waste(batch["event_id"], batch)
     return with_event(batch)
 
 
@@ -97,7 +97,7 @@ def cancel(user: CurrentUser, batch_id: str) -> dict:
     batch["status"] = "cancelled"
     batch["remaining_kg"] = 0.0
     save("batches", batch)
-    event_svc.refresh_actual_waste(batch["event_id"])
+    event_svc.refresh_actual_waste(batch["event_id"], batch)
     return with_event(batch)
 
 
@@ -119,13 +119,20 @@ def derive_status(batch: dict, collections: list[dict]) -> str:
     return "allocated"
 
 
-def refresh_status(batch_id: str, *, restore_kg: float = 0.0) -> None:
-    """Recompute status from collections; optionally give back kg from a cancelled collection."""
+def refresh_status(batch_id: str, *, restore_kg: float = 0.0, changed: dict | None = None) -> None:
+    """Recompute status from collections; optionally give back kg from a cancelled collection.
+
+    `changed` is the collection that was just written. DynamoDB GSI reads are
+    eventually consistent, so it is merged over the index results.
+    """
     for _ in range(3):
         batch = load("batches", batch_id, "Batch")
         if restore_kg:
             batch["remaining_kg"] = round_kg(min(batch["quantity_kg"], batch["remaining_kg"] + restore_kg))
-        collections = get_db().query("collections", "by_batch", batch_id)
+        by_id = {c["collection_id"]: c for c in get_db().query("collections", "by_batch", batch_id)}
+        if changed:
+            by_id[changed["collection_id"]] = changed
+        collections = list(by_id.values())
         new_status = derive_status(batch, collections)
         if new_status == batch["status"] and not restore_kg:
             return
