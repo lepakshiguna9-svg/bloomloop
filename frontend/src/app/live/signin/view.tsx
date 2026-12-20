@@ -11,7 +11,7 @@ type Mode = "signin" | "signup" | "verify";
 
 export function SignInView() {
   const router = useRouter();
-  const { status, refresh } = useLiveSession();
+  const { status, refresh, error: sessionError } = useLiveSession();
   const [mode, setMode] = useState<Mode>("signin");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -99,7 +99,7 @@ export function SignInView() {
           </Field>
         )}
         {info && <p className="text-sm text-forest">{info}</p>}
-        <InlineError message={error} />
+        <InlineError message={error ?? (status === "error" ? `Signed in, but the server could not be reached: ${sessionError ?? "unknown error"}` : null)} />
         <Button type="submit" disabled={busy || !email || (mode === "verify" ? !code : !password)} className="w-full">
           {busy ? "Please wait" : mode === "signin" ? "Sign in" : mode === "signup" ? "Create account" : "Verify and continue"}
         </Button>
