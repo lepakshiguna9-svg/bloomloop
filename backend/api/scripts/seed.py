@@ -17,7 +17,7 @@ from app.core.util import utcnow
 from app.db import get_db
 from app.schemas.batches import BatchCreate
 from app.schemas.events import EventCreate
-from app.schemas.partners import CollectorCreate, PartnerCreate
+from app.schemas.partners import CollectorCreate, PartnerCreate, VerificationUpdate
 from app.services import batches, events, partners
 from app.services.common import new_item, save
 
@@ -66,15 +66,20 @@ def seed() -> dict:
                      accepted_flowers=["rose", "marigold", "jasmine", "tuberose"], accepted_conditions=["fresh"],
                      capacity_kg=20, processing_cost_per_kg=0.2)),
     ]
+    admin = _user("usr_admin")
+    approve = VerificationUpdate(verified=True, note="demo seed")
     for owner, data in p:
-        partners.create_partner(owner, PartnerCreate(**data))
+        created = partners.create_partner(owner, PartnerCreate(**data))
+        partners.verify_partner(admin, created["partner_id"], approve)
 
-    partners.create_collector(_user("usr_ravi"), CollectorCreate(
-        name="Ravi Logistics (Tata Ace)", phone="+919800000003",
-        base_location={"lat": 12.9716, "lon": 77.5946}, service_radius_km=35, vehicle_capacity_kg=400))
-    partners.create_collector(_user("usr_anil"), CollectorCreate(
-        name="QuickHaul 3-wheeler", phone="+919800000004",
-        base_location={"lat": 12.9352, "lon": 77.6245}, service_radius_km=20, vehicle_capacity_kg=150))
+    for owner, data in [
+        ("usr_ravi", dict(name="Ravi Logistics (Tata Ace)", phone="+919800000003",
+                          base_location={"lat": 12.9716, "lon": 77.5946}, service_radius_km=35, vehicle_capacity_kg=400)),
+        ("usr_anil", dict(name="QuickHaul 3-wheeler", phone="+919800000004",
+                          base_location={"lat": 12.9352, "lon": 77.6245}, service_radius_km=20, vehicle_capacity_kg=150)),
+    ]:
+        created = partners.create_collector(_user(owner), CollectorCreate(**data))
+        partners.verify_collector(admin, created["collector_id"], approve)
 
     now = utcnow()
     start = now + timedelta(hours=1)

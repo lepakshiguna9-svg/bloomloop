@@ -5,21 +5,63 @@ from app.auth import CurrentUser
 from app.core.errors import Conflict, Unprocessable
 from app.core.util import new_id, round_kg
 from app.db import get_db
-from app.schemas.partners import CollectorCreate, CollectorUpdate, PartnerCreate, PartnerUpdate
-from app.services.common import ensure_owner, jsonable, load, new_item, save
+from app.schemas.partners import (
+    CollectorCreate,
+    CollectorUpdate,
+    PartnerCreate,
+    PartnerUpdate,
+    VerificationUpdate,
+)
+from app.services import notify
+from app.services.common import ensure_owner, iso, jsonable, load, new_item, save
+
+# Changing any of these after approval sends the registration back for admin review.
+PARTNER_IDENTITY_FIELDS = ("name", "partner_type", "address", "service_area")
+COLLECTOR_IDENTITY_FIELDS = ("name", "base_location")
+PRIVATE_PARTNER_FIELDS = ("owner_id", "contact_phone", "verified_by", "verification_note")
+
+
+def _apply_verification(item: dict, user: CurrentUser, body: VerificationUpdate) -> None:
+    item["is_verified"] = body.verified
+    item["verified_by"] = user.user_id
+    item["verified_at"] = iso()
+    item["verification_note"] = body.note
+
+
+def _reset_if_identity_changed(item: dict, changes: dict, fields: tuple[str, ...], user: CurrentUser) -> None:
+    if not user.is_admin and item.get("is_verified") and any(
+        f in changes and changes[f] != item.get(f) for f in fields
+    ):
+        item["is_verified"] = False
+        item["verification_note"] = "re-verification required after profile change"
 
 
 # --- Recovery partners -------------------------------------------------------
 
 def create_partner(user: CurrentUser, body: PartnerCreate) -> dict:
-    item = new_item(partner_id=new_id("par"), owner_id=user.user_id, **jsonable(body.model_dump(exclude_none=True)))
-    return save("partners", item)
+    item = new_item(
+        partner_id=new_id("par"),
+        owner_id=user.user_id,
+        **jsonable(body.model_dump(exclude_none=True)),
+        is_verified=False,
+    )
+    save("partners", item)
+    notify.publish("partner.registered", "New recovery partner awaiting verification",
+                   {"partner_id": item["partner_id"], "name": item["name"], "partner_type": item["partner_type"]})
+    return item
 
 
 def public_view(partner: dict, user: CurrentUser) -> dict:
+    """Owners and admins see everything; others don't see owner id, phone or review notes."""
     if user.is_admin or partner["owner_id"] == user.user_id:
         return partner
-    return {k: v for k, v in partner.items() if k != "contact_phone"}
+    return {k: v for k, v in partner.items() if k not in PRIVATE_PARTNER_FIELDS}
+
+
+def verify_partner(user: CurrentUser, partner_id: str, body: VerificationUpdate) -> dict:
+    partner = load("partners", partner_id, "Partner")
+    _apply_verification(partner, user, body)
+    return save("partners", partner)
 
 
 def list_partners(user: CurrentUser, mine: bool = False) -> list[dict]:
@@ -36,7 +78,9 @@ def get_partner(user: CurrentUser, partner_id: str) -> dict:
 def update_partner(user: CurrentUser, partner_id: str, body: PartnerUpdate) -> dict:
     partner = load("partners", partner_id, "Partner")
     ensure_owner(partner, user, "Partner")
-    partner.update(jsonable(body.model_dump(exclude_unset=True, exclude_none=True)))
+    changes = jsonable(body.model_dump(exclude_unset=True, exclude_none=True))
+    _reset_if_identity_changed(partner, changes, PARTNER_IDENTITY_FIELDS, user)
+    partner.update(changes)
     if partner["available_capacity_kg"] > partner["capacity_kg"]:
         raise Unprocessable("available_capacity_kg cannot exceed capacity_kg")
     partner["available_capacity_kg"] = round_kg(partner["available_capacity_kg"])
@@ -60,8 +104,12 @@ def create_collector(user: CurrentUser, body: CollectorCreate) -> dict:
         owner_id=user.user_id,
         **jsonable(body.model_dump(exclude_none=True)),
         active_collections=0,
+        is_verified=False,
     )
-    return save("collectors", item)
+    save("collectors", item)
+    notify.publish("collector.registered", "New collection partner awaiting verification",
+                   {"collector_id": item["collector_id"], "name": item["name"]})
+    return item
 
 
 def list_collectors() -> list[dict]:
@@ -76,5 +124,13 @@ def get_collector(user: CurrentUser, collector_id: str) -> dict:
 
 def update_collector(user: CurrentUser, collector_id: str, body: CollectorUpdate) -> dict:
     c = get_collector(user, collector_id)
-    c.update(jsonable(body.model_dump(exclude_unset=True, exclude_none=True)))
+    changes = jsonable(body.model_dump(exclude_unset=True, exclude_none=True))
+    _reset_if_identity_changed(c, changes, COLLECTOR_IDENTITY_FIELDS, user)
+    c.update(changes)
+    return save("collectors", c)
+
+
+def verify_collector(user: CurrentUser, collector_id: str, body: VerificationUpdate) -> dict:
+    c = load("collectors", collector_id, "Collector")
+    _apply_verification(c, user, body)
     return save("collectors", c)

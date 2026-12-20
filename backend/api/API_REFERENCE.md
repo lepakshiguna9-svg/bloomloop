@@ -122,6 +122,13 @@ Content-Type: application/json
   - Local exception: `POST /v1/dev/token` accepts any role, including `admin`, for testing. That route does not exist on AWS.
 - **Roles are stored in the database**, not in the token, so a role change takes effect immediately.
 - **Ownership:** requesting another user's event, batch, partner or collector returns **404**, not 403.
+- **Partner and collector verification:** new recovery partners and collector profiles start with `is_verified: false`.
+  - An admin approves them with `POST /v1/partners/{id}/verify` or `POST /v1/collectors/{id}/verify`.
+  - Unverified partners receive no allocations. Unverified collectors can't see, claim or be assigned pickups.
+  - If the owner later changes a partner's name, type, address or service area, or a collector's name or base location, it goes back to unverified.
+  - Owners can't verify themselves: the update endpoints have no `is_verified` field.
+- **Private fields:** non-owners don't see a partner's `owner_id`, `contact_phone` or verification notes.
+- **Passwords (AWS):** Cognito requires at least 10 characters with upper case, lower case, a number and a symbol. Users can turn on authenticator-app MFA (optional).
 
 ### 3.5 Permission matrix
 
@@ -177,6 +184,8 @@ All errors use this shape:
 | 409 | `concurrent_update` | Someone else changed it; reload and retry |
 | 409 | `profile_exists`, `collector_exists`, `batch_locked`, `event_locked`, `recovery_exists` | Specific business-rule conflicts |
 | 422 | `validation_error` | Bad input; `details` lists the fields |
+| 422 | `collector_not_verified` | Admin tried to assign a collector that hasn't been verified |
+| 422 | `evidence_content_mismatch` | Uploaded file's bytes don't match its declared type (e.g. not a real JPEG) |
 | 503 | `engine_unavailable` | Optimizer not installed in this deployment |
 | 500 | `internal_error` | Bug; report the `request_id` |
 
@@ -229,6 +238,8 @@ All errors use this shape:
 | GET | `/v1/collectors/{collector_id}` | C own | Collector detail |
 | PATCH | `/v1/collectors/{collector_id}` | C own | Update availability, radius, vehicle |
 | GET | `/v1/collectors` | A | List all collectors |
+| POST | `/v1/partners/{partner_id}/verify` | A | Approve or revoke a partner: `{"verified": true, "note": "..."}` |
+| POST | `/v1/collectors/{collector_id}/verify` | A | Approve or revoke a collector: `{"verified": true, "note": "..."}` |
 
 ### 5.4 Optimization and simulation
 
@@ -339,6 +350,7 @@ POST /v1/partners
 ```
 
 - An empty `accepted_flowers` list means the partner accepts all flower types.
+- New partners start unverified and get no allocations until an admin calls `POST /v1/partners/{partner_id}/verify`.
 - `available_capacity_kg` defaults to `capacity_kg`.
 
 ### 6.5 Register a collector
@@ -565,6 +577,8 @@ The source of truth is `backend/api/app/db/base.py`, and `infra/template.yaml` m
 | `available_capacity_kg` | number | Capacity left for the next allocation |
 | `processing_cost_per_kg` | number | INR |
 | `is_available` | boolean | |
+| `is_verified` | boolean | Set by admin; only verified partners get allocations |
+| `verified_by`, `verified_at`, `verification_note` | string | Admin review (hidden from non-owners) |
 
 **collectors** (collection partners)
 
@@ -577,6 +591,8 @@ The source of truth is `backend/api/app/db/base.py`, and `infra/template.yaml` m
 | `service_radius_km` | number | |
 | `vehicle_capacity_kg` | number | |
 | `is_available` | boolean | |
+| `is_verified` | boolean | Set by admin; only verified collectors are assigned or can claim |
+| `verified_by`, `verified_at`, `verification_note` | string | Admin review |
 | `active_collections` | number | Used for least-busy assignment |
 
 **collections** (pickups)

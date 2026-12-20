@@ -66,7 +66,8 @@ def upload(headers: dict, collection_id: str, stage: str) -> str:
     if AWS_MOCK:
         import requests  # moto intercepts requests to S3
 
-        r = requests.post(grant["url"], data=grant["fields"], files={"file": ("photo.jpg", JPEG, "image/jpeg")})
+        r = requests.post(grant["url"], data=grant["fields"], files={"file": ("photo.jpg", JPEG, "image/jpeg")},
+                          timeout=30)
         assert r.status_code in (200, 204), r.text
     else:
         r = client.post(grant["url"].replace("http://testserver", ""), data=grant["fields"],

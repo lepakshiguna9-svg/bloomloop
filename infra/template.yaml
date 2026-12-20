@@ -9,7 +9,8 @@ Parameters:
   Stage:
     Type: String
     Default: dev
-    AllowedPattern: "^[a-z0-9-]{2,12}$"
+    # local/test are app-level dev stages and must never be deployed.
+    AllowedValues: [dev, demo, prod]
   FrontendOrigin:
     Type: String
     Default: http://localhost:3000
@@ -30,9 +31,17 @@ Parameters:
     Type: String
     Default: ""
     Description: 'Optional JSON map partner_type -> kg CO2e avoided per kg, e.g. {"compost":0.5}'
+  MaxConcurrency:
+    Type: Number
+    Default: 0
+    MinValue: 0
+    Description: >
+      Reserved concurrency cap for the API Lambda (limits cost/abuse). 0 = no cap.
+      New AWS accounts often allow only 10 concurrent executions in total, so keep 0 there.
 
 Conditions:
   HasAlarmEmail: !Not [!Equals [!Ref AlarmEmail, ""]]
+  HasConcurrencyCap: !Not [!Equals [!Ref MaxConcurrency, 0]]
 
 Globals:
   Function:
@@ -54,11 +63,14 @@ Resources:
         AllowAdminCreateUserOnly: false
       Policies:
         PasswordPolicy:
-          MinimumLength: 8
+          MinimumLength: 10
           RequireLowercase: true
           RequireNumbers: true
-          RequireUppercase: false
-          RequireSymbols: false
+          RequireUppercase: true
+          RequireSymbols: true
+          TemporaryPasswordValidityDays: 3
+      MfaConfiguration: OPTIONAL
+      EnabledMfas: [SOFTWARE_TOKEN_MFA]
       AccountRecoverySetting:
         RecoveryMechanisms:
           - Name: verified_email
@@ -100,6 +112,10 @@ Resources:
       DefaultRouteSettings:
         ThrottlingBurstLimit: 100
         ThrottlingRateLimit: 50
+      # Gateway-level access logs: also records requests rejected before Lambda (401, 429).
+      AccessLogSettings:
+        DestinationArn: !GetAtt ApiAccessLogGroup.Arn
+        Format: '{"requestId":"$context.requestId","ip":"$context.identity.sourceIp","time":"$context.requestTime","method":"$context.httpMethod","route":"$context.routeKey","path":"$context.path","status":"$context.status","latencyMs":"$context.responseLatency","integrationStatus":"$context.integrationStatus","authorizerError":"$context.authorizer.error","userSub":"$context.authorizer.claims.sub","userAgent":"$context.identity.userAgent"}'
       Auth:
         DefaultAuthorizer: CognitoJwt
         Authorizers:
@@ -131,16 +147,46 @@ Resources:
           AUTO_ALLOCATE: !Ref AutoAllocate
           CO2E_FACTORS_JSON: !Ref Co2eFactorsJson
           LOG_LEVEL: INFO
+      ReservedConcurrentExecutions: !If [HasConcurrencyCap, !Ref MaxConcurrency, !Ref AWS::NoValue]
       Policies:
-        - DynamoDBCrudPolicy: { TableName: !Ref UsersTable }
-        - DynamoDBCrudPolicy: { TableName: !Ref EventsTable }
-        - DynamoDBCrudPolicy: { TableName: !Ref BatchesTable }
-        - DynamoDBCrudPolicy: { TableName: !Ref PartnersTable }
-        - DynamoDBCrudPolicy: { TableName: !Ref CollectorsTable }
-        - DynamoDBCrudPolicy: { TableName: !Ref CollectionsTable }
-        - DynamoDBCrudPolicy: { TableName: !Ref RecoveryRecordsTable }
-        - DynamoDBCrudPolicy: { TableName: !Ref AllocationRunsTable }
-        - S3CrudPolicy: { BucketName: !Ref EvidenceBucket }
+        # Least privilege: the app only reads and writes items (no delete, no table admin).
+        - Statement:
+            - Sid: DynamoDbItemAccess
+              Effect: Allow
+              Action:
+                - dynamodb:GetItem
+                - dynamodb:PutItem
+                - dynamodb:Query
+                - dynamodb:Scan
+                - dynamodb:ConditionCheckItem
+              Resource:
+                - !GetAtt UsersTable.Arn
+                - !GetAtt EventsTable.Arn
+                - !Sub ${EventsTable.Arn}/index/*
+                - !GetAtt BatchesTable.Arn
+                - !Sub ${BatchesTable.Arn}/index/*
+                - !GetAtt PartnersTable.Arn
+                - !Sub ${PartnersTable.Arn}/index/*
+                - !GetAtt CollectorsTable.Arn
+                - !Sub ${CollectorsTable.Arn}/index/*
+                - !GetAtt CollectionsTable.Arn
+                - !Sub ${CollectionsTable.Arn}/index/*
+                - !GetAtt RecoveryRecordsTable.Arn
+                - !Sub ${RecoveryRecordsTable.Arn}/index/*
+                - !GetAtt AllocationRunsTable.Arn
+                - !Sub ${AllocationRunsTable.Arn}/index/*
+            # Signing presigned POST/GET needs Put/Get; HeadObject needs Get.
+            - Sid: EvidenceObjects
+              Effect: Allow
+              Action: [s3:PutObject, s3:GetObject]
+              Resource: !Sub ${EvidenceBucket.Arn}/evidence/*
+            # ListBucket lets S3 answer 404 (not 403) for a missing object. No s3:prefix
+            # condition: HeadObject carries no prefix, so a condition would turn every
+            # "not uploaded yet" into 403. Keys are random ids, so listing exposes nothing.
+            - Sid: EvidenceBucketList
+              Effect: Allow
+              Action: s3:ListBucket
+              Resource: !GetAtt EvidenceBucket.Arn
         - SNSPublishMessagePolicy: { TopicName: !GetAtt NotificationsTopic.TopicName }
       Events:
         Proxy:
@@ -165,6 +211,12 @@ Resources:
             ScheduleExpression: !Ref ScheduleExpression
             Description: Expire stale batches and (optionally) auto-allocate
             Input: '{"source": "bloomloop.scheduler"}'
+
+  ApiAccessLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub /aws/apigateway/bloomloop-${Stage}-access
+      RetentionInDays: 14
 
   ApiLogGroup:
     Type: AWS::Logs::LogGroup
